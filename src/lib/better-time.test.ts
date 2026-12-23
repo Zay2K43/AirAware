@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import type { Answer, BetterTime } from "../../shared/answer";
 import { betterTimeText } from "./better-time";
-import { placeholderAnswer } from "./placeholder-answer";
+import { testAnswer } from "./test-answer";
 import { houstonToUtc } from "./time";
 
 const day = "2027-04-12";
 const at = (hour: number, minute = 0) => houstonToUtc(day, hour, minute);
-const base = placeholderAnswer(day);
+const base = testAnswer(day);
 const hours = (start: number, end: number): BetterTime => ({ type: "hours", startsAt: at(start), endsAt: at(end), because: "ozone", relation: "earlier" });
 const text = (betterTime: BetterTime, now = at(6, 45), lang: "en" | "es" = "en", over: Partial<Answer> = {}) =>
   betterTimeText(lang, { ...base, betterTime, ...over }, now)?.text ?? null;

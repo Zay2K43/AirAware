@@ -23,3 +23,4 @@
 | 4.4 | 2026-12-23 | Added the heat table (fake cutoffs 77.7, 88.8, 99.9, marked test) and the stricter-one-wins logic. | Clinicians must give real heat cutoffs. Ask them whether heat advice alone should also mention the action plan. |
 | 4.5 | 2026-12-23 | Added the timing settings (parts mode), checks for them and for the areas, and docs/SETTINGS.md. | All timing values are test values. |
 | 4.6 | 2026-12-23 | The engine picks a better time, separately from the advice. | It checks "indoors" before "similar", and suggests nothing when the chosen time already beats every option. |
+| 4.7 | 2026-12-23 | Real choices now give answers worked out from the rules. Removed the sample answer. | Sample days only until stage 6. |

@@ -15,7 +15,7 @@ const states: Record<string, { says: string[]; without: Part[] }> = {
   noTimingData: { says: ["headline.noTimingData", "note.noTimingData", "air.usg.long"], without: ["panel"] },
   noHeatData: { says: ["headline.noHeatData", "note.noHeatData", "air.usg.long"], without: ["panel"] },
   noReading: { says: ["note.noReading", "air.usg.long"], without: [] },
-  similar: { says: ["headline.similar", "air.usg.long"], without: ["panel"] },
+  similar: { says: ["headline.similar", "air.moderate.long"], without: ["panel"] },
   goodAllDay: { says: ["headline.goodAllDay", "air.good.long"], without: ["panel"] },
   indoors: { says: ["headline.indoors", "air.veryUnhealthy.long"], without: ["panel"] },
 };

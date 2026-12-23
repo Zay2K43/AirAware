@@ -14,19 +14,16 @@ type Props = {
   lang: Language;
   answer: Answer;
   startHour: Choices["startHour"];
-  /** Marks a made-up answer. */
-  sample?: boolean;
   /** The current time. */
   now: string;
 };
 
 /** Displays an answer in its fixed order. It decides nothing. */
-export function AnswerCard({ lang, answer, startHour, sample, now }: Props) {
+export function AnswerCard({ lang, answer, startHour, now }: Props) {
   const { air } = answer;
   return (
     <Card>
       <div className={styles.answer} data-answer>
-        {sample && <p className={styles.label}>{t(lang, "answer.sample")}</p>}
         <h2 className={styles.headline}>{t(lang, headlineKey(answer))}</h2>
 
         <BetterTimePanel lang={lang} answer={answer} now={now} />

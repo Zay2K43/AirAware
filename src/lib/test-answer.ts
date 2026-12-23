@@ -1,8 +1,8 @@
-// A made-up orange ozone day, whatever the choices are. Step 4.7 deletes this file.
+// A made-up answer for display tests.
 import type { Answer } from "../../shared/answer";
 import { houstonToUtc } from "./time";
 
-export function placeholderAnswer(day: string): Answer {
+export function testAnswer(day: string): Answer {
   return {
     kind: "answer",
     day,

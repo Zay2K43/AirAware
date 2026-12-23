@@ -1,4 +1,3 @@
-import { AnswerCard } from "@/components/answer-card";
 import { BetterTimePanel } from "@/components/better-time-panel";
 import { Card } from "@/components/card";
 import { categories, CategoryBadge, type Category } from "@/components/category-badge";
@@ -65,7 +64,7 @@ export default function PreviewPage() {
         </Card>
         <div className={styles.badges} data-examples>
           {previews.map((answer, i) => (
-            <AnswerCard key={i} lang="en" answer={answer} startHour={16} now={previewNow} />
+            <ResultView key={i} lang="en" result={answer} startHour={16} now={previewNow} />
           ))}
         </div>
         <Card>

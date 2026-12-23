@@ -13,7 +13,7 @@ async function choose(page: Page, lang: "en" | "es", time = "16") {
 
 const message = (key: string) => (en as Record<string, string>)[key];
 
-test("shows the sample answer in the fixed order", async ({ page }) => {
+test("tapping three choices shows the orange answer in the fixed order", async ({ page }) => {
   await choose(page, "en");
   const parts = [
     page.getByRole("heading", { name: message("headline.earlier") }),
@@ -28,7 +28,7 @@ test("shows the sample answer in the fixed order", async ({ page }) => {
     expect(top).toBeGreaterThan(above);
     above = top;
   }
-  await expect(page.getByText(message("answer.sample"))).toBeVisible();
+  await expect(page.locator("[data-panel]").getByText(message("panel.morningPart"))).toBeVisible();
   await expect(page.getByText("If it stays at 4 pm")).toBeVisible();
 });
 

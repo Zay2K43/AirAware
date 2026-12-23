@@ -2,9 +2,9 @@ import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 import type { Answer, BetterTime } from "../../shared/answer";
 import { headlineKey, reasonKey } from "./headline";
-import { placeholderAnswer } from "./placeholder-answer";
+import { testAnswer } from "./test-answer";
 
-const base = placeholderAnswer("2027-04-12");
+const base = testAnswer("2027-04-12");
 const withTime = (betterTime: BetterTime, over: Partial<Answer> = {}): Answer => ({ ...base, betterTime, ...over });
 const hours = (relation: "earlier" | "later" | "matches" | "flexible"): BetterTime => ({ type: "part", part: "morning", because: "ozone", relation });
 
