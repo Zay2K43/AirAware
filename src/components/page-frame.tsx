@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LanguageLink } from "./language-link";
 import { languages, type Language } from "@/lib/language";
 import { t } from "@/lib/messages";
 import styles from "./page-frame.module.css";
@@ -31,11 +32,12 @@ export function PageFrame({ lang, path = "", heading, dataAge, children }: Props
           <AppName className={styles.name}>{t(main, "app.name")}</AppName>
           <p className={styles.tagline}>{t(main, "app.tagline")}</p>
           <nav aria-label={t(main, "nav.language")} className={styles.languages}>
-            {languages.map((code) => (
-              <Link key={code} href={`/${code}/${path}`} lang={code} aria-current={code === lang ? "true" : undefined}>
-                {t(code, `language.${code}`)}
-              </Link>
-            ))}
+            {/* Only the other one. Where the language is unknown, both. */}
+            {languages
+              .filter((code) => code !== lang)
+              .map((code) => (
+                <LanguageLink key={code} code={code} path={path} />
+              ))}
           </nav>
         </div>
       </header>

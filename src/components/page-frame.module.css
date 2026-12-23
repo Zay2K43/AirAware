@@ -53,11 +53,6 @@
   color: var(--color-header-text);
 }
 
-.header a[aria-current="true"] {
-  font-weight: var(--weight-semibold);
-  text-decoration-thickness: var(--border-thick);
-}
-
 .header a:focus-visible {
   outline-color: var(--color-header-text);
 }
