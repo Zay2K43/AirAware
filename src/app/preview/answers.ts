@@ -1,0 +1,24 @@
+// Made-up answers for the gallery. Step 4.7 builds these with the engine instead.
+import type { Answer } from "../../../shared/answer";
+import { placeholderAnswer } from "@/lib/placeholder-answer";
+
+const orange = placeholderAnswer("2027-04-12");
+
+const good: Answer = {
+  ...orange,
+  air: { category: "good", aqi: 42, pollutant: "ozone", from: "forecast" },
+  mainProblem: "none",
+  action: "asPlanned",
+  advice: [{ messageKey: "air.good.long", ruleId: "air-good-long", ruleVersion: "0.1-draft" }],
+  betterTime: { type: "none", reason: "goodAllDay" },
+};
+
+const indoors: Answer = {
+  ...orange,
+  air: { category: "veryUnhealthy", aqi: 215, pollutant: "ozone", from: "reading" },
+  action: "indoors",
+  advice: [{ messageKey: "air.veryUnhealthy.long", ruleId: "air-veryUnhealthy-long", ruleVersion: "0.1-draft" }],
+  betterTime: { type: "none", reason: "indoors" },
+};
+
+export const previews = [good, orange, indoors];

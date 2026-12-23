@@ -1,3 +1,4 @@
+import { AnswerCard } from "@/components/answer-card";
 import { Card } from "@/components/card";
 import { categories, CategoryBadge, type Category } from "@/components/category-badge";
 import { ChoiceButton } from "@/components/choice-button";
@@ -5,6 +6,7 @@ import { Expandable } from "@/components/expandable";
 import { HighlightPanel } from "@/components/highlight-panel";
 import { Notice } from "@/components/notice";
 import { t } from "@/lib/messages";
+import { previews } from "./answers";
 import styles from "./preview.module.css";
 
 // Made-up text, only for the owner and reviewers. Step 10.2 removes this page from the family version.
@@ -37,7 +39,7 @@ export default function PreviewPage() {
           </fieldset>
         </Card>
         <Card>
-          <h2 className={styles.answer}>Earlier is better today.</h2>
+          <h2 className={styles.answer}>Panel and expandable</h2>
           <HighlightPanel>
             <p className={styles.small}>Better time</p>
             <p className={styles.strong}>Before 11 am</p>
@@ -51,7 +53,7 @@ export default function PreviewPage() {
         </Notice>
         <Card>
           <h2>Air quality categories</h2>
-          <ul className={styles.badges}>
+          <ul className={styles.badges} data-badges>
             {categories.map((category) => (
               <li key={category}>
                 <CategoryBadge category={category} label={names[category]} />
@@ -59,6 +61,9 @@ export default function PreviewPage() {
             ))}
           </ul>
         </Card>
+        {previews.map((answer, i) => (
+          <AnswerCard key={i} lang="en" answer={answer} startHour={16} />
+        ))}
         <p>{t("en", "safety.sentence")}</p>
       </main>
     </>

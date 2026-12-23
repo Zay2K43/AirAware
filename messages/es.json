@@ -71,10 +71,6 @@
     "text": "Saltar al contenido principal",
     "status": "draft"
   },
-  "answer.placeholder": {
-    "text": "Su respuesta aparecerá aquí.",
-    "status": "draft"
-  },
   "page.beingWritten": {
     "text": "Esta página se está escribiendo.",
     "status": "draft"
@@ -133,6 +129,98 @@
   },
   "choices.change": {
     "text": "Cambie sus opciones",
+    "status": "draft"
+  },
+  "answer.sample": {
+    "text": "Respuesta de ejemplo",
+    "status": "draft"
+  },
+  "headline.earlier": {
+    "text": "Hoy es mejor más temprano.",
+    "status": "draft"
+  },
+  "headline.later": {
+    "text": "Hoy es mejor más tarde.",
+    "status": "draft"
+  },
+  "headline.matches": {
+    "text": "Su hora es una de las mejores de hoy.",
+    "status": "draft"
+  },
+  "headline.flexible": {
+    "text": "Hoy hay una mejor hora.",
+    "status": "draft"
+  },
+  "headline.similar": {
+    "text": "Las condiciones se ven parecidas todo el día.",
+    "status": "draft"
+  },
+  "headline.goodAllDay": {
+    "text": "Buen día para estar activo al aire libre.",
+    "status": "draft"
+  },
+  "headline.indoors": {
+    "text": "Cámbielo a un lugar cerrado o elija otro día.",
+    "status": "draft"
+  },
+  "headline.noTimingData": {
+    "text": "Estos son los consejos de hoy.",
+    "status": "draft"
+  },
+  "headline.noHeatData": {
+    "text": "Estos son los consejos de hoy sobre la calidad del aire.",
+    "status": "draft"
+  },
+  "reason.ozone": {
+    "text": "Hoy el problema principal es el ozono.",
+    "status": "draft"
+  },
+  "reason.pm25": {
+    "text": "Hoy el problema principal son las partículas finas.",
+    "status": "draft"
+  },
+  "reason.heat": {
+    "text": "Hoy el problema principal es el calor.",
+    "status": "draft"
+  },
+  "reason.other": {
+    "text": "Hoy el problema principal es la contaminación del aire.",
+    "status": "draft"
+  },
+  "reason.none": {
+    "text": "Hoy no hay un problema principal.",
+    "status": "draft"
+  },
+  "air.aqi": {
+    "text": "ICA {value}",
+    "status": "draft"
+  },
+  "air.regionNote": {
+    "text": "Esta categoría es para toda la región de Houston, no solo para su zona.",
+    "status": "draft"
+  },
+  "air.preliminary": {
+    "text": "Esta lectura es preliminar y puede cambiar.",
+    "status": "draft"
+  },
+  "adjust.atTime": {
+    "text": "Si se mantiene la hora ({time})",
+    "status": "draft"
+  },
+  "adjust.activity": {
+    "text": "Para esta actividad",
+    "status": "draft"
+  },
+  "air.good.long": {
+    "text": "Siga con el plan.",
+    "status": "draft"
+  },
+  "air.usg.long": {
+    "text": "Haga más pausas y elija una actividad más suave, o vaya más temprano. Esté atento a los síntomas y siga el plan de acción contra el asma de su hijo.",
+    "status": "draft"
+  },
+  "air.veryUnhealthy.long": {
+    "text": "Cámbielo a un lugar cerrado o elija otro día. Siga el plan de acción contra el asma de su hijo.",
     "status": "draft"
   }
 }

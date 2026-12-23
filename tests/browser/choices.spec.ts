@@ -4,7 +4,7 @@ import en from "../../messages/en.json" with { type: "json" };
 import { houstonToUtc } from "../../src/lib/time";
 import { today, loadSample } from "./data";
 
-const answer = (page: Page) => page.getByText(en["answer.placeholder"]);
+const answer = (page: Page) => page.locator("[data-answer]");
 const radio = (page: Page, name: string) => page.getByRole("radio", { name, exact: true });
 
 async function open(page: Page, now?: string) {

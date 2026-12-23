@@ -5,9 +5,11 @@ import type { Choices } from "../../shared/choices";
 import { dataAge } from "@/lib/air-age";
 import type { Language } from "@/lib/language";
 import { t } from "@/lib/messages";
+import { placeholderAnswer } from "@/lib/placeholder-answer";
+import { houstonDate } from "@/lib/time";
 import { useAirData } from "@/lib/use-air-data";
 import { useNow } from "@/lib/use-now";
-import { Card } from "./card";
+import { AnswerCard } from "./answer-card";
 import { NotEnoughData } from "./not-enough-data";
 import { PageFrame } from "./page-frame";
 import { Questions } from "./questions";
@@ -29,10 +31,9 @@ export function HomeScreen({ lang }: { lang: Language }) {
       {air.status === "ready" && now && (
         <>
           <Questions lang={lang} now={now} choices={choices} onChange={setChoices} />
+          {/* Step 4.7 replaces the sample with an answer worked out from the rules. */}
           {chosen && (
-            <Card>
-              <p>{t(lang, "answer.placeholder")}</p>
-            </Card>
+            <AnswerCard lang={lang} answer={placeholderAnswer(houstonDate(now))} startHour={choices.startHour!} sample />
           )}
         </>
       )}

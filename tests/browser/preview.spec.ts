@@ -6,7 +6,7 @@ test.use({ viewport: { width: 360, height: 800 } });
 test("preview shows all six categories and has no accessibility problems", async ({ page }) => {
   await page.goto("/preview/");
   for (const name of ["Good", "Moderate", "Unhealthy for Sensitive Groups", "Unhealthy", "Very Unhealthy", "Hazardous"]) {
-    await expect(page.getByText(name, { exact: true })).toBeVisible();
+    await expect(page.locator("[data-badges]").getByText(name, { exact: true })).toBeVisible();
   }
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);
