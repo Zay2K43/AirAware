@@ -70,6 +70,7 @@
   "state.dayOver": "Today's hours are over. Check again in the morning.",
   "note.noTimingData": "We can't compare times right now.",
   "note.noHeatData": "Heat is not included. Check it before you go.",
+  "note.someHeatMissing": "Some heat data is missing. Check the heat before you go.",
   "note.noReading": "There is no recent air reading, so this uses the forecast only.",
   "air.good.short": "Go ahead as planned.",
   "air.moderate.short": "Go ahead as planned. Watch for symptoms if your child is unusually sensitive to air pollution.",

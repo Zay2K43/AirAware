@@ -53,7 +53,7 @@ export function pickBetterTime(input: TimingInput): Timing {
   const needed = flexible ? left : touchedHours(start, activity);
   if (!heat || needed.some((hour) => !heat.has(hour))) return none("noHeatData");
 
-  if (air.category === "good" && left.length && left.every((hour) => heat.get(hour) === "low")) return none("goodAllDay");
+  if (air.category === "good" && left.length && [...left, ...needed].every((hour) => heat.get(hour) === "low")) return none("goodAllDay");
 
   const pollutant = air.pollutant === "ozone" || air.pollutant === "pm25" ? air.pollutant : null;
   const modeled = new Map<number, number>();
@@ -96,21 +96,28 @@ export function pickBetterTime(input: TimingInput): Timing {
 
   // C. Lowest level, then lowest modeled value, then earliest.
   const ranked = [...options].sort((a, b) => a.level - b.level || a.value - b.value || a.start - b.start);
-  const best = ranked[0];
   const worst = ranked[ranked.length - 1];
-
-  // D. Decide. "Indoors" is checked first, so it can never come with a time.
-  const indoors = rules.strictness.indoors!;
-  if (best.level >= indoors) return none("indoors");
-
   const minDifference = pollutant === "pm25" ? timing.minDifference.pm25Ugm3 : timing.minDifference.ozonePpb;
+  // The parent's own time wins unless another is clearly better.
+  const own =
+    !flexible &&
+    ranked.find((o) => start >= o.start && start + length <= o.end && o.level === ranked[0].level && o.value - ranked[0].value < minDifference);
+  const best = own || ranked[0];
+
+  // D. Decide. The chosen time already beats everything we could suggest: claim nothing.
+  if (chosen && chosen.strictness < best.level) return none("noTimingData");
+  // "Indoors" comes before "similar", so it can never come with a time.
+  if (best.level >= rules.strictness.indoors!) return none("indoors");
+
   if (!morning) {
     const values = options.map((option) => option.value);
     const sameLevel = best.level === worst.level;
-    if (sameLevel && (byHeatOnly || Math.max(...values) - Math.min(...values) < minDifference)) return similar;
+    if (sameLevel && (byHeatOnly || Math.max(...values) - Math.min(...values) < minDifference)) {
+      // Every option can hold one hot hour while other hours are cool. That is not "similar".
+      const hourly = new Set(left.filter((hour) => heat.has(hour)).map((hour) => score([hour]).level));
+      return hourly.size > 1 ? none("noTimingData") : similar;
+    }
   }
-  // The chosen time already beats everything we could suggest: claim nothing.
-  if (chosen && chosen.strictness < best.level) return none("noTimingData");
 
   let { start: from, end: to } = best;
   if (!best.part) {
@@ -124,13 +131,21 @@ export function pickBetterTime(input: TimingInput): Timing {
   }
   const window = range(from, to);
 
-  const reference = chosen ? { level: chosen.strictness, value: score(touchedHours(start as number, activity).filter((h) => byHeatOnly || modeled.has(h))).value } : worst;
-  const because: Because = morning ? "ozone" : byHeatOnly || reference.level > best.level ? "heat" : pollutant!;
+  let reference = { level: worst.level, value: worst.value };
+  if (!flexible) {
+    const hours = touchedHours(start, activity);
+    // A time that has passed may have no NOAA value: then there is nothing to compare it with.
+    if (!byHeatOnly && !hours.every((hour) => modeled.has(hour))) return none("noTimingData");
+    reference = { level: chosen!.strictness, value: score(hours).value };
+  }
+  // If heat levels set the options apart, heat is the reason, whatever the pollutant does.
+  const heatDecided = byHeatOnly || worst.level > best.level || reference.level > best.level;
+  const because: Because = morning ? "ozone" : heatDecided ? "heat" : pollutant!;
 
   let relation: Relation = "flexible";
   if (!flexible) {
     const inside = start >= from && start + length <= to;
-    const asGood = !morning && reference.level <= best.level && reference.value <= best.value;
+    const asGood = !morning && reference.level <= best.level && reference.value - best.value < minDifference;
     relation = inside || asGood ? "matches" : start > from ? "earlier" : "later";
   }
 

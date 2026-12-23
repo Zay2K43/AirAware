@@ -27,3 +27,4 @@
 | 4.7 fix | 2026-12-23 | With only one time option left, the app no longer says conditions are similar all day. | None |
 | 4.8 | 2026-12-23 | Added random tests (1,000 days per rule) for the safety rules. Proven: weakening a rule makes them fail. | They found no bug in the engine. |
 | 5.1 | 2026-12-23 | Choices are remembered on the device only, under airaware.v1. A passed time is asked again. | None |
+| 4 review | 2026-12-23 | A second review found wrong or misleading answers (and one blank-page crash). Fixed, with a test for each. A missing heat hour no longer hides the other heat hours. | Spanish reviewer: check note.someHeatMissing. Clinicians: (1) the plan says to use air only when heat is missing; the app now still counts the heat it does know, which is stricter. Please confirm. (2) "…or go earlier" in the orange-day advice can appear under "Later is better today." Should the wording change? |

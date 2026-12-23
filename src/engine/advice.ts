@@ -31,11 +31,11 @@ export function adviceFor(air: AirLevel, heat: Map<number, HeatLevel> | null, ho
   const airNumber = rules.strictness[airRule.action]!;
   const heatMissing = !heat || hours.some((hour) => !heat.has(hour));
 
-  const heatRule = heatMissing
-    ? null
-    : hours
-        .map((hour) => findRule(rules.heat.rules, heat.get(hour)!, duration, effort))
-        .reduce((worst, rule) => (rules.strictness[rule.action]! > rules.strictness[worst.action]! ? rule : worst));
+  // A gap never hides the heat we do know: the worst known hour still counts, and a note says some is missing.
+  const heatRule = hours
+    .filter((hour) => heat?.has(hour))
+    .map((hour) => findRule(rules.heat.rules, heat!.get(hour)!, duration, effort))
+    .reduce<Rule | null>((worst, rule) => (!worst || rules.strictness[rule.action]! > rules.strictness[worst.action]! ? rule : worst), null);
   const heatNumber = heatRule ? rules.strictness[heatRule.action]! : -1;
 
   if (heatRule && heatNumber > airNumber) {
