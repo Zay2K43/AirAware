@@ -36,3 +36,4 @@
 | 6.4 | 2026-12-23 | The collector reads NOAA hourly ozone for all six areas. A value’s hour is its start time (idp_validtime; its end time is one hour later), checked against a saved response. | Model output only: it never sets the category. |
 | 6.5 | 2026-12-23 | The collector reads NOAA hourly fine particles. Ozone and particles fail separately. | The values do change hour to hour (checked in the saved response), so the plan’s stop condition did not apply. |
 | 7.1 | 2026-12-23 | GitHub runs the collector twice an hour, keeps each file for 90 days and shows a table of sources on the run page. | Check tomorrow that close to 48 runs happened. |
+| 7.2 | 2026-12-23 | New data is published with the last tested app build, without rebuilding. The live site now shows real data, not the made-up sample. | Timing measurements in docs/PUBLISHING.md. |

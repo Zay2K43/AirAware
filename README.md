@@ -11,7 +11,7 @@ A free Houston web app that helps parents of children with asthma time outdoor a
 ## The live site
 https://zay2k43.github.io/AirAware/
 
-Every change merged into `main` is tested and then put online. If a test fails, the previous version stays up.
+Every change merged into `main` is tested and then put online. If a test fails, the previous version stays up. New data is added to the last tested build twice an hour; see docs/PUBLISHING.md.
 
 ### Going back to an earlier version
 1. On GitHub, open **Pull requests**, then **Closed**, and open the change that caused the problem.

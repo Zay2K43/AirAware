@@ -1,0 +1,42 @@
+# Puts the last tested app build and the newest data online together. Used by deploy and collect.
+name: publish
+on:
+  workflow_call:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    # One publication at a time, and never cancel one that is running.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Get the tested app build
+        run: |
+          gh release download app-live --pattern app.tgz
+          mkdir out && tar -xzf app.tgz -C out
+      - name: Get the newest collected data and what is live now
+        run: |
+          mkdir candidates
+          name=$(gh api "repos/$GH_REPO/actions/artifacts?per_page=100" --jq '[.artifacts[] | select((.name | startswith("airaware-")) and (.expired | not))][0] | "\(.workflow_run.id) \(.name)"')
+          if [ "$name" != "null null" ]; then gh run download "${name%% *}" --name "${name#* }" --dir candidates/collected; fi
+          curl --fail --silent --max-time 20 "https://zay2k43.github.io/AirAware/data/airaware.json?t=$(date +%s)" -o candidates/live.json || echo "the live data file could not be read"
+      - run: npm run join -- out candidates/collected/airaware.json candidates/live.json
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+      - id: pages
+        uses: actions/deploy-pages@v5

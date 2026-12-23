@@ -5,15 +5,16 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
-# One deployment at a time, and never cancel one that is running.
-concurrency:
-  group: pages
-  cancel-in-progress: false
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    # So an older build never overwrites a newer one.
+    concurrency:
+      group: app-build
+      cancel-in-progress: false
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -23,21 +24,22 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run check
-      # Made-up data, so the test site has something to show. Step 7.2 replaces this.
-      - run: npm run sample -- orange-ozone-day
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /AirAware
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: out
-  deploy:
+      # Kept on a release, because workflow artifacts expire. Saved before joining the publishing queue.
+      - name: Save the tested build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tar -czf app.tgz -C out .
+          gh release view app-live >/dev/null 2>&1 || gh release create app-live --latest=false --title "Live app build" --notes "The last tested build. The publish job puts it online with the newest data."
+          gh release upload app-live app.tgz --clobber
+  publish:
     needs: build
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
-    steps:
-      - id: pages
-        uses: actions/deploy-pages@v5
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publish.yml

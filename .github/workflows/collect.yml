@@ -37,3 +37,11 @@ jobs:
           name: airaware-${{ steps.stamp.outputs.now }}
           path: public/data/airaware.json
           retention-days: 90
+  publish:
+    needs: collect
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publish.yml
