@@ -48,8 +48,9 @@ test("a flexible choice is labeled for the activity, in Spanish too", async ({ p
 
 test("the preview shows a good day, an orange day and an indoors day", async ({ page }) => {
   await page.goto("/preview/");
-  await expect(page.locator("[data-answer]")).toHaveCount(3);
+  const examples = page.locator("[data-examples]");
+  await expect(examples.locator("[data-answer]")).toHaveCount(3);
   for (const key of ["headline.goodAllDay", "headline.earlier", "headline.indoors"]) {
-    await expect(page.getByRole("heading", { name: message(key) })).toBeVisible();
+    await expect(examples.getByRole("heading", { name: message(key) })).toBeVisible();
   }
 });
