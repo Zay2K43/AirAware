@@ -1,18 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Rule } from "../../shared/rules";
 import { findRule } from "./lookup";
-
-export const rule = (id: string, level: string, duration: "short" | "long", effort?: "light" | "mixed" | "hard"): Rule => ({
-  id,
-  version: "0.1-draft",
-  effectiveDate: "2026-12-23",
-  source: "made up",
-  sourceDate: "2026-12-23",
-  when: { level, duration, ...(effort ? { effort } : {}) },
-  action: "watch",
-  message: "test.message",
-  approvedBy: [],
-});
+import { rule } from "./test-rules";
 
 describe("findRule", () => {
   const table = [rule("a", "low", "short"), rule("b", "low", "long", "hard"), rule("c", "low", "long", "light")];
