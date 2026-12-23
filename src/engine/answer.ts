@@ -1,0 +1,49 @@
+// The whole answer for one plan. The data, the time, the rules and the settings are all passed in.
+import type { Answer, Result } from "../../shared/answer";
+import type { Choices } from "../../shared/choices";
+import type { AirData } from "../../shared/data-format";
+import type { RuleTables } from "../../shared/rules";
+import type { Settings } from "../../shared/settings";
+import { houstonDate } from "../lib/time";
+import { adviceFor, touchedHours } from "./advice";
+import { getAirLevel } from "./air-level";
+import { hoursLeft, pickBetterTime } from "./better-time";
+import { heatByHour } from "./heat";
+
+export function getAnswer(data: AirData, choices: Choices, now: string, rules: RuleTables, settings: Settings): Result {
+  const air = getAirLevel(data, now, settings);
+  if (air.kind === "notEnoughData") return { kind: "notEnoughData" };
+
+  const day = houstonDate(now);
+  const { areaId, startHour } = choices;
+  const activity = settings.activities.find((a) => a.id === choices.activityId)!;
+  const flexible = startHour === "flexible";
+  let left = hoursLeft(day, now, settings.allowedHours);
+  // A flexible activity has to finish inside the allowed hours.
+  if (flexible) left = left.filter((hour) => hour + activity.minutes / 60 <= settings.allowedHours.last);
+  if (!left.length) return { kind: "dayOver" };
+
+  const heat = heatByHour(data, areaId, day, now, settings, rules);
+  const timing = pickBetterTime({ data, areaId, day, now, start: startHour, activity, air, heat, rules, settings });
+
+  // A fixed time is advised as chosen. A flexible one uses the suggested time, or the whole rest of the day.
+  const hours = flexible
+    ? (timing.hours ?? hoursLeft(day, now, settings.allowedHours))
+    : touchedHours(startHour, activity);
+  const { action, mainProblem, advice, heatMissing } = adviceFor(air, heat, hours, activity, rules);
+
+  const notes: Answer["notes"] = [...air.notes];
+  if (heatMissing) notes.push("note.noHeatData");
+  if (timing.betterTime.type === "none" && timing.betterTime.reason === "noTimingData") notes.push("note.noTimingData");
+
+  return {
+    kind: "answer",
+    day,
+    air: { category: air.category, aqi: air.aqi, pollutant: air.pollutant, from: air.from },
+    mainProblem,
+    action,
+    advice,
+    betterTime: timing.betterTime,
+    notes,
+  };
+}

@@ -6,8 +6,9 @@ import { dataAge } from "@/lib/air-age";
 import { headlineKey } from "@/lib/headline";
 import type { Language } from "@/lib/language";
 import { t } from "@/lib/messages";
-import { placeholderAnswer } from "@/lib/placeholder-answer";
-import { houstonDate } from "@/lib/time";
+import { rules } from "@/lib/rules";
+import { getAnswer } from "../engine/answer";
+import { settings } from "../../shared/settings";
 import { useAirData } from "@/lib/use-air-data";
 import { useNow } from "@/lib/use-now";
 import { ResultView } from "./result-view";
@@ -21,16 +22,19 @@ export function HomeScreen({ lang }: { lang: Language }) {
   const now = useNow();
   const [choices, setChoices] = useState<Partial<Choices>>({});
   const chosen = choices.areaId && choices.activityId && choices.startHour !== undefined;
-  const result = chosen && now ? placeholderAnswer(houstonDate(now)) : null;
+  const result =
+    air.status === "ready" && now && chosen ? getAnswer(air.data, choices as Choices, now, rules, settings) : null;
   // What a screen reader is told. It is read out only when the words change.
   const announcement =
     air.status === "loading"
       ? t(lang, "data.loading")
       : air.status === "unavailable"
         ? t(lang, "data.notEnough")
-        : result
-          ? t(lang, headlineKey(result))
-          : "";
+        : !result
+          ? ""
+          : result.kind === "answer"
+            ? t(lang, headlineKey(result))
+            : t(lang, result.kind === "dayOver" ? "state.dayOver" : "data.notEnough");
   const age = air.status === "ready" && now ? dataAge(air.data, now, lang) : null;
   return (
     <PageFrame lang={lang} dataAge={age && t(lang, "data.airFrom", { time: age })}>
@@ -42,10 +46,7 @@ export function HomeScreen({ lang }: { lang: Language }) {
       {air.status === "ready" && now && (
         <>
           <Questions lang={lang} now={now} choices={choices} onChange={setChoices} />
-          {/* Step 4.7 replaces the sample with an answer worked out from the rules. */}
-          {chosen && (
-            <ResultView lang={lang} result={result!} startHour={choices.startHour!} now={now} sample />
-          )}
+          {result && <ResultView lang={lang} result={result} startHour={choices.startHour!} now={now} />}
         </>
       )}
     </PageFrame>

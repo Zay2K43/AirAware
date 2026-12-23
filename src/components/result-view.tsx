@@ -11,7 +11,6 @@ type Props = {
   result: Result;
   startHour: Choices["startHour"];
   now: string;
-  sample?: boolean;
 };
 
 /** The screen for each kind of result. Old or missing data is normal, not an error. */
