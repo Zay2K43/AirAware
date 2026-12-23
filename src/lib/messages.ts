@@ -13,5 +13,10 @@ type Values<K> = K extends keyof typeof blanks
 export function t<K extends MessageKey>(language: Language, key: K, ...rest: Values<K>): string {
   const text: string = language === "es" ? es[key].text : en[key];
   const values: Record<string, string> = rest[0] ?? {};
-  return text.replace(/\{(\w+)\}/g, (blank, name) => values[name] ?? blank);
+  // A Spanish time ends in a period ("2 p. m."), so the sentence's own period is dropped.
+  return text.replace(/\{(\w+)\}(\.?)/g, (blank, name, period) => {
+    const value = values[name];
+    if (value === undefined) return blank;
+    return value.endsWith(".") ? value : value + period;
+  });
 }

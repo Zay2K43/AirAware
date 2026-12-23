@@ -23,5 +23,14 @@
   "nav.more": "More information",
   "data.loading": "Loading today's data.",
   "data.notEnough": "We don't have enough current data.",
-  "data.noAdvice": "We can't give advice right now. Check AirNow for official air quality."
+  "data.noAdvice": "We can't give advice right now. Check AirNow for official air quality.",
+  "question.area": "Where?",
+  "question.activity": "What activity?",
+  "question.time": "When today?",
+  "activity.recess": "Recess or PE",
+  "activity.park": "Park or playground",
+  "activity.sports": "Sports practice or game",
+  "time.flexible": "I'm flexible",
+  "time.passed": "This time has already passed today.",
+  "choices.change": "Change your choices"
 }
