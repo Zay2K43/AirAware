@@ -1,5 +1,5 @@
 // Made-up days for tests and previews. No value here is real.
-import areas from "../config/areas.json";
+import areas from "../config/areas.json" with { type: "json" };
 import { addDays, houstonHour, houstonToUtc } from "../src/lib/time";
 
 export const sampleNames = [

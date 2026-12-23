@@ -86,5 +86,17 @@
   "nav.more": {
     "text": "Más información",
     "status": "draft"
+  },
+  "data.loading": {
+    "text": "Cargando los datos de hoy.",
+    "status": "draft"
+  },
+  "data.notEnough": {
+    "text": "No tenemos suficientes datos actuales.",
+    "status": "draft"
+  },
+  "data.noAdvice": {
+    "text": "No podemos dar consejos en este momento. Consulte AirNow para ver la calidad del aire oficial.",
+    "status": "draft"
   }
 }
