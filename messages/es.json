@@ -326,5 +326,37 @@
   "air.hazardous.long": {
     "text": "Cámbielo a un lugar cerrado o elija otro día. Siga el plan de acción contra el asma de su hijo.",
     "status": "draft"
+  },
+  "heat.low.short": {
+    "text": "El calor es bajo. Siga con el plan.",
+    "status": "draft"
+  },
+  "heat.low.long": {
+    "text": "El calor es bajo. Siga con el plan.",
+    "status": "draft"
+  },
+  "heat.moderate.short": {
+    "text": "Lleve agua, busque sombra y haga pausas.",
+    "status": "draft"
+  },
+  "heat.moderate.long": {
+    "text": "Lleve agua, busque sombra y haga pausas.",
+    "status": "draft"
+  },
+  "heat.high.short": {
+    "text": "Haga la actividad más corta o más suave, o elija una hora más fresca.",
+    "status": "draft"
+  },
+  "heat.high.long": {
+    "text": "Haga la actividad más corta o más suave, o elija una hora más fresca.",
+    "status": "draft"
+  },
+  "heat.extreme.short": {
+    "text": "Hace demasiado calor para hacer esto afuera. Cámbielo a un lugar cerrado o elija otro día.",
+    "status": "draft"
+  },
+  "heat.extreme.long": {
+    "text": "Hace demasiado calor para hacer esto afuera. Cámbielo a un lugar cerrado o elija otro día.",
+    "status": "draft"
   }
 }

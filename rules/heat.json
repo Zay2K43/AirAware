@@ -1,0 +1,16 @@
+{
+  "cutoffs": {
+    "wbgtF": { "status": "test", "moderate": 77.7, "high": 88.8, "extreme": 99.9 },
+    "heatIndexF": { "status": "test", "moderate": 77.7, "high": 88.8, "extreme": 99.9 }
+  },
+  "rules": [
+    {"id": "heat-low-short", "version": "0.1-draft", "effectiveDate": "2026-12-23", "source": "awaiting clinicians", "sourceDate": "2026-12-23", "when": {"level": "low", "duration": "short"}, "action": "asPlanned", "message": "heat.low.short", "approvedBy": []},
+    {"id": "heat-low-long", "version": "0.1-draft", "effectiveDate": "2026-12-23", "source": "awaiting clinicians", "sourceDate": "2026-12-23", "when": {"level": "low", "duration": "long"}, "action": "asPlanned", "message": "heat.low.long", "approvedBy": []},
+    {"id": "heat-moderate-short", "version": "0.1-draft", "effectiveDate": "2026-12-23", "source": "awaiting clinicians", "sourceDate": "2026-12-23", "when": {"level": "moderate", "duration": "short"}, "action": "heatBreaks", "message": "heat.moderate.short", "approvedBy": []},
+    {"id": "heat-moderate-long", "version": "0.1-draft", "effectiveDate": "2026-12-23", "source": "awaiting clinicians", "sourceDate": "2026-12-23", "when": {"level": "moderate", "duration": "long"}, "action": "heatBreaks", "message": "heat.moderate.long", "approvedBy": []},
+    {"id": "heat-high-short", "version": "0.1-draft", "effectiveDate": "2026-12-23", "source": "awaiting clinicians", "sourceDate": "2026-12-23", "when": {"level": "high", "duration": "short"}, "action": "ease", "message": "heat.high.short", "approvedBy": []},
+    {"id": "heat-high-long", "version": "0.1-draft", "effectiveDate": "2026-12-23", "source": "awaiting clinicians", "sourceDate": "2026-12-23", "when": {"level": "high", "duration": "long"}, "action": "ease", "message": "heat.high.long", "approvedBy": []},
+    {"id": "heat-extreme-short", "version": "0.1-draft", "effectiveDate": "2026-12-23", "source": "awaiting clinicians", "sourceDate": "2026-12-23", "when": {"level": "extreme", "duration": "short"}, "action": "indoors", "message": "heat.extreme.short", "approvedBy": []},
+    {"id": "heat-extreme-long", "version": "0.1-draft", "effectiveDate": "2026-12-23", "source": "awaiting clinicians", "sourceDate": "2026-12-23", "when": {"level": "extreme", "duration": "long"}, "action": "indoors", "message": "heat.extreme.long", "approvedBy": []}
+  ]
+}

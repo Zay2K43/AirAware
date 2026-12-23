@@ -80,5 +80,13 @@
   "air.unhealthy.long": "Move this indoors or pick another day. If it goes ahead, make it shorter and easier with more breaks. Follow your child's asthma action plan.",
   "air.veryUnhealthy.short": "Move this indoors or pick another day. Follow your child's asthma action plan.",
   "air.hazardous.short": "Move this indoors or pick another day. Follow your child's asthma action plan.",
-  "air.hazardous.long": "Move this indoors or pick another day. Follow your child's asthma action plan."
+  "air.hazardous.long": "Move this indoors or pick another day. Follow your child's asthma action plan.",
+  "heat.low.short": "Heat is low. Go ahead as planned.",
+  "heat.low.long": "Heat is low. Go ahead as planned.",
+  "heat.moderate.short": "Bring water, use shade and take breaks.",
+  "heat.moderate.long": "Bring water, use shade and take breaks.",
+  "heat.high.short": "Make it shorter or easier, or pick a cooler time.",
+  "heat.high.long": "Make it shorter or easier, or pick a cooler time.",
+  "heat.extreme.short": "It is too hot for this outside. Move it indoors or pick another day.",
+  "heat.extreme.long": "It is too hot for this outside. Move it indoors or pick another day."
 }
