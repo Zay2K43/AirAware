@@ -1,0 +1,10 @@
+.panel {
+  background: var(--color-accent-tint);
+  border: var(--border-thin) solid var(--color-accent);
+  border-radius: var(--radius-control);
+  padding: var(--space-4);
+}
+
+.panel > * {
+  margin: 0;
+}

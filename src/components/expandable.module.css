@@ -1,0 +1,19 @@
+.expandable {
+  border-top: var(--border-thin) solid var(--color-line);
+}
+
+.summary {
+  min-height: var(--tap-height);
+  padding-block: var(--space-3);
+  color: var(--color-accent);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.content {
+  font-size: var(--text-small);
+  color: var(--color-text-quiet);
+}

@@ -1,5 +1,13 @@
-/* Plain on purpose. Colors and sizes arrive in step 2.1. */
 .banner {
-  border-bottom: 2px solid currentColor;
-  font-weight: 600;
+  background: var(--color-card);
+  border-bottom: var(--border-thin) solid var(--color-control-border);
+  padding: var(--space-2) var(--space-4);
+  padding-top: max(var(--space-2), env(safe-area-inset-top));
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  text-align: center;
+}
+
+.banner p {
+  margin: 0;
 }
