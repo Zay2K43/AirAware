@@ -34,3 +34,4 @@
 | 6.2 | 2026-12-23 | The collector reads AirNow: Houston forecasts and readings, copied exactly. | On 2026-12-23 AirNow’s file had no Houston readings, only forecasts. Watch this over the recorder’s two weeks. |
 | 6.3 | 2026-12-23 | The collector reads hourly heat (WBGT) for all six areas. | Confirm the WBGT choice with the recorder report. Clinicians: see the heat index question in docs/SETTINGS.md. |
 | 6.4 | 2026-12-23 | The collector reads NOAA hourly ozone for all six areas. A value’s hour is its start time (idp_validtime; its end time is one hour later), checked against a saved response. | Model output only: it never sets the category. |
+| 6.5 | 2026-12-23 | The collector reads NOAA hourly fine particles. Ozone and particles fail separately. | The values do change hour to hour (checked in the saved response), so the plan’s stop condition did not apply. |
