@@ -1,0 +1,8 @@
+[
+  { "id": "central", "name": { "en": "Central Houston", "es": "Centro de Houston" }, "latitude": 29.76, "longitude": -95.37, "status": "test" },
+  { "id": "north", "name": { "en": "North", "es": "Norte" }, "latitude": 29.95, "longitude": -95.4, "status": "test" },
+  { "id": "east", "name": { "en": "East and Ship Channel", "es": "Este y Canal de Navegación" }, "latitude": 29.74, "longitude": -95.2, "status": "test" },
+  { "id": "southeast", "name": { "en": "Southeast and Clear Lake", "es": "Sureste y Clear Lake" }, "latitude": 29.56, "longitude": -95.1, "status": "test" },
+  { "id": "southwest", "name": { "en": "Southwest", "es": "Suroeste" }, "latitude": 29.65, "longitude": -95.55, "status": "test" },
+  { "id": "west", "name": { "en": "West and Katy", "es": "Oeste y Katy" }, "latitude": 29.78, "longitude": -95.73, "status": "test" }
+]
