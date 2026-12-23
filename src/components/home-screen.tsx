@@ -7,6 +7,8 @@ import { headlineKey } from "@/lib/headline";
 import type { Language } from "@/lib/language";
 import { t } from "@/lib/messages";
 import { rules } from "@/lib/rules";
+import { readSaved, save } from "@/lib/storage";
+import { houstonDate, houstonToUtc } from "@/lib/time";
 import { getAnswer } from "../engine/answer";
 import { settings } from "../../shared/settings";
 import { useAirData } from "@/lib/use-air-data";
@@ -20,7 +22,18 @@ import { Questions } from "./questions";
 export function HomeScreen({ lang }: { lang: Language }) {
   const air = useAirData();
   const now = useNow();
-  const [choices, setChoices] = useState<Partial<Choices>>({});
+  // Nothing drawn before the data arrives depends on these, so reading them here is fine.
+  const [picked, setPicked] = useState<Partial<Choices>>(() => {
+    const { areaId, activityId, startHour } = readSaved();
+    return { areaId, activityId, startHour };
+  });
+  // A start time that has passed is asked again.
+  const passed = now && typeof picked.startHour === "number" && houstonToUtc(houstonDate(now), picked.startHour) < now;
+  const choices = passed ? { ...picked, startHour: undefined } : picked;
+  function choose(next: Partial<Choices>) {
+    setPicked(next);
+    save(next);
+  }
   const chosen = choices.areaId && choices.activityId && choices.startHour !== undefined;
   const result =
     air.status === "ready" && now && chosen ? getAnswer(air.data, choices as Choices, now, rules, settings) : null;
@@ -45,7 +58,7 @@ export function HomeScreen({ lang }: { lang: Language }) {
       {air.status === "unavailable" && <NotEnoughData lang={lang} />}
       {air.status === "ready" && now && (
         <>
-          <Questions lang={lang} now={now} choices={choices} onChange={setChoices} />
+          <Questions lang={lang} now={now} choices={choices} onChange={choose} />
           {result && <ResultView lang={lang} result={result} startHour={choices.startHour!} now={now} />}
         </>
       )}

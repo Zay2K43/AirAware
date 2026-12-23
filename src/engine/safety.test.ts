@@ -1,7 +1,7 @@
 // The rules that can never break, tried on thousands of random days.
 // The minimum advice table below is written by hand on purpose: it must not come from rules/.
 import * as fc from "fast-check";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { Answer, Result } from "../../shared/answer";
 import type { Choices } from "../../shared/choices";
 import { categories, parseAirData, pollutants, type AirData, type Category } from "../../shared/data-format";
@@ -14,6 +14,8 @@ import { getAnswer } from "./answer";
 import { heatByHour, heatLevel } from "./heat";
 
 const runs = { numRuns: 1000 };
+// A thousand days per rule takes longer than the usual 5 seconds on GitHub's machines.
+vi.setConfig({ testTimeout: 60_000 });
 const day = "2027-04-12";
 const base = (() => {
   const parsed = parseAirData(buildSample("good-day", day));
