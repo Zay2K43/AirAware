@@ -38,6 +38,8 @@
 }
 
 .summary button {
+  /* Each row fills the column, so edges line up however the buttons wrap. */
+  flex: 1 1 auto;
   min-height: var(--tap-height);
   padding: var(--space-2) var(--space-3);
   background: var(--color-card);

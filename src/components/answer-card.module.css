@@ -14,7 +14,7 @@
   font-size: var(--text-answer);
   font-weight: var(--weight-answer);
   line-height: var(--line-tight);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .reason,
