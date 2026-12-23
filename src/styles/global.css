@@ -20,7 +20,7 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: var(--text-body);
   line-height: var(--line-normal);
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 h1,

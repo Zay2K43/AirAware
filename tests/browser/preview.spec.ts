@@ -21,7 +21,8 @@ test("choices are tall enough to tap, work by keyboard and fit at 200% text", as
   await page.keyboard.press("ArrowDown");
   await expect(page.getByRole("radio", { name: "North" })).toBeChecked();
 
-  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  // A wide font too, so this catches what happens on phones with wider system fonts.
+  await page.addStyleTag({ content: "html { font-size: 200% } body { font-family: Verdana, sans-serif }" });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
