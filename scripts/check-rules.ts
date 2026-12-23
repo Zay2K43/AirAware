@@ -2,6 +2,9 @@
 import { readdir, readFile } from "node:fs/promises";
 import messages from "../messages/en.json";
 import actions from "../rules/actions.json";
+// Loading these two checks them: a bad settings or areas file stops the check here.
+import "../shared/areas";
+import "../shared/settings";
 import { categories } from "../shared/data-format";
 import { heatTableSchema, strictnessSchema } from "../shared/rules";
 import { checkTable } from "./rules-lib";

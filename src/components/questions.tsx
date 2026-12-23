@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import areas from "../../config/areas.json";
+import { areas } from "../../shared/areas";
 import type { Choices } from "../../shared/choices";
 import { settings } from "../../shared/settings";
 import type { Language } from "@/lib/language";

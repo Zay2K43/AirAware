@@ -7,6 +7,16 @@
     "noaaRunMaxHours": 30,
     "weatherServiceMaxHours": 12
   },
+  "timing": {
+    "mode": "parts",
+    "status": "test",
+    "parts": {
+      "morning": { "start": 6, "end": 11 },
+      "midday": { "start": 11, "end": 15 },
+      "afternoon": { "start": 15, "end": 20 }
+    },
+    "minDifference": { "status": "test", "ozonePpb": 5, "pm25Ugm3": 5 }
+  },
   "activities": [
     { "id": "recess", "labelKey": "activity.recess", "minutes": 60, "duration": "short", "effort": "mixed" },
     { "id": "park", "labelKey": "activity.park", "minutes": 120, "duration": "long", "effort": "light" },
