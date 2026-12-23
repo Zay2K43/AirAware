@@ -20,5 +20,8 @@
   "answer.placeholder": "Your answer will appear here.",
   "page.beingWritten": "This page is being written.",
   "nav.language": "Language",
-  "nav.more": "More information"
+  "nav.more": "More information",
+  "data.loading": "Loading today's data.",
+  "data.notEnough": "We don't have enough current data.",
+  "data.noAdvice": "We can't give advice right now. Check AirNow for official air quality."
 }
