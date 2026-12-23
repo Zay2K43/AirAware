@@ -31,3 +31,4 @@
 | 5.2 | 2026-12-23 | One language button in the header keeps the page and choices and is remembered. "/" uses the saved language first. | With browser storage blocked, switching language asks the questions again. |
 | 5.3 | 2026-12-23 | The open page keeps up: rechecks every minute, downloads every 5 minutes and on return, keeps the last file if a download fails. | None |
 | 6.1 | 2026-12-23 | The collector frame: sources run side by side, a failure is recorded and the rest carry on, a bad result never replaces a good file. | Stage 6 is being built before the two-week recorder ends; choices that depend on it are re-checked then. |
+| 6.2 | 2026-12-23 | The collector reads AirNow: Houston forecasts and readings, copied exactly. | On 2026-12-23 AirNow’s file had no Houston readings, only forecasts. Watch this over the recorder’s two weeks. |
