@@ -1,0 +1,39 @@
+name: collect
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+# Two runs never overlap.
+concurrency:
+  group: collect
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Keeps each area's grid address between runs.
+      - uses: actions/cache@v6
+        with:
+          path: collector/state/grid-points.json
+          key: grid-points-${{ github.run_id }}
+          restore-keys: grid-points-
+      - run: npm run collect
+        env:
+          AIRNOW_API_KEY: ${{ secrets.AIRNOW_API_KEY }}
+      - id: stamp
+        run: echo "now=$(date -u +%Y-%m-%dT%H%MZ)" >> "$GITHUB_OUTPUT"
+      # The history that steps 11.1 and 11.3 look back through.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: airaware-${{ steps.stamp.outputs.now }}
+          path: public/data/airaware.json
+          retention-days: 90

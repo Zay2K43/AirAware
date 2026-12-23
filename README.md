@@ -17,3 +17,6 @@ Every change merged into `main` is tested and then put online. If a test fails, 
 1. On GitHub, open **Pull requests**, then **Closed**, and open the change that caused the problem.
 2. Click **Revert**, then create and merge the pull request it offers.
 3. The older version is online again a few minutes later. Nothing is erased, so you can bring the change back the same way.
+
+## Fresh data
+The `collect` job runs at 7 and 37 minutes past every hour. GitHub may start scheduled jobs late, and it switches schedules off in public repositories after 60 days without any activity. The alerts from step 7.4 catch both.
