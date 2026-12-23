@@ -3,7 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import messages from "../messages/en.json";
 import actions from "../rules/actions.json";
 import { categories } from "../shared/data-format";
-import { strictnessSchema } from "../shared/rules";
+import { heatTableSchema, strictnessSchema } from "../shared/rules";
 import { checkTable } from "./rules-lib";
 
 /** The levels each table has to cover. */
@@ -13,6 +13,7 @@ const levels: Record<string, readonly string[]> = {
 };
 
 strictnessSchema.parse(actions);
+heatTableSchema.parse(JSON.parse(await readFile("rules/heat.json", "utf8")));
 const errors: string[] = [];
 for (const file of await readdir("rules")) {
   if (!file.endsWith(".json") || file === "actions.json") continue;

@@ -20,3 +20,4 @@
 | 4.1 | 2026-12-23 | Defined the advice rule format, the lookup, and a check for broken, overlapping or missing rules. | None |
 | 4.2 | 2026-12-23 | The engine finds today's air level from AirNow and refuses old data. | Age limits are test values. |
 | 4.3 | 2026-12-23 | Added the twelve air quality rules, data only. | Send rules/air.json to the clinicians. Compare it with section 7 of the requirements document. |
+| 4.4 | 2026-12-23 | Added the heat table (fake cutoffs 77.7, 88.8, 99.9, marked test) and the stricter-one-wins logic. | Clinicians must give real heat cutoffs. Ask them whether heat advice alone should also mention the action plan. |

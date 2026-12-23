@@ -31,8 +31,26 @@ export const ruleSchema = z.object({
 
 export const ruleTableSchema = z.object({ rules: z.array(ruleSchema) });
 
+const cutoffsSchema = z.object({
+  status: z.enum(["test", "approved"]),
+  moderate: z.number(),
+  high: z.number(),
+  extreme: z.number(),
+});
+
+export const heatTableSchema = z.object({
+  cutoffs: z.object({ wbgtF: cutoffsSchema, heatIndexF: cutoffsSchema }),
+  rules: z.array(ruleSchema),
+});
+
 /** How strict each action is. Air and heat are compared by this number only. */
 export const strictnessSchema = z.record(z.enum(actions), z.int());
 
 export type Rule = z.infer<typeof ruleSchema>;
 export type Strictness = z.infer<typeof strictnessSchema>;
+export type Cutoffs = z.infer<typeof cutoffsSchema>;
+export type RuleTables = {
+  air: Rule[];
+  heat: z.infer<typeof heatTableSchema>;
+  strictness: Strictness;
+};
