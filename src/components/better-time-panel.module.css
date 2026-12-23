@@ -1,0 +1,21 @@
+.label,
+.reason {
+  font-size: var(--text-small);
+}
+
+.label {
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+}
+
+.time {
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-answer);
+  line-height: var(--line-tight);
+}
+
+.label,
+.time,
+.reason {
+  margin: 0;
+}

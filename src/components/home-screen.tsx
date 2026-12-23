@@ -33,7 +33,7 @@ export function HomeScreen({ lang }: { lang: Language }) {
           <Questions lang={lang} now={now} choices={choices} onChange={setChoices} />
           {/* Step 4.7 replaces the sample with an answer worked out from the rules. */}
           {chosen && (
-            <AnswerCard lang={lang} answer={placeholderAnswer(houstonDate(now))} startHour={choices.startHour!} sample />
+            <AnswerCard lang={lang} answer={placeholderAnswer(houstonDate(now))} startHour={choices.startHour!} now={now} sample />
           )}
         </>
       )}

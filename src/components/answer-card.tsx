@@ -4,6 +4,7 @@ import { headlineKey, reasonKey } from "@/lib/headline";
 import type { Language } from "@/lib/language";
 import { t } from "@/lib/messages";
 import { clockTime, houstonToUtc } from "@/lib/time";
+import { BetterTimePanel } from "./better-time-panel";
 import { Card } from "./card";
 import { CategoryBadge } from "./category-badge";
 import styles from "./answer-card.module.css";
@@ -14,16 +15,20 @@ type Props = {
   startHour: Choices["startHour"];
   /** Marks a made-up answer. */
   sample?: boolean;
+  /** The current time. */
+  now: string;
 };
 
 /** Displays an answer in its fixed order. It decides nothing. */
-export function AnswerCard({ lang, answer, startHour, sample }: Props) {
+export function AnswerCard({ lang, answer, startHour, sample, now }: Props) {
   const { air } = answer;
   return (
     <Card>
       <div className={styles.answer} data-answer>
         {sample && <p className={styles.label}>{t(lang, "answer.sample")}</p>}
         <h2 className={styles.headline}>{t(lang, headlineKey(answer))}</h2>
+
+        <BetterTimePanel lang={lang} answer={answer} now={now} />
 
         <div className={styles.reason}>
           <p>{t(lang, reasonKey(answer))}</p>

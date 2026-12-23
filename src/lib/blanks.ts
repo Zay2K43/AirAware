@@ -2,5 +2,10 @@
 export const blanks = {
   "data.airFrom": ["time"],
   "air.aqi": ["value"],
+  "panel.before": ["end"],
+  "panel.beforeOne": ["end"],
+  "panel.after": ["start"],
+  "panel.afterOne": ["start"],
+  "panel.range": ["start", "end"],
   "adjust.atTime": ["time"],
 } as const;
