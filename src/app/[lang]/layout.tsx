@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
-import { languages } from "@/lib/language";
+import { TestBanner } from "@/components/test-banner";
+import { testMetadata } from "@/lib/search-engines";
+import { languages, type Language } from "@/lib/language";
 
-export const metadata: Metadata = { title: "AirAware" };
+export const metadata = testMetadata;
 
 // Only /en/ and /es/ are built. Any other language shows "page not found".
 export const dynamicParams = false;
@@ -13,7 +14,10 @@ export default async function LanguageLayout({ children, params }: LayoutProps<"
   const { lang } = await params;
   return (
     <html lang={lang}>
-      <body>{children}</body>
+      <body>
+        <TestBanner lang={lang as Language} />
+        {children}
+      </body>
     </html>
   );
 }

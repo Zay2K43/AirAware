@@ -1,11 +1,15 @@
-import type { Metadata } from "next";
+import { TestBanner } from "@/components/test-banner";
+import { testMetadata } from "@/lib/search-engines";
 
-export const metadata: Metadata = { title: "AirAware" };
+export const metadata = testMetadata;
 
 export default function RootAddressLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <TestBanner />
+        {children}
+      </body>
     </html>
   );
 }

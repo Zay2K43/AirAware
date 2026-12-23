@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
+import { TestBanner } from "@/components/test-banner";
+import { testMetadata } from "@/lib/search-engines";
 
-export const metadata: Metadata = { title: "AirAware" };
+export const metadata = testMetadata;
 
 export default function NotFound() {
   return (
     <html lang="en">
       <body>
+        <TestBanner />
         <main>
           <h1>AirAware</h1>
           <p>Page not found.</p>
