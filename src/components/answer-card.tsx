@@ -1,0 +1,47 @@
+import type { Answer } from "../../shared/answer";
+import type { Choices } from "../../shared/choices";
+import { headlineKey, reasonKey } from "@/lib/headline";
+import type { Language } from "@/lib/language";
+import { t } from "@/lib/messages";
+import { clockTime, houstonToUtc } from "@/lib/time";
+import { Card } from "./card";
+import { CategoryBadge } from "./category-badge";
+import styles from "./answer-card.module.css";
+
+type Props = {
+  lang: Language;
+  answer: Answer;
+  startHour: Choices["startHour"];
+  /** Marks a made-up answer. */
+  sample?: boolean;
+};
+
+/** Displays an answer in its fixed order. It decides nothing. */
+export function AnswerCard({ lang, answer, startHour, sample }: Props) {
+  const { air } = answer;
+  return (
+    <Card>
+      <div className={styles.answer} data-answer>
+        {sample && <p className={styles.label}>{t(lang, "answer.sample")}</p>}
+        <h2 className={styles.headline}>{t(lang, headlineKey(answer))}</h2>
+
+        <div className={styles.reason}>
+          <p>{t(lang, reasonKey(answer))}</p>
+          <CategoryBadge category={air.category} label={t(lang, `category.${air.category}`)} />
+          {air.aqi !== null && <p>{t(lang, "air.aqi", { value: String(air.aqi) })}</p>}
+          <p className={styles.quiet}>{t(lang, "air.regionNote")}</p>
+          {air.from === "reading" && <p className={styles.quiet}>{t(lang, "air.preliminary")}</p>}
+        </div>
+
+        <div className={styles.adjust}>
+          <h3 className={styles.label}>
+            {startHour === "flexible" ? t(lang, "adjust.activity") : t(lang, "adjust.atTime", { time: clockTime(houstonToUtc(answer.day, startHour), lang) })}
+          </h3>
+          {answer.advice.map((item) => (
+            <p key={item.ruleId}>{t(lang, item.messageKey as "air.usg.long")}</p>
+          ))}
+        </div>
+      </div>
+    </Card>
+  );
+}

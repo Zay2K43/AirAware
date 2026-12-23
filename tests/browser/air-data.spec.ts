@@ -27,7 +27,7 @@ for (const [name, setup] of [
     await expect(page.getByRole("heading", { name: en["data.notEnough"] })).toBeVisible();
     await expect(page.getByRole("link", { name: en["link.airnow"] })).toHaveAttribute("href", /airnow\.gov/);
     await expect(page.getByText(en["safety.sentence"])).toBeVisible();
-    await expect(page.getByText(en["answer.placeholder"])).toHaveCount(0);
+    await expect(page.locator("[data-answer]")).toHaveCount(0);
   });
 }
 
