@@ -290,5 +290,41 @@
   "note.noReading": {
     "text": "No hay una lectura reciente del aire, así que esto usa solo el pronóstico.",
     "status": "draft"
+  },
+  "air.good.short": {
+    "text": "Siga con el plan.",
+    "status": "draft"
+  },
+  "air.moderate.short": {
+    "text": "Siga con el plan. Esté atento a los síntomas si su hijo es muy sensible a la contaminación del aire.",
+    "status": "draft"
+  },
+  "air.moderate.long": {
+    "text": "Siga con el plan. Esté atento a los síntomas si su hijo es muy sensible a la contaminación del aire.",
+    "status": "draft"
+  },
+  "air.usg.short": {
+    "text": "Una actividad corta al aire libre está bien. Esté atento a los síntomas y siga el plan de acción contra el asma de su hijo.",
+    "status": "draft"
+  },
+  "air.unhealthy.short": {
+    "text": "Haga más pausas y mantenga un esfuerzo suave. Esté atento a los síntomas y siga el plan de acción contra el asma de su hijo.",
+    "status": "draft"
+  },
+  "air.unhealthy.long": {
+    "text": "Cámbielo a un lugar cerrado o elija otro día. Si se hace de todos modos, que sea más corto y suave, con más pausas. Siga el plan de acción contra el asma de su hijo.",
+    "status": "draft"
+  },
+  "air.veryUnhealthy.short": {
+    "text": "Cámbielo a un lugar cerrado o elija otro día. Siga el plan de acción contra el asma de su hijo.",
+    "status": "draft"
+  },
+  "air.hazardous.short": {
+    "text": "Cámbielo a un lugar cerrado o elija otro día. Siga el plan de acción contra el asma de su hijo.",
+    "status": "draft"
+  },
+  "air.hazardous.long": {
+    "text": "Cámbielo a un lugar cerrado o elija otro día. Siga el plan de acción contra el asma de su hijo.",
+    "status": "draft"
   }
 }

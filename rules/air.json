@@ -1,0 +1,16 @@
+{
+  "rules": [
+    {"id": "air-good-short", "version": "0.1-draft", "effectiveDate": "2026-12-23", "source": "EPA-456/F-14-003", "sourceDate": "2014-08", "when": {"level": "good", "duration": "short"}, "action": "asPlanned", "message": "air.good.short", "approvedBy": []},
+    {"id": "air-good-long", "version": "0.1-draft", "effectiveDate": "2026-12-23", "source": "EPA-456/F-14-003", "sourceDate": "2014-08", "when": {"level": "good", "duration": "long"}, "action": "asPlanned", "message": "air.good.long", "approvedBy": []},
+    {"id": "air-moderate-short", "version": "0.1-draft", "effectiveDate": "2026-12-23", "source": "EPA-456/F-14-003", "sourceDate": "2014-08", "when": {"level": "moderate", "duration": "short"}, "action": "watch", "message": "air.moderate.short", "approvedBy": []},
+    {"id": "air-moderate-long", "version": "0.1-draft", "effectiveDate": "2026-12-23", "source": "EPA-456/F-14-003", "sourceDate": "2014-08", "when": {"level": "moderate", "duration": "long"}, "action": "watch", "message": "air.moderate.long", "approvedBy": []},
+    {"id": "air-usg-short", "version": "0.1-draft", "effectiveDate": "2026-12-23", "source": "EPA-456/F-14-003", "sourceDate": "2014-08", "when": {"level": "usg", "duration": "short"}, "action": "watch", "message": "air.usg.short", "approvedBy": []},
+    {"id": "air-usg-long", "version": "0.1-draft", "effectiveDate": "2026-12-23", "source": "EPA-456/F-14-003", "sourceDate": "2014-08", "when": {"level": "usg", "duration": "long"}, "action": "ease", "message": "air.usg.long", "approvedBy": []},
+    {"id": "air-unhealthy-short", "version": "0.1-draft", "effectiveDate": "2026-12-23", "source": "EPA-456/F-14-003", "sourceDate": "2014-08", "when": {"level": "unhealthy", "duration": "short"}, "action": "ease", "message": "air.unhealthy.short", "approvedBy": []},
+    {"id": "air-unhealthy-long", "version": "0.1-draft", "effectiveDate": "2026-12-23", "source": "EPA-456/F-14-003", "sourceDate": "2014-08", "when": {"level": "unhealthy", "duration": "long"}, "action": "indoors", "message": "air.unhealthy.long", "approvedBy": []},
+    {"id": "air-veryUnhealthy-short", "version": "0.1-draft", "effectiveDate": "2026-12-23", "source": "EPA-456/F-14-003", "sourceDate": "2014-08", "when": {"level": "veryUnhealthy", "duration": "short"}, "action": "indoors", "message": "air.veryUnhealthy.short", "approvedBy": []},
+    {"id": "air-veryUnhealthy-long", "version": "0.1-draft", "effectiveDate": "2026-12-23", "source": "EPA-456/F-14-003", "sourceDate": "2014-08", "when": {"level": "veryUnhealthy", "duration": "long"}, "action": "indoors", "message": "air.veryUnhealthy.long", "approvedBy": []},
+    {"id": "air-hazardous-short", "version": "0.1-draft", "effectiveDate": "2026-12-23", "source": "EPA-456/F-14-003", "sourceDate": "2014-08", "when": {"level": "hazardous", "duration": "short"}, "action": "indoors", "message": "air.hazardous.short", "approvedBy": [], "needsClinicianText": true},
+    {"id": "air-hazardous-long", "version": "0.1-draft", "effectiveDate": "2026-12-23", "source": "EPA-456/F-14-003", "sourceDate": "2014-08", "when": {"level": "hazardous", "duration": "long"}, "action": "indoors", "message": "air.hazardous.long", "approvedBy": [], "needsClinicianText": true}
+  ]
+}
