@@ -6,8 +6,9 @@ import { ChoiceButton } from "@/components/choice-button";
 import { Expandable } from "@/components/expandable";
 import { HighlightPanel } from "@/components/highlight-panel";
 import { Notice } from "@/components/notice";
+import { ResultView } from "@/components/result-view";
 import { t } from "@/lib/messages";
-import { panelPreviews, previewNow, previews } from "./answers";
+import { panelPreviews, previewNow, previews, states } from "./answers";
 import styles from "./preview.module.css";
 
 // Made-up text, only for the owner and reviewers. Step 10.2 removes this page from the family version.
@@ -62,9 +63,11 @@ export default function PreviewPage() {
             ))}
           </ul>
         </Card>
-        {previews.map((answer, i) => (
-          <AnswerCard key={i} lang="en" answer={answer} startHour={16} now={previewNow} />
-        ))}
+        <div className={styles.badges} data-examples>
+          {previews.map((answer, i) => (
+            <AnswerCard key={i} lang="en" answer={answer} startHour={16} now={previewNow} />
+          ))}
+        </div>
         <Card>
           <h2>Better-time panel</h2>
           <div className={styles.badges}>
@@ -77,7 +80,17 @@ export default function PreviewPage() {
             ))}
           </div>
         </Card>
-        <p>{t("en", "safety.sentence")}</p>
+        {(["en", "es"] as const).map((code) =>
+          states.map(({ id, title, result }) => (
+            <section key={`${code}-${id}`} data-state={id} lang={code} className={styles.badges}>
+              <h2 lang="en">
+                {title} ({code})
+              </h2>
+              <ResultView lang={code} result={result} startHour={16} now={previewNow} />
+              <p>{t(code, "safety.sentence")}</p>
+            </section>
+          )),
+        )}
       </main>
     </>
   );

@@ -7,6 +7,7 @@ import { clockTime, houstonToUtc } from "@/lib/time";
 import { BetterTimePanel } from "./better-time-panel";
 import { Card } from "./card";
 import { CategoryBadge } from "./category-badge";
+import { InfoIcon } from "./icons";
 import styles from "./answer-card.module.css";
 
 type Props = {
@@ -30,6 +31,14 @@ export function AnswerCard({ lang, answer, startHour, sample, now }: Props) {
 
         <BetterTimePanel lang={lang} answer={answer} now={now} />
 
+        {answer.notes.map((note) => (
+          // Missing heat can matter more than air, so its note gets a box.
+          <p key={note} className={note === "note.noHeatData" ? styles.important : styles.quiet}>
+            {note === "note.noHeatData" && <InfoIcon />}
+            <span>{t(lang, note as "note.noReading")}</span>
+          </p>
+        ))}
+
         <div className={styles.reason}>
           <p>{t(lang, reasonKey(answer))}</p>
           <CategoryBadge category={air.category} label={t(lang, `category.${air.category}`)} />
@@ -38,7 +47,7 @@ export function AnswerCard({ lang, answer, startHour, sample, now }: Props) {
           {air.from === "reading" && <p className={styles.quiet}>{t(lang, "air.preliminary")}</p>}
         </div>
 
-        <div className={styles.adjust}>
+        <div className={styles.adjust} data-advice>
           <h3 className={styles.label}>
             {startHour === "flexible" ? t(lang, "adjust.activity") : t(lang, "adjust.atTime", { time: clockTime(houstonToUtc(answer.day, startHour), lang) })}
           </h3>

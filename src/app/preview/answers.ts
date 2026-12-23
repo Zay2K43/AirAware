@@ -1,5 +1,5 @@
 // Made-up answers for the gallery. Step 4.7 builds these with the engine instead.
-import type { Answer } from "../../../shared/answer";
+import type { Answer, Result } from "../../../shared/answer";
 import { placeholderAnswer } from "@/lib/placeholder-answer";
 import { houstonToUtc } from "@/lib/time";
 
@@ -30,6 +30,20 @@ const window = (start: number, end: number): Answer => ({
   ...orange,
   betterTime: { type: "hours", startsAt: houstonToUtc("2027-04-12", start), endsAt: houstonToUtc("2027-04-12", end), because: "ozone", relation: "earlier" },
 });
+
+const similar: Answer = { ...orange, betterTime: { type: "similar" } };
+
+/** Every screen for missing, old and finished data. */
+export const states: { id: string; title: string; result: Result }[] = [
+  { id: "notEnoughData", title: "Not enough data", result: { kind: "notEnoughData" } },
+  { id: "dayOver", title: "Day over", result: { kind: "dayOver" } },
+  { id: "noTimingData", title: "No timing data", result: { ...orange, betterTime: { type: "none", reason: "noTimingData" }, notes: ["note.noTimingData"] } },
+  { id: "noHeatData", title: "No heat data", result: { ...orange, betterTime: { type: "none", reason: "noHeatData" }, notes: ["note.noHeatData"] } },
+  { id: "noReading", title: "No recent reading", result: { ...orange, notes: ["note.noReading"] } },
+  { id: "similar", title: "Similar all day", result: similar },
+  { id: "goodAllDay", title: "Good all day", result: good },
+  { id: "indoors", title: "Indoors", result: indoors },
+];
 
 /** One answer for each form the panel can take. */
 export const panelPreviews: Answer[] = [

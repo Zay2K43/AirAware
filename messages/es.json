@@ -274,5 +274,21 @@
   "panel.heat": {
     "text": "Se pronostica menos calor en ese horario.",
     "status": "draft"
+  },
+  "state.dayOver": {
+    "text": "El horario de hoy ya terminó. Vuelva a revisar por la mañana.",
+    "status": "draft"
+  },
+  "note.noTimingData": {
+    "text": "Ahora no podemos comparar horarios.",
+    "status": "draft"
+  },
+  "note.noHeatData": {
+    "text": "El calor no está incluido. Revíselo antes de salir.",
+    "status": "draft"
+  },
+  "note.noReading": {
+    "text": "No hay una lectura reciente del aire, así que esto usa solo el pronóstico.",
+    "status": "draft"
   }
 }
