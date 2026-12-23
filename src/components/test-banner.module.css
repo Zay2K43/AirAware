@@ -1,0 +1,5 @@
+/* Plain on purpose. Colors and sizes arrive in step 2.1. */
+.banner {
+  border-bottom: 2px solid currentColor;
+  font-weight: 600;
+}
