@@ -1,0 +1,19 @@
+{
+  "app.name": "AirAware",
+  "app.tagline": "Find the better time to be active outside today.",
+  "banner.test": "Test version. Do not use for decisions.",
+  "safety.sentence": "Symptoms matter more than this forecast. If your child is struggling to breathe, follow the action plan and call 911.",
+  "category.good": "Good",
+  "category.moderate": "Moderate",
+  "category.usg": "Unhealthy for Sensitive Groups",
+  "category.unhealthy": "Unhealthy",
+  "category.veryUnhealthy": "Very Unhealthy",
+  "category.hazardous": "Hazardous",
+  "link.airnow": "See AirNow for official air quality",
+  "page.rules": "Rules and sources",
+  "page.privacy": "Privacy",
+  "language.en": "English",
+  "language.es": "Español",
+  "notFound.message": "Page not found.",
+  "data.airFrom": "Air data from {time}."
+}

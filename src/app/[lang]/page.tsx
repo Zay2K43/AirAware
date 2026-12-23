@@ -1,16 +1,12 @@
 import type { Language } from "@/lib/language";
-
-const setupLine: Record<Language, string> = {
-  en: "Setup works.",
-  es: "La configuración funciona.",
-};
+import { t } from "@/lib/messages";
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
-  const { lang } = await params;
+  const lang = (await params).lang as Language;
   return (
     <main>
-      <h1>AirAware</h1>
-      <p>{setupLine[lang as Language]}</p>
+      <h1>{t(lang, "app.name")}</h1>
+      <p>{t(lang, "app.tagline")}</p>
     </main>
   );
 }
