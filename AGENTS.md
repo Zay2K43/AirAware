@@ -10,7 +10,7 @@ One scheduled job collects public data and writes one small JSON file. The app i
 - Before changing anything, create a git branch named step-X-Y for the step number, then tell me which files you will add or change.
 - If my prompt conflicts with this rulebook or with existing code, stop and ask me.
 - When you finish, run the check command and fix what fails. Never delete, skip or weaken a test to make it pass. Never say a check passed unless you ran it.
-- Then commit, push the branch and open a pull request. I merge it, not you.
+- Then commit, push the branch and open a pull request. Once its checks pass, merge it (I gave this permission on 2026-12-23; it does not cover clinician, translator or legal approvals).
 - End by telling me what changed, how I can see it, and anything you assumed.
 - Add a row to docs/PROGRESS.md for every step.
 
