@@ -37,6 +37,11 @@
   column-gap: var(--space-5);
 }
 
+.footer {
+  border-top: var(--border-thin) solid var(--color-line);
+  padding-top: var(--space-2);
+}
+
 .languages a,
 .footer a {
   display: inline-flex;

@@ -12,6 +12,7 @@ import { useAirData } from "@/lib/use-air-data";
 import { useNow } from "@/lib/use-now";
 import { ResultView } from "./result-view";
 import { NotEnoughData } from "./not-enough-data";
+import { Loading } from "./loading";
 import { PageFrame } from "./page-frame";
 import { Questions } from "./questions";
 
@@ -36,7 +37,7 @@ export function HomeScreen({ lang }: { lang: Language }) {
       <p role="status" className="visually-hidden">
         {announcement}
       </p>
-      {air.status === "loading" && <p aria-hidden="true">{t(lang, "data.loading")}</p>}
+      {air.status === "loading" && <Loading />}
       {air.status === "unavailable" && <NotEnoughData lang={lang} />}
       {air.status === "ready" && now && (
         <>

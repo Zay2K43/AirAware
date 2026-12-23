@@ -3,6 +3,13 @@ import en from "../../messages/en.json" with { type: "json" };
 import es from "../../messages/es.json" with { type: "json" };
 import { loadSample } from "./data";
 
+test("while loading, shows gray shapes and tells screen readers", async ({ page }) => {
+  await page.route("**/data/airaware.json", () => {}); // never answers
+  await page.goto("/en/");
+  await expect(page.locator("[data-loading]")).toBeVisible();
+  await expect(page.getByRole("status")).toHaveText(en["data.loading" as keyof typeof en]);
+});
+
 test("shows how old the data is", async ({ page }) => {
   await loadSample(page, "good-day");
   await page.goto("/en/");

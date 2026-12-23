@@ -16,3 +16,4 @@
 | 3.4 | 2026-12-23 | Added the answer card with a labeled sample answer: headline, reason, air category, adjustment. Three versions on /preview/. | Sample answer until step 4.7. |
 | 3.5 | 2026-12-23 | Added the better-time panel in every form. It never shows numbers, categories or AQI. | None |
 | 3.6 | 2026-12-23 | Built all eight missing, old and finished screens, a full gallery on /preview/, and one screen reader announcement. | Read the gallery and note confusing wording. |
+| 3.7 | 2026-12-23 | Design polish: calmer headline wrapping, even summary buttons, gray loading shapes, footer line. A fade was tried and removed: advice should appear at full contrast. | Reviewed by the builder; show it to someone and ask if they would trust it. |
