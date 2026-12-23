@@ -91,7 +91,8 @@ export function pickBetterTime(input: TimingInput): Timing {
       : left
           .filter((hour) => fits(touchedHours(hour, activity)))
           .map((hour) => ({ start: hour, end: hour + length, ...score(touchedHours(hour, activity)) }));
-  if (!options.length) return none("noTimingData");
+  // With one option there is nothing to compare. "Morning" is the exception: it is advice, not a comparison.
+  if (options.length < (morning ? 1 : 2)) return none("noTimingData");
 
   // C. Lowest level, then lowest modeled value, then earliest.
   const ranked = [...options].sort((a, b) => a.level - b.level || a.value - b.value || a.start - b.start);
