@@ -44,7 +44,9 @@ export function HomeScreen({ lang }: { lang: Language }) {
       : air.status === "unavailable"
         ? t(lang, "data.notEnough")
         : !result
-          ? ""
+          ? passed
+            ? t(lang, "time.passed")
+            : ""
           : result.kind === "answer"
             ? t(lang, headlineKey(result))
             : t(lang, result.kind === "dayOver" ? "state.dayOver" : "data.notEnough");
