@@ -283,6 +283,10 @@
     "text": "El calor no está incluido. Revíselo antes de salir.",
     "status": "draft"
   },
+  "note.someHeatMissing": {
+    "text": "Faltan algunos datos de calor. Revise el calor antes de salir.",
+    "status": "draft"
+  },
   "note.noReading": {
     "text": "No hay una lectura reciente del aire, así que esto usa solo el pronóstico.",
     "status": "draft"

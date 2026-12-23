@@ -18,6 +18,9 @@ type Props = {
   now: string;
 };
 
+/** Missing heat matters enough to stand out. */
+const heatNote = (note: string) => note === "note.noHeatData" || note === "note.someHeatMissing";
+
 /** Displays an answer in its fixed order. It decides nothing. */
 export function AnswerCard({ lang, answer, startHour, now }: Props) {
   const { air } = answer;
@@ -30,8 +33,8 @@ export function AnswerCard({ lang, answer, startHour, now }: Props) {
 
         {answer.notes.map((note) => (
           // Missing heat can matter more than air, so its note gets a box.
-          <p key={note} className={note === "note.noHeatData" ? styles.important : styles.quiet}>
-            {note === "note.noHeatData" && <InfoIcon />}
+          <p key={note} className={heatNote(note) ? styles.important : styles.quiet}>
+            {heatNote(note) && <InfoIcon />}
             <span>{t(lang, note as "note.noReading")}</span>
           </p>
         ))}

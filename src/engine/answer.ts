@@ -33,7 +33,7 @@ export function getAnswer(data: AirData, choices: Choices, now: string, rules: R
   const { action, mainProblem, advice, heatMissing } = adviceFor(air, heat, hours, activity, rules);
 
   const notes: Answer["notes"] = [...air.notes];
-  if (heatMissing) notes.push("note.noHeatData");
+  if (heatMissing) notes.push(hours.some((hour) => heat?.has(hour)) ? "note.someHeatMissing" : "note.noHeatData");
   if (timing.betterTime.type === "none" && timing.betterTime.reason === "noTimingData") notes.push("note.noTimingData");
 
   return {

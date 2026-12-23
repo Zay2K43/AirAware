@@ -96,9 +96,12 @@ describe("advice for the chosen time", () => {
     expect(advise("good", heat("low", "extreme"))).toMatchObject({ action: "indoors", mainProblem: "heat" });
   });
 
-  it("uses air only, and says so, when any touched hour has no heat", () => {
-    for (const map of [null, heat("extreme", undefined), heat(undefined, "low")]) {
-      expect(advise("usg", map)).toMatchObject({ action: "ease", mainProblem: "air", heatMissing: true });
-    }
+  it("uses air only, and says so, when there is no heat", () => {
+    expect(advise("usg", null)).toMatchObject({ action: "ease", mainProblem: "air", heatMissing: true });
+  });
+
+  it("still counts the heat it does know when another touched hour has none", () => {
+    expect(advise("usg", heat("extreme", undefined))).toMatchObject({ action: "indoors", mainProblem: "heat", heatMissing: true });
+    expect(advise("usg", heat(undefined, "low"))).toMatchObject({ action: "ease", mainProblem: "air", heatMissing: true });
   });
 });

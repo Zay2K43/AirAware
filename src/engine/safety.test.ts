@@ -195,13 +195,37 @@ describe("rules that can never break", () => {
         const after = solve(less);
         if (!answered(before) || !answered(after)) return;
         const notes = after.notes.join(" ");
-        if (action(after) < action(before)) expect(notes).toMatch(/note\.(noReading|noHeatData)/);
+        if (action(after) < action(before)) expect(notes).toMatch(/note\.(noReading|noHeatData|someHeatMissing)/);
         const goodDay = (r: Answer) => r.betterTime.type === "none" && r.betterTime.reason === "goodAllDay";
         // Losing a bad reading leaves the official forecast, with a note saying the reading is gone.
         if (goodDay(after) && !goodDay(before)) expect([what, notes]).toEqual(["readings", expect.stringContaining("note.noReading")]);
       }),
       runs,
     );
+  });
+
+  it("3b. a known hot hour still counts when another hour is missing", async () => {
+    const fixed = playable.filter((w) => w.startHour !== "flexible");
+    await fc.assert(
+      fc.property(fixed, (w) => {
+        const start = w.startHour as number;
+        const extreme: World = { ...w, heat: w.heat.map((v, h) => (h === start ? 101 : v)) };
+        const gap: World = { ...extreme, heat: extreme.heat.map((v, h) => (h === start + 1 ? null : v)) };
+        const after = solve(gap);
+        // Extreme heat at the start hour, whatever else is missing, unless the Weather Service data is too old.
+        if (answered(after) && w.heatAgeMinutes <= 720 && build(w).activity.duration === "long") expect(after.action).toBe("indoors");
+      }),
+      runs,
+    );
+  });
+
+  it("3c. 'move indoors' is only ever said with indoors advice", async () => {
+    await holds(playable, (w) => {
+      const result = solve(w);
+      if (answered(result) && result.betterTime.type === "none" && result.betterTime.reason === "indoors" && w.startHour !== "flexible") {
+        expect(result.action).toBe("indoors");
+      }
+    });
   });
 
   it("4. an indoors answer never comes with a better time", async () => {
