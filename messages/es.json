@@ -1,0 +1,70 @@
+{
+  "app.name": {
+    "text": "AirAware",
+    "status": "draft"
+  },
+  "app.tagline": {
+    "text": "Encuentre el mejor momento para estar activo al aire libre hoy.",
+    "status": "draft"
+  },
+  "banner.test": {
+    "text": "Versión de prueba. No la use para tomar decisiones.",
+    "status": "draft"
+  },
+  "safety.sentence": {
+    "text": "Los síntomas importan más que este pronóstico. Si a su hijo le cuesta respirar, siga el plan de acción y llame al 911.",
+    "status": "draft"
+  },
+  "category.good": {
+    "text": "Bueno",
+    "status": "draft"
+  },
+  "category.moderate": {
+    "text": "Moderado",
+    "status": "draft"
+  },
+  "category.usg": {
+    "text": "Insalubre para grupos sensibles",
+    "status": "draft"
+  },
+  "category.unhealthy": {
+    "text": "Insalubre",
+    "status": "draft"
+  },
+  "category.veryUnhealthy": {
+    "text": "Muy insalubre",
+    "status": "draft"
+  },
+  "category.hazardous": {
+    "text": "Peligroso",
+    "status": "draft"
+  },
+  "link.airnow": {
+    "text": "Consulte AirNow para ver la calidad del aire oficial",
+    "status": "draft"
+  },
+  "page.rules": {
+    "text": "Reglas y fuentes",
+    "status": "draft"
+  },
+  "page.privacy": {
+    "text": "Privacidad",
+    "status": "draft"
+  },
+  "language.en": {
+    "text": "English",
+    "status": "draft"
+  },
+  "language.es": {
+    "text": "Español",
+    "status": "draft"
+  },
+  "notFound.message": {
+    "text": "No se encontró la página.",
+    "status": "draft"
+  },
+  "data.airFrom": {
+    "text": "Datos del aire de {time}.",
+    "status": "draft"
+  }
+}

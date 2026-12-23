@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 for (const [lang, line] of [
-  ["en", "Setup works."],
-  ["es", "La configuración funciona."],
+  ["en", "Find the better time to be active outside today."],
+  ["es", "Encuentre el mejor momento para estar activo al aire libre hoy."],
 ]) {
   test(`/${lang}/ is marked as ${lang}`, async ({ page }) => {
     await page.goto(`/${lang}/`);

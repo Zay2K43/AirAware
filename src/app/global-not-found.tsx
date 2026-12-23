@@ -1,5 +1,6 @@
 import "@/styles/global.css";
 import { TestBanner } from "@/components/test-banner";
+import { t } from "@/lib/messages";
 import { testMetadata } from "@/lib/search-engines";
 import { siteViewport } from "@/lib/viewport";
 
@@ -12,9 +13,9 @@ export default function NotFound() {
       <body>
         <TestBanner />
         <main>
-          <h1>AirAware</h1>
-          <p>Page not found.</p>
-          <p lang="es">No se encontró la página.</p>
+          <h1>{t("en", "app.name")}</h1>
+          <p>{t("en", "notFound.message")}</p>
+          <p lang="es">{t("es", "notFound.message")}</p>
         </main>
       </body>
     </html>
