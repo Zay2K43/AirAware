@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { parseAirData, type AirData } from "../../shared/data-format";
 import { withBasePath } from "./paths";
+import { keepCurrent } from "./when-visible";
 
 export type AirDataState =
   | { status: "loading" }
@@ -22,11 +23,28 @@ async function load(): Promise<AirDataState> {
   }
 }
 
-/** The data file, downloaded by the browser after the page opens. */
+/** A failed later download keeps what we had; the age limits decide when that gets too old. A pause always applies. */
+function newest(current: AirDataState, next: AirDataState): AirDataState {
+  const failed = next.status === "unavailable" && next.reason !== "paused";
+  return failed && current.status !== "loading" ? current : next;
+}
+
+/** The data file, downloaded after the page opens, every 5 minutes and on returning to the tab. */
 export function useAirData(): AirDataState {
   const [state, setState] = useState<AirDataState>({ status: "loading" });
   useEffect(() => {
-    load().then(setState);
+    let latest = 0;
+    const stop = keepCurrent(() => {
+      const mine = ++latest;
+      load().then((next) => {
+        // A slow older download never replaces a newer one.
+        if (mine === latest) setState((current) => newest(current, next));
+      });
+    }, 5 * 60_000);
+    return () => {
+      latest++;
+      stop();
+    };
   }, []);
   return state;
 }

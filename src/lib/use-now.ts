@@ -1,15 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { keepCurrent } from "./when-visible";
 
 /** The current time, refreshed every minute. Null while the page is being built. */
 export function useNow(): string | null {
   const [now, setNow] = useState<string | null>(null);
   useEffect(() => {
-    const tick = () => setNow(new Date().toISOString());
-    tick();
-    const timer = setInterval(tick, 60_000);
-    return () => clearInterval(timer);
+    return keepCurrent(() => setNow(new Date().toISOString()), 60_000);
   }, []);
   return now;
 }
