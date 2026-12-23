@@ -71,5 +71,14 @@
   "state.dayOver": "Today's hours are over. Check again in the morning.",
   "note.noTimingData": "We can't compare times right now.",
   "note.noHeatData": "Heat is not included. Check it before you go.",
-  "note.noReading": "There is no recent air reading, so this uses the forecast only."
+  "note.noReading": "There is no recent air reading, so this uses the forecast only.",
+  "air.good.short": "Go ahead as planned.",
+  "air.moderate.short": "Go ahead as planned. Watch for symptoms if your child is unusually sensitive to air pollution.",
+  "air.moderate.long": "Go ahead as planned. Watch for symptoms if your child is unusually sensitive to air pollution.",
+  "air.usg.short": "A short activity outside is fine. Watch for symptoms, and follow your child's asthma action plan.",
+  "air.unhealthy.short": "Take more breaks and keep the effort easy. Watch for symptoms, and follow your child's asthma action plan.",
+  "air.unhealthy.long": "Move this indoors or pick another day. If it goes ahead, make it shorter and easier with more breaks. Follow your child's asthma action plan.",
+  "air.veryUnhealthy.short": "Move this indoors or pick another day. Follow your child's asthma action plan.",
+  "air.hazardous.short": "Move this indoors or pick another day. Follow your child's asthma action plan.",
+  "air.hazardous.long": "Move this indoors or pick another day. Follow your child's asthma action plan."
 }

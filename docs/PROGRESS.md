@@ -19,3 +19,4 @@
 | 3.7 | 2026-12-23 | Design polish: calmer headline wrapping, even summary buttons, gray loading shapes, footer line. A fade was tried and removed: advice should appear at full contrast. | Reviewed by the builder; show it to someone and ask if they would trust it. |
 | 4.1 | 2026-12-23 | Defined the advice rule format, the lookup, and a check for broken, overlapping or missing rules. | None |
 | 4.2 | 2026-12-23 | The engine finds today's air level from AirNow and refuses old data. | Age limits are test values. |
+| 4.3 | 2026-12-23 | Added the twelve air quality rules, data only. | Send rules/air.json to the clinicians. Compare it with section 7 of the requirements document. |
