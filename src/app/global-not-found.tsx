@@ -1,4 +1,6 @@
 import "@/styles/global.css";
+import { Card } from "@/components/card";
+import { PageFrame } from "@/components/page-frame";
 import { TestBanner } from "@/components/test-banner";
 import { t } from "@/lib/messages";
 import { testMetadata } from "@/lib/search-engines";
@@ -12,11 +14,12 @@ export default function NotFound() {
     <html lang="en">
       <body>
         <TestBanner />
-        <main>
-          <h1>{t("en", "app.name")}</h1>
-          <p>{t("en", "notFound.message")}</p>
-          <p lang="es">{t("es", "notFound.message")}</p>
-        </main>
+        <PageFrame>
+          <Card>
+            <p>{t("en", "notFound.message")}</p>
+            <p lang="es">{t("es", "notFound.message")}</p>
+          </Card>
+        </PageFrame>
       </body>
     </html>
   );

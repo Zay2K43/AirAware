@@ -1,21 +1,22 @@
 import Link from "next/link";
+import { Card } from "@/components/card";
+import { PageFrame } from "@/components/page-frame";
 import { t } from "@/lib/messages";
 import { SendToLanguage } from "./send-to-language";
 
 export default function ChooseLanguagePage() {
   return (
-    <main>
-      <h1>{t("en", "app.name")}</h1>
+    <PageFrame>
       <SendToLanguage />
       {/* These links still work if scripts are turned off. */}
-      <ul>
-        <li>
+      <Card>
+        <p>
           <Link href="/en/">{t("en", "language.en")}</Link>
-        </li>
-        <li lang="es">
+        </p>
+        <p lang="es">
           <Link href="/es/">{t("es", "language.es")}</Link>
-        </li>
-      </ul>
-    </main>
+        </p>
+      </Card>
+    </PageFrame>
   );
 }

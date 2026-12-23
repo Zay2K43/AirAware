@@ -15,5 +15,10 @@
   "language.en": "English",
   "language.es": "Español",
   "notFound.message": "Page not found.",
-  "data.airFrom": "Air data from {time}."
+  "data.airFrom": "Air data from {time}.",
+  "skip.toContent": "Skip to main content",
+  "answer.placeholder": "Your answer will appear here.",
+  "page.beingWritten": "This page is being written.",
+  "nav.language": "Language",
+  "nav.more": "More information"
 }

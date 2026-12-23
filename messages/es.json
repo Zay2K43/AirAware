@@ -66,5 +66,25 @@
   "data.airFrom": {
     "text": "Datos del aire de {time}.",
     "status": "draft"
+  },
+  "skip.toContent": {
+    "text": "Saltar al contenido principal",
+    "status": "draft"
+  },
+  "answer.placeholder": {
+    "text": "Su respuesta aparecerá aquí.",
+    "status": "draft"
+  },
+  "page.beingWritten": {
+    "text": "Esta página se está escribiendo.",
+    "status": "draft"
+  },
+  "nav.language": {
+    "text": "Idioma",
+    "status": "draft"
+  },
+  "nav.more": {
+    "text": "Más información",
+    "status": "draft"
   }
 }
