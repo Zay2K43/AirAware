@@ -14,3 +14,4 @@
 | 3.2 | 2026-12-23 | The app now downloads the data file, shows its age, and says so when there is not enough data. | None |
 | 3.3 | 2026-12-23 | Added the three questions (area, activity, time). Passed hours cannot be chosen. Choices are not saved yet and never leave the page. | Keyboard users press Enter to close a question after arrowing through it. |
 | 3.4 | 2026-12-23 | Added the answer card with a labeled sample answer: headline, reason, air category, adjustment. Three versions on /preview/. | Sample answer until step 4.7. |
+| 3.5 | 2026-12-23 | Added the better-time panel in every form. It never shows numbers, categories or AQI. | None |

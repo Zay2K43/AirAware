@@ -1,6 +1,7 @@
 // Made-up answers for the gallery. Step 4.7 builds these with the engine instead.
 import type { Answer } from "../../../shared/answer";
 import { placeholderAnswer } from "@/lib/placeholder-answer";
+import { houstonToUtc } from "@/lib/time";
 
 const orange = placeholderAnswer("2027-04-12");
 
@@ -22,3 +23,21 @@ const indoors: Answer = {
 };
 
 export const previews = [good, orange, indoors];
+
+export const previewNow = houstonToUtc("2027-04-12", 6, 45);
+
+const window = (start: number, end: number): Answer => ({
+  ...orange,
+  betterTime: { type: "hours", startsAt: houstonToUtc("2027-04-12", start), endsAt: houstonToUtc("2027-04-12", end), because: "ozone", relation: "earlier" },
+});
+
+/** One answer for each form the panel can take. */
+export const panelPreviews: Answer[] = [
+  window(7, 11),
+  window(17, 20),
+  window(9, 11),
+  ...(["morning", "midday", "afternoon"] as const).map(
+    (part): Answer => ({ ...orange, betterTime: { type: "part", part, because: "pm25", relation: "earlier" } }),
+  ),
+  { ...orange, betterTime: { type: "morning", because: "heat", relation: "earlier" } },
+];

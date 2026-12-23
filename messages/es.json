@@ -222,5 +222,57 @@
   "air.veryUnhealthy.long": {
     "text": "Cámbielo a un lugar cerrado o elija otro día. Siga el plan de acción contra el asma de su hijo.",
     "status": "draft"
+  },
+  "panel.label": {
+    "text": "Mejor hora",
+    "status": "draft"
+  },
+  "panel.before": {
+    "text": "Antes de las {end}",
+    "status": "draft"
+  },
+  "panel.beforeOne": {
+    "text": "Antes de la {end}",
+    "status": "draft"
+  },
+  "panel.after": {
+    "text": "Después de las {start}",
+    "status": "draft"
+  },
+  "panel.afterOne": {
+    "text": "Después de la {start}",
+    "status": "draft"
+  },
+  "panel.range": {
+    "text": "{start} a {end}",
+    "status": "draft"
+  },
+  "panel.morningPart": {
+    "text": "Mañana, de 6 a 11 a. m.",
+    "status": "draft"
+  },
+  "panel.middayPart": {
+    "text": "Mediodía, de 11 a. m. a 3 p. m.",
+    "status": "draft"
+  },
+  "panel.afternoonPart": {
+    "text": "Tarde, de 3 a 8 p. m.",
+    "status": "draft"
+  },
+  "panel.morning": {
+    "text": "Por la mañana",
+    "status": "draft"
+  },
+  "panel.ozone": {
+    "text": "Se pronostica menos ozono en ese horario.",
+    "status": "draft"
+  },
+  "panel.pm25": {
+    "text": "Se pronostican menos partículas finas en ese horario.",
+    "status": "draft"
+  },
+  "panel.heat": {
+    "text": "Se pronostica menos calor en ese horario.",
+    "status": "draft"
   }
 }

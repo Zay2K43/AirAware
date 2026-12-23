@@ -1,4 +1,5 @@
 import { AnswerCard } from "@/components/answer-card";
+import { BetterTimePanel } from "@/components/better-time-panel";
 import { Card } from "@/components/card";
 import { categories, CategoryBadge, type Category } from "@/components/category-badge";
 import { ChoiceButton } from "@/components/choice-button";
@@ -6,7 +7,7 @@ import { Expandable } from "@/components/expandable";
 import { HighlightPanel } from "@/components/highlight-panel";
 import { Notice } from "@/components/notice";
 import { t } from "@/lib/messages";
-import { previews } from "./answers";
+import { panelPreviews, previewNow, previews } from "./answers";
 import styles from "./preview.module.css";
 
 // Made-up text, only for the owner and reviewers. Step 10.2 removes this page from the family version.
@@ -62,8 +63,20 @@ export default function PreviewPage() {
           </ul>
         </Card>
         {previews.map((answer, i) => (
-          <AnswerCard key={i} lang="en" answer={answer} startHour={16} />
+          <AnswerCard key={i} lang="en" answer={answer} startHour={16} now={previewNow} />
         ))}
+        <Card>
+          <h2>Better-time panel</h2>
+          <div className={styles.badges}>
+            {(["en", "es"] as const).map((code) => (
+              <div key={code} lang={code} className={styles.badges}>
+                {panelPreviews.map((answer, i) => (
+                  <BetterTimePanel key={i} lang={code} answer={answer} now={previewNow} />
+                ))}
+              </div>
+            ))}
+          </div>
+        </Card>
         <p>{t("en", "safety.sentence")}</p>
       </main>
     </>

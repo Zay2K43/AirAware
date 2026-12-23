@@ -54,5 +54,18 @@
   "adjust.activity": "For this activity",
   "air.good.long": "Go ahead as planned.",
   "air.usg.long": "Take more breaks and choose easier activity, or go earlier. Watch for symptoms, and follow your child's asthma action plan.",
-  "air.veryUnhealthy.long": "Move this indoors or pick another day. Follow your child's asthma action plan."
+  "air.veryUnhealthy.long": "Move this indoors or pick another day. Follow your child's asthma action plan.",
+  "panel.label": "Better time",
+  "panel.before": "Before {end}",
+  "panel.beforeOne": "Before {end}",
+  "panel.after": "After {start}",
+  "panel.afterOne": "After {start}",
+  "panel.range": "{start} to {end}",
+  "panel.morningPart": "Morning, 6 to 11 am",
+  "panel.middayPart": "Midday, 11 am to 3 pm",
+  "panel.afternoonPart": "Afternoon, 3 to 8 pm",
+  "panel.morning": "Morning",
+  "panel.ozone": "Ozone is forecast to be lower then.",
+  "panel.pm25": "Fine particles are forecast to be lower then.",
+  "panel.heat": "Heat is forecast to be lower then."
 }
