@@ -4,6 +4,7 @@ import { ChoiceButton } from "@/components/choice-button";
 import { Expandable } from "@/components/expandable";
 import { HighlightPanel } from "@/components/highlight-panel";
 import { Notice } from "@/components/notice";
+import { t } from "@/lib/messages";
 import styles from "./preview.module.css";
 
 // Made-up text, only for the owner and reviewers. Step 10.2 removes this page from the family version.
@@ -58,6 +59,7 @@ export default function PreviewPage() {
             ))}
           </ul>
         </Card>
+        <p>{t("en", "safety.sentence")}</p>
       </main>
     </>
   );

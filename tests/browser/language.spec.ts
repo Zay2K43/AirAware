@@ -28,8 +28,8 @@ test.describe("with scripts turned off", () => {
   test.use({ javaScriptEnabled: false });
   test("/ shows both language links", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("link", { name: "English" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Español" })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("link", { name: "English" })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("link", { name: "Español" })).toBeVisible();
   });
 });
 

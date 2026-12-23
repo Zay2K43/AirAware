@@ -8,3 +8,4 @@
 | 1.3 | 2026-12-23 | Added the hourly data recorder. NOAA returns at most 20 hours per request, so it asks in 18-hour windows. Rulebook: the copilot may now merge. | Run the report on or after 2027-01-06. Owner also allowed the copilot to merge pull requests. |
 | 2.1 | 2026-12-23 | Added color, size and spacing tokens, six reusable pieces and the /preview/ page. Press feedback is a color change, not movement. | Owner may still ask for look changes. |
 | 2.2 | 2026-12-23 | Moved all wording into messages/en.json and es.json with a typed lookup, and a check that fails on a missing or mismatched sentence. | All Spanish is a draft until a fluent reviewer approves it. |
+| 2.3 | 2026-12-23 | Added the page frame: header, language links, safety sentence, data-age slot, footer, and the Rules and Privacy pages. | None |
