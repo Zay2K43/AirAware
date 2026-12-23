@@ -15,7 +15,8 @@
     "record": "tsx research/recorder/record.ts",
     "recorder:report": "tsx research/recorder/report.ts",
     "check:messages": "tsx scripts/check-messages.ts",
-    "check": "npm run typecheck && npm run lint && npm run check:messages && npm test && npm run build && npm run test:browser"
+    "check:wording": "tsx scripts/check-wording.ts",
+    "check": "npm run typecheck && npm run lint && npm run check:messages && npm test && npm run build && npm run check:wording && npm run test:browser"
   },
   "dependencies": {
     "next": "^16.5.3",

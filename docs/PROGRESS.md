@@ -9,3 +9,4 @@
 | 2.1 | 2026-12-23 | Added color, size and spacing tokens, six reusable pieces and the /preview/ page. Press feedback is a color change, not movement. | Owner may still ask for look changes. |
 | 2.2 | 2026-12-23 | Moved all wording into messages/en.json and es.json with a typed lookup, and a check that fails on a missing or mismatched sentence. | All Spanish is a draft until a fluent reviewer approves it. |
 | 2.3 | 2026-12-23 | Added the page frame: header, language links, safety sentence, data-age slot, footer, and the Rules and Privacy pages. | None |
+| 2.4 | 2026-12-23 | Added the wording guard: blocked safety claims and medicine words in both languages, plus a reading-level warning. | Some sentences read above grade 6; see the check warnings. |
