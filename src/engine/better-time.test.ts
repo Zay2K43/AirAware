@@ -133,6 +133,10 @@ describe("parts mode", () => {
     expect(better({ category: "good", start: 8, heat })).toEqual({ type: "none", reason: "noTimingData" });
   });
 
+  it("never says similar when only one option is left: there is nothing to compare", () => {
+    expect(better({ start: "flexible", now: at(15, 30) })).toEqual({ type: "none", reason: "noTimingData" });
+  });
+
   it("uses the hours of the part for a flexible choice", () => {
     expect(pick({ start: "flexible" }).hours).toEqual([7, 8, 9, 10]);
   });
@@ -148,7 +152,7 @@ describe("hours mode", () => {
   });
 
   it("works with a 7 pm clock", () => {
-    expect(better({ mode: "hours", activity: recess, start: "flexible", now: at(19), ozone: () => 70 })).toEqual({ type: "similar" });
+    expect(better({ mode: "hours", activity: recess, start: "flexible", now: at(19), ozone: () => 70 })).toEqual({ type: "none", reason: "noTimingData" });
     const late = pick({ mode: "hours", activity: recess, start: "flexible", now: at(17, 30), ozone: (h) => (h === 19 ? 30 : 70) });
     expect(late.betterTime).toMatchObject({ startsAt: at(19), endsAt: at(20) });
     expect(late.hours).toEqual([19]);

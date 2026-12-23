@@ -29,4 +29,5 @@ Clinicians own them. The heat cutoffs 77.7, 88.8 and 99.9 are fake on purpose.
 
 ## Assumptions for clinicians to confirm
 
+- When only one time option is left, the app says it cannot compare times, not that conditions are similar.
 - "Go in the morning" is shown when ozone is the main pollutant and the category is Unhealthy for Sensitive Groups or worse.
