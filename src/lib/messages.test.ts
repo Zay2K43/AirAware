@@ -11,6 +11,10 @@ describe("t", () => {
     expect(t("en", "data.airFrom", { time: "7 am" })).toBe("Air data from 7 am.");
   });
 
+  it("does not double the period after a Spanish time", () => {
+    expect(t("es", "data.airFrom", { time: "2 p. m." })).toBe("Datos del aire de 2 p. m.");
+  });
+
   it("makes a wrong key or a missing value a type error", () => {
     // These lines never run. `npm run typecheck` fails if they stop being errors.
     const never = () => {

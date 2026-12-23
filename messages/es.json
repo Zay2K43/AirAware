@@ -98,5 +98,41 @@
   "data.noAdvice": {
     "text": "No podemos dar consejos en este momento. Consulte AirNow para ver la calidad del aire oficial.",
     "status": "draft"
+  },
+  "question.area": {
+    "text": "¿Dónde?",
+    "status": "draft"
+  },
+  "question.activity": {
+    "text": "¿Qué actividad?",
+    "status": "draft"
+  },
+  "question.time": {
+    "text": "¿A qué hora hoy?",
+    "status": "draft"
+  },
+  "activity.recess": {
+    "text": "Recreo o educación física",
+    "status": "draft"
+  },
+  "activity.park": {
+    "text": "Parque o área de juegos",
+    "status": "draft"
+  },
+  "activity.sports": {
+    "text": "Práctica o partido deportivo",
+    "status": "draft"
+  },
+  "time.flexible": {
+    "text": "Tengo flexibilidad",
+    "status": "draft"
+  },
+  "time.passed": {
+    "text": "Esta hora ya pasó hoy.",
+    "status": "draft"
+  },
+  "choices.change": {
+    "text": "Cambie sus opciones",
+    "status": "draft"
   }
 }

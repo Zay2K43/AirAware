@@ -12,3 +12,4 @@
 | 2.4 | 2026-12-23 | Added the wording guard: blocked safety claims and medicine words in both languages, plus a reading-level warning. | Some sentences read above grade 6; see the check warnings. |
 | 3.1 | 2026-12-23 | Defined the data file format, Houston time helpers and 16 made-up sample days. | None |
 | 3.2 | 2026-12-23 | The app now downloads the data file, shows its age, and says so when there is not enough data. | None |
+| 3.3 | 2026-12-23 | Added the three questions (area, activity, time). Passed hours cannot be chosen. Choices are not saved yet and never leave the page. | Keyboard users press Enter to close a question after arrowing through it. |
