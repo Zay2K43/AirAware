@@ -9,6 +9,13 @@ const hour = z.int().check(z.gte(0), z.lte(24));
 
 export const settingsSchema = z.object({
   allowedHours: z.object({ first: hour, last: hour }),
+  ageLimits: z.object({
+    status: z.enum(["test", "approved"]),
+    airnowForecastMaxIssueDaysAgo: z.int().check(z.gte(0)),
+    airnowReadingMaxHours: z.number().check(z.positive()),
+    noaaRunMaxHours: z.number().check(z.positive()),
+    weatherServiceMaxHours: z.number().check(z.positive()),
+  }),
   activities: z.array(
     z.object({
       id: z.enum(activityIds),

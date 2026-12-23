@@ -1,5 +1,12 @@
 {
   "allowedHours": { "first": 6, "last": 20 },
+  "ageLimits": {
+    "status": "test",
+    "airnowForecastMaxIssueDaysAgo": 1,
+    "airnowReadingMaxHours": 3,
+    "noaaRunMaxHours": 30,
+    "weatherServiceMaxHours": 12
+  },
   "activities": [
     { "id": "recess", "labelKey": "activity.recess", "minutes": 60, "duration": "short", "effort": "mixed" },
     { "id": "park", "labelKey": "activity.park", "minutes": 120, "duration": "long", "effort": "light" },

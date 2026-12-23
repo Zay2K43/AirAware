@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rule } from "../src/engine/lookup.test";
+import { rule } from "../src/engine/test-rules";
 import { checkTable } from "./rules-lib";
 
 const messages = { "test.message": "Test." };
