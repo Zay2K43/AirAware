@@ -43,7 +43,8 @@ test("at 3:20 pm, 3 pm and earlier cannot be chosen, and say why", async ({ page
 test("the whole flow works with only the keyboard", async ({ page }) => {
   await open(page);
   await expect(radio(page, "Central Houston")).toBeVisible();
-  for (let i = 0; i < 4; i++) await page.keyboard.press("Tab");
+  // the skip link, the language button, then the first question
+  for (let i = 0; i < 3; i++) await page.keyboard.press("Tab");
   await expect(radio(page, "Central Houston")).toBeFocused();
   await page.keyboard.press("Space");
   await page.keyboard.press("Tab");
