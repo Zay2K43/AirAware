@@ -23,6 +23,8 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run check
+      # Made-up data, so the test site has something to show. Step 7.2 replaces this.
+      - run: npm run sample -- orange-ozone-day
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /AirAware

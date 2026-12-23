@@ -11,3 +11,4 @@ playwright-report/
 *.pdf
 recorder-output/
 recorder-runs/
+public/data/
