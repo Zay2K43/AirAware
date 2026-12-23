@@ -3,6 +3,14 @@ import { describe, expect, it } from "vitest";
 import { areas } from "../../shared/areas";
 import { houstonDate, houstonHour } from "../../src/lib/time";
 import { noaaOzone } from "./noaa-ozone";
+import { noaaPm25 } from "./noaa-pm25";
+import { buildData } from "../build";
+import { getAnswer } from "../../src/engine/answer";
+import { rules } from "../../src/lib/rules";
+import { buildSample } from "../../shared/samples";
+import { parseAirData } from "../../shared/data-format";
+import { settings } from "../../shared/settings";
+import { houstonToUtc } from "../../src/lib/time";
 
 const saved = JSON.parse(readFileSync("collector/fixtures/noaa-ozone.json", "utf8"));
 const [from, to] = saved.timeInfo.timeExtent as [number, number];
@@ -63,5 +71,58 @@ describe("NOAA hourly ozone", () => {
     await expect(read(service([]))).rejects.toThrow(/no values/);
     await expect(read(async () => JSON.stringify({ error: { message: "Invalid URL" } }))).rejects.toThrow(/Invalid URL/);
     await expect(read(async () => "{}")).rejects.toThrow(/time range/);
+  });
+});
+
+describe("NOAA hourly fine particles", () => {
+  const pm = JSON.parse(readFileSync("collector/fixtures/noaa-pm25.json", "utf8"));
+  const context = (fail: string) => {
+    const ozone = service();
+    const particles = service(pm.samples, pm.timeInfo.timeExtent);
+    return {
+      now,
+      log: () => {},
+      download: async (url: string) => {
+        if (url.includes(fail)) throw new Error("HTTP 500");
+        return url.includes("apm25") ? particles(url) : ozone(url);
+      },
+    };
+  };
+
+  it("reads the saved real response into its own field", async () => {
+    const part = await noaaPm25.read(context("nothing"));
+    const first = part.hours!.central![0]!;
+    expect(first.modelPm25Ugm3).toBeGreaterThan(0);
+    expect(first).not.toHaveProperty("modelOzonePpb");
+    expect(part.info.noaaPm25!.issuedAt).not.toBeNull();
+  });
+
+  it.each([
+    ["ozone_1hr", "noaaOzone", "noaaPm25", "modelPm25Ugm3"],
+    ["apm25", "noaaPm25", "noaaOzone", "modelOzonePpb"],
+  ] as const)("works on when %s fails", async (fail, failed, ok, field) => {
+    const { data } = await buildData([noaaOzone, noaaPm25], context(fail));
+    expect([data.sources[failed].status, data.sources[ok].status]).toEqual(["failed", "ok"]);
+    expect(data.areas.central![0]).toHaveProperty(field);
+  });
+});
+
+describe("a smoke day", () => {
+  const day = "2027-04-12";
+  const at = houstonToUtc(day, 6, 45);
+  const without = (id: "noaaOzone" | "noaaPm25", field: "modelOzonePpb" | "modelPm25Ugm3") => {
+    const parsed = parseAirData(buildSample("smoke-day", day, at));
+    if (!parsed.ok) throw new Error(parsed.detail);
+    const file = parsed.data;
+    file.sources[id] = { ...file.sources[id], status: "failed", issuedAt: null };
+    for (const hour of Object.values(file.areas).flat()) delete hour[field];
+    const result = getAnswer(file, { areaId: "central", activityId: "sports", startHour: 16 }, at, rules, settings);
+    if (result.kind !== "answer") throw new Error(result.kind);
+    return result.notes;
+  };
+
+  it("can't compare times without fine particles, but doesn't need ozone", () => {
+    expect(without("noaaPm25", "modelPm25Ugm3")).toContain("note.noTimingData");
+    expect(without("noaaOzone", "modelOzonePpb")).not.toContain("note.noTimingData");
   });
 });
