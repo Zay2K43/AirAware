@@ -26,3 +26,4 @@
 | 4.7 | 2026-12-23 | Real choices now give answers worked out from the rules. Removed the sample answer. | Sample days only until stage 6. |
 | 4.7 fix | 2026-12-23 | With only one time option left, the app no longer says conditions are similar all day. | None |
 | 4.8 | 2026-12-23 | Added random tests (1,000 days per rule) for the safety rules. Proven: weakening a rule makes them fail. | They found no bug in the engine. |
+| 5.1 | 2026-12-23 | Choices are remembered on the device only, under airaware.v1. A passed time is asked again. | None |

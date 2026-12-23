@@ -28,11 +28,11 @@ const isComplete = (choices: Partial<Choices>) => keys.every((key) => choices[ke
 /** Three questions, one below the other. Once answered, they shrink into one row of buttons. */
 export function Questions({ lang, now, choices, onChange }: Props) {
   // "all" while first answering; a question's key while changing it; null when shrunk.
-  const [editing, setEditing] = useState<Key | "all" | null>(() => (isComplete(choices) ? null : "all"));
+  // A returning parent who only needs a new time starts shrunk, with that question open below.
+  const [editing, setEditing] = useState<Key | "all" | null>(() => (choices.areaId && choices.activityId ? null : "all"));
   const focusNext = useRef<Key | null>(null);
   const root = useRef<HTMLDivElement>(null);
-  const complete = isComplete(choices);
-  const shrunk = complete && editing !== "all";
+  const shrunk = editing !== "all";
 
   // Keep keyboard users in place when the thing they were on goes away.
   useEffect(() => {
@@ -66,7 +66,7 @@ export function Questions({ lang, now, choices, onChange }: Props) {
   function done(key: Key, value: string) {
     const next = withValue(key, value);
     onChange(next);
-    if (!isComplete(next)) return;
+    if (editing === "all" && !isComplete(next)) return;
     focusNext.current = key;
     setEditing(null);
   }
@@ -75,7 +75,7 @@ export function Questions({ lang, now, choices, onChange }: Props) {
     <div ref={root} className={styles.questions}>
       {shrunk && (
         <div className={styles.summary} role="group" aria-label={t(lang, "choices.change")}>
-          {questions.map(({ key, title, options }) => (
+          {questions.filter(({ key }) => choices[key] !== undefined).map(({ key, title, options }) => (
             <button
               key={key}
               type="button"
@@ -92,7 +92,7 @@ export function Questions({ lang, now, choices, onChange }: Props) {
         </div>
       )}
       {questions
-        .filter(({ key }) => !shrunk || editing === key)
+        .filter(({ key }) => !shrunk || editing === key || choices[key] === undefined)
         .map(({ key, title, options }) => (
           <Card key={key}>
             <Question
