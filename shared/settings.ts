@@ -21,6 +21,8 @@ const timing = z.object({
 });
 
 const shape = z.object({
+  // Which heat number the collector reads. The two are never mixed.
+  heat: z.object({ measure: z.enum(["wbgtF", "heatIndexF"]) }),
   timing,
   allowedHours: z.object({ first: hour, last: hour }),
   ageLimits: z.object({

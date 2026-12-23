@@ -1,4 +1,5 @@
 {
+  "heat": { "measure": "wbgtF" },
   "allowedHours": { "first": 6, "last": 20 },
   "ageLimits": {
     "status": "test",

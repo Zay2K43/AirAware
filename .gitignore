@@ -12,3 +12,4 @@ playwright-report/
 recorder-output/
 recorder-runs/
 public/data/
+collector/state/
