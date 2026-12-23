@@ -9,12 +9,12 @@ const warning: Record<Language, string> = {
 /** Shown at the top of every page. Without a language it shows both. */
 export function TestBanner({ lang }: { lang?: Language }) {
   return (
-    <div className={styles.banner}>
+    <aside className={styles.banner} aria-label="AirAware">
       {(lang ? [lang] : languages).map((code) => (
         <p key={code} lang={code}>
           {warning[code]}
         </p>
       ))}
-    </div>
+    </aside>
   );
 }

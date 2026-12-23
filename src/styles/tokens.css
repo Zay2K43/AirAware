@@ -1,0 +1,52 @@
+/* Every color, size and space in the app. A color change should only need this file. */
+:root {
+  color-scheme: light;
+
+  --color-header: #0e2a3b;
+  --color-header-text: #ffffff;
+  --color-header-quiet: #c9d8e1;
+  --color-page: #f3f6f8;
+  --color-card: #ffffff;
+  --color-text: #10212e;
+  --color-text-quiet: #4c5f6d;
+  --color-line: #dce4ea;
+  --color-control-border: #7b8f9c;
+  --color-accent: #0b5a78;
+  --color-accent-tint: #e6f1f6;
+  --color-shadow: rgb(16 33 46 / 6%);
+  --color-swatch-outline: #10212e;
+
+  /* EPA's official category colors. Never change or lighten them. */
+  --category-good: #00e400;
+  --category-moderate: #ffff00;
+  --category-usg: #ff7e00;
+  --category-unhealthy: #ff0000;
+  --category-very-unhealthy: #8f3f97;
+  --category-hazardous: #7e0023;
+
+  /* In rem, so text grows when someone enlarges it. */
+  --text-body: 1.125rem; /* 18px */
+  --text-small: 0.9375rem; /* 15px */
+  --text-answer: 1.75rem; /* 28px */
+  --line-tight: 1.2;
+  --line-normal: 1.5;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-answer: 700;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --border-thin: 1px;
+  --border-thick: 3px;
+  --column-width: 560px;
+  --tap-height: 44px;
+  --fade: 120ms ease-out;
+}

@@ -1,0 +1,56 @@
+.header {
+  background: var(--color-header);
+  color: var(--color-header-text);
+}
+
+.header h1,
+.header p {
+  margin: 0;
+}
+
+.header p {
+  color: var(--color-header-quiet);
+  font-size: var(--text-small);
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.choices {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.choices legend {
+  font-weight: var(--weight-semibold);
+  padding: 0 0 var(--space-3);
+}
+
+.answer {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-answer);
+  font-weight: var(--weight-answer);
+}
+
+.small {
+  font-size: var(--text-small);
+  color: var(--color-text-quiet);
+}
+
+.strong {
+  font-weight: var(--weight-semibold);
+}
+
+.badges {
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}

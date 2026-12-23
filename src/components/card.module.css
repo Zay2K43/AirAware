@@ -1,0 +1,15 @@
+.card {
+  background: var(--color-card);
+  border: var(--border-thin) solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 3px var(--color-shadow);
+  padding: var(--space-5);
+}
+
+.card > :first-child {
+  margin-top: 0;
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
