@@ -1,6 +1,7 @@
 import type { Language } from "@/lib/language";
 import { t } from "@/lib/messages";
 import { Notice } from "./notice";
+import styles from "./not-enough-data.module.css";
 
 export const airNowLinks: Record<Language, string> = {
   en: "https://www.airnow.gov/?reportingArea=Houston-GalvestonBrazoria&stateCode=TX",
@@ -12,7 +13,7 @@ export function NotEnoughData({ lang }: { lang: Language }) {
     <Notice heading={t(lang, "data.notEnough")}>
       <p>{t(lang, "data.noAdvice")}</p>
       <p>
-        <a href={airNowLinks[lang]}>{t(lang, "link.airnow")}</a>
+        <a className={styles.link} href={airNowLinks[lang]}>{t(lang, "link.airnow")}</a>
       </p>
     </Notice>
   );

@@ -41,6 +41,8 @@ export function Questions({ lang, now, choices, onChange }: Props) {
     focusNext.current = null;
     const target = editing === null ? `[data-summary="${key}"]` : `[data-question="${key}"] input:checked`;
     root.current?.querySelector<HTMLElement>(target)?.focus();
+    // The list that was just closed may have left the page scrolled past the answer. Safari doesn't move back by itself.
+    if (editing === null && root.current!.getBoundingClientRect().top < 0) root.current!.scrollIntoView();
   }, [editing]);
 
   const date = houstonDate(now);

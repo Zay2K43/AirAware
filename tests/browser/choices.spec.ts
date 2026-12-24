@@ -40,16 +40,18 @@ test("at 3:20 pm, 3 pm and earlier cannot be chosen, and say why", async ({ page
   await expect(radio(page, "I'm flexible")).toBeEnabled();
 });
 
-test("the whole flow works with only the keyboard", async ({ page }) => {
+test("the whole flow works with only the keyboard", async ({ page, browserName }) => {
+  // Safari moves between every control with Option and Tab.
+  const tab = browserName === "webkit" ? "Alt+Tab" : "Tab";
   await open(page);
   await expect(radio(page, "Central Houston")).toBeVisible();
   // the skip link, the language button, then the first question
-  for (let i = 0; i < 3; i++) await page.keyboard.press("Tab");
+  for (let i = 0; i < 3; i++) await page.keyboard.press(tab);
   await expect(radio(page, "Central Houston")).toBeFocused();
   await page.keyboard.press("Space");
-  await page.keyboard.press("Tab");
+  await page.keyboard.press(tab);
   await page.keyboard.press("Space");
-  await page.keyboard.press("Tab");
+  await page.keyboard.press(tab);
   await expect(radio(page, "I'm flexible")).toBeFocused();
   // Arrow keys browse the times without closing the list. 6 am has passed, so it is skipped.
   await page.keyboard.press("ArrowDown");
