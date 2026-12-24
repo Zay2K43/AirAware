@@ -39,3 +39,4 @@
 | 7.2 | 2026-12-23 | New data is published with the last tested app build, without rebuilding. The live site now shows real data, not the made-up sample. | Timing measurements in docs/PUBLISHING.md. |
 | 7.3 | 2026-12-23 | When a source fails, its last good values are kept with their original times; past hours and past forecasts are dropped. | None |
 | 7.4 | 2026-12-23 | Each successful publish sends signals to Healthchecks.io, once you add the addresses. Timing test for 7.2 finished (docs/PUBLISHING.md). | You: make the account and add the six secrets (docs/ALERTS.md), then we do the two email tests. |
+| 7.5 | 2026-12-23 | A pause switch you can use from your phone (docs/PAUSE.md). A fault can never lift a pause. | You: try it once from your phone. |

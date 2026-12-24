@@ -47,3 +47,37 @@ describe("joining the app build with a data file", () => {
     await expect(published()).rejects.toThrow();
   });
 });
+
+describe("the pause switch", () => {
+  const now = "2027-04-12T12:00:00.000Z";
+  const paused = (text: string) => JSON.parse(text).paused as { active: boolean; reason: string | null };
+  const live = (active: boolean) =>
+    JSON.stringify({ ...JSON.parse(older), paused: { active, reason: active ? "checking a rule" : null, since: active ? now : null } });
+  const on = JSON.stringify({ active: true, reason: "checking a rule", since: now });
+
+  async function publish(pauseFile: string | null, ...contents: string[]) {
+    const { build, files, published } = await setUp(...contents);
+    const path = join(build, "..", "pause.json");
+    if (pauseFile !== null) await writeFile(path, pauseFile);
+    await joinSite(build, files, { pauseFile: path, liveFile: files[0]! });
+    return published();
+  }
+
+  it("pauses even when a newer collected file says otherwise", async () => {
+    expect(paused(await publish(on, live(false), newer))).toMatchObject({ active: true, reason: "checking a rule" });
+  });
+
+  it("resumes only when the pause file says so", async () => {
+    const off = JSON.stringify({ active: false, reason: null, since: null });
+    expect(paused(await publish(off, live(true), newer)).active).toBe(false);
+  });
+
+  it.each([null, "not json", '{"active":"yes"}'])("never lifts a pause because the pause file is %s", async (file) => {
+    expect(paused(await publish(file, live(true), newer)).active).toBe(true);
+    expect(paused(await publish(file, live(false), newer)).active).toBe(false);
+  });
+
+  it("publishes nothing when neither the pause file nor the live file can be read", async () => {
+    await expect(publish(null, "<html>", newer)).rejects.toThrow(/pause state/);
+  });
+});
