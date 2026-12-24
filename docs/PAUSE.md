@@ -15,4 +15,4 @@ A pause stays until you resume. Scheduled runs keep it.
 
 ## How long it takes
 
-Measured: not yet.
+Measured on 2026-12-23 on the test site, from starting the workflow until a fresh download showed the change: **pause 74 seconds, resume 54 seconds**. An open page picks it up at its next download, within 5 minutes, or as soon as you return to it. The pause stayed through a collector run.
