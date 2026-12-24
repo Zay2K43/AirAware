@@ -22,7 +22,8 @@ test("tapping three choices shows the orange answer in the fixed order", async (
     page.getByText(en["safety.sentence"]),
     page.getByText("Air data from"),
   ];
-  let above = 0;
+  // Positions are measured from the top of the screen, which may be scrolled, so only their order counts.
+  let above = -Infinity;
   for (const part of parts) {
     const top = (await part.boundingBox())!.y;
     expect(top).toBeGreaterThan(above);
@@ -31,6 +32,14 @@ test("tapping three choices shows the orange answer in the fixed order", async (
   await expect(page.locator("[data-panel]").getByText(message("panel.morningPart"))).toBeVisible();
   await expect(page.getByText("If it stays at 4 pm")).toBeVisible();
 });
+
+for (const time of ["16", "flexible"]) {
+  test(`on a small phone the answer is on screen after the last tap: ${time}`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 600 });
+    await choose(page, "en", time);
+    await expect(page.locator("[data-answer] h2")).toBeInViewport({ ratio: 1 });
+  });
+}
 
 test("the category, number and color match the answer", async ({ page }) => {
   await choose(page, "en");

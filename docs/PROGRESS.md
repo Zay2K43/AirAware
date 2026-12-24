@@ -48,3 +48,4 @@
 | 9.2 | 2026-12-23 | The Rules and sources page is generated from the rule files, with every rule marked Draft and test values marked. | You: send it to one clinician and ask if anything is unclear. |
 | 9.3 | 2026-12-23 | Privacy page in both languages, marked as a draft, and a test that fails if anything contacts another site, sets a cookie or stores something else. | You: send the text to the lawyer or privacy reviewer now. |
 | 9.4 | 2026-12-23 | Spanish review page at /preview/review-es/ and `npm run spanish:apply`. An approval counts only while both texts are unchanged. | You: send that page to your Spanish reviewer; save what they paste back to a file and run the command. |
+| 10.1 | 2026-12-23 | Automatic checks for accessibility (every page and state), 44 px controls, 200% text, size, speed, and the Safari engine. Fixed: on an iPhone the answer could be scrolled off screen; one link was too small to tap. | Nothing. |
