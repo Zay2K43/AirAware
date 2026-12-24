@@ -71,10 +71,6 @@
     "text": "Saltar al contenido principal",
     "status": "draft"
   },
-  "page.beingWritten": {
-    "text": "Esta página se está escribiendo.",
-    "status": "draft"
-  },
   "nav.language": {
     "text": "Idioma",
     "status": "draft"
@@ -585,6 +581,30 @@
   },
   "rules.noaa": {
     "text": "NOAA",
+    "status": "draft"
+  },
+  "privacy.collect": {
+    "text": "AirAware no pide, guarda ni analiza información personal. La empresa que aloja el sitio registra las direcciones IP por seguridad.",
+    "status": "draft"
+  },
+  "privacy.device": {
+    "text": "Su zona, actividad, hora e idioma se quedan en este aparato. Puede borrarlos si borra los datos de este sitio en su navegador.",
+    "status": "draft"
+  },
+  "privacy.none": {
+    "text": "No hay cuentas, anuncios, cookies ni seguimiento de uso.",
+    "status": "draft"
+  },
+  "privacy.host": {
+    "text": "La empresa que aloja el sitio es GitHub.",
+    "status": "draft"
+  },
+  "privacy.hostLink": {
+    "text": "Declaración de privacidad de GitHub",
+    "status": "draft"
+  },
+  "privacy.draft": {
+    "text": "Borrador, en espera de revisión legal",
     "status": "draft"
   }
 }

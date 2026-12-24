@@ -17,7 +17,6 @@
   "notFound.message": "Page not found.",
   "data.airFrom": "Air data from {time}.",
   "skip.toContent": "Skip to main content",
-  "page.beingWritten": "This page is being written.",
   "nav.language": "Language",
   "nav.more": "More information",
   "data.loading": "Loading today's data.",
@@ -145,5 +144,11 @@
   "rules.heatLevel.high": "High",
   "rules.heatLevel.extreme": "Extreme",
   "rules.airnow": "AirNow",
-  "rules.noaa": "NOAA"
+  "rules.noaa": "NOAA",
+  "privacy.collect": "AirAware does not ask for, store or analyze personal information. The company that hosts the site logs IP addresses for security.",
+  "privacy.device": "Your area, activity, time and language stay on this device. You can erase them by clearing this site's data in your browser.",
+  "privacy.none": "There are no accounts, ads, cookies or usage tracking.",
+  "privacy.host": "The hosting company is GitHub.",
+  "privacy.hostLink": "GitHub's privacy statement",
+  "privacy.draft": "Draft, waiting for legal review"
 }
