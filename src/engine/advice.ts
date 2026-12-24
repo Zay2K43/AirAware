@@ -17,7 +17,7 @@ export type HourAdvice = {
   heatMissing: boolean;
 };
 
-const toAdvice = (rule: Rule): Advice => ({ messageKey: rule.message as MessageKey, ruleId: rule.id, ruleVersion: rule.version });
+const toAdvice = (rule: Rule): Advice => ({ messageKey: rule.message as MessageKey, ruleId: rule.id, ruleVersion: rule.version, source: rule.source });
 
 /** Every hour the activity touches, starting on the hour. */
 export function touchedHours(start: number, activity: Activity): number[] {

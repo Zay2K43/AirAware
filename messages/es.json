@@ -244,15 +244,15 @@
     "status": "draft"
   },
   "panel.morningPart": {
-    "text": "Mañana, de 6 a 11 a. m.",
+    "text": "Mañana, de 6 a 11 a. m.",
     "status": "draft"
   },
   "panel.middayPart": {
-    "text": "Mediodía, de 11 a. m. a 3 p. m.",
+    "text": "Mediodía, de 11 a. m. a 3 p. m.",
     "status": "draft"
   },
   "panel.afternoonPart": {
-    "text": "Tarde, de 3 a 8 p. m.",
+    "text": "Tarde, de 3 a 8 p. m.",
     "status": "draft"
   },
   "panel.morning": {
@@ -357,6 +357,50 @@
   },
   "heat.extreme.long": {
     "text": "Hace demasiado calor para hacer esto afuera. Cámbielo a un lugar cerrado o elija otro día.",
+    "status": "draft"
+  },
+  "why.summary": {
+    "text": "¿Por qué esta respuesta?",
+    "status": "draft"
+  },
+  "why.forecast": {
+    "text": "Pronóstico de AirNow emitido el {date}.",
+    "status": "draft"
+  },
+  "why.reading": {
+    "text": "Última lectura del aire: {time}.",
+    "status": "draft"
+  },
+  "why.model": {
+    "text": "Pronóstico por hora de ozono y partículas: {time}.",
+    "status": "draft"
+  },
+  "why.heat": {
+    "text": "Pronóstico de calor actualizado: {time}.",
+    "status": "draft"
+  },
+  "why.area": {
+    "text": "La zona que elige cambia el calor y el horario. No cambia la categoría de calidad del aire.",
+    "status": "draft"
+  },
+  "why.computer": {
+    "text": "Los valores por hora son pronósticos de un modelo de computadora. Pueden estar equivocados.",
+    "status": "draft"
+  },
+  "why.credits": {
+    "text": "Datos: AirNow y las agencias que le informan, NOAA y el Servicio Meteorológico Nacional. Estas agencias no respaldan AirAware.",
+    "status": "draft"
+  },
+  "why.ruleId": {
+    "text": "Regla",
+    "status": "draft"
+  },
+  "why.version": {
+    "text": "Versión",
+    "status": "draft"
+  },
+  "why.source": {
+    "text": "Fuente",
     "status": "draft"
   }
 }

@@ -1,5 +1,9 @@
 /** Messages that have blanks, and which ones. `npm run check` keeps this in step with the catalogs. */
 export const blanks = {
+  "why.forecast": ["date"],
+  "why.reading": ["time"],
+  "why.model": ["time"],
+  "why.heat": ["time"],
   "data.airFrom": ["time"],
   "air.aqi": ["value"],
   "panel.before": ["end"],

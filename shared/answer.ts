@@ -15,7 +15,10 @@ export type BetterTime =
 
 export type Action = "asPlanned" | "watch" | "heatBreaks" | "ease" | "indoors";
 
-export type Advice = { messageKey: MessageKey; ruleId: string; ruleVersion: string };
+export type Advice = { messageKey: MessageKey; ruleId: string; ruleVersion: string; source: string };
+
+/** The times of the data behind an answer. Null means it was missing or too old to use. */
+export type Why = { forecastIssued: string; readingAt: string | null; modelFrom: string | null; heatAt: string | null };
 
 export type Answer = {
   kind: "answer";
@@ -27,6 +30,7 @@ export type Answer = {
   advice: [Advice] | [Advice, Advice];
   betterTime: BetterTime;
   notes: MessageKey[];
+  why: Why;
 };
 
 export type Result = Answer | { kind: "notEnoughData" } | { kind: "dayOver" };
