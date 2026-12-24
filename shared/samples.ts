@@ -17,7 +17,7 @@ const afternoonPeak = (low: number, mid: number, high: number): Shape => (h) =>
 const mildHeat: Shape = () => 70;
 const hotHeat: Shape = (h) => (h >= 13 && h < 18 ? 92 : h >= 11 && h < 20 ? 82 : 72);
 
-type Day = { category: string; aqi: number; pollutant: "ozone" | "pm25"; ozone: Shape; pm25: Shape; heat: Shape };
+export type Day = { category: string; aqi: number; pollutant: "ozone" | "pm25"; ozone: Shape; pm25: Shape; heat: Shape };
 const good: Day = { category: "good", aqi: 42, pollutant: "ozone", ozone: afternoonPeak(20, 30, 40), pm25: () => 6, heat: mildHeat };
 const orange: Day = { ...good, category: "usg", aqi: 112, ozone: afternoonPeak(35, 70, 90) };
 
@@ -34,8 +34,8 @@ const days: Partial<Record<SampleName, Day>> = {
  * @param date the Houston date the sample is "today" for
  * @param now when the file was "made"; 6:45 am Houston time unless given
  */
-export function buildSample(name: SampleName, date: string, now = houstonToUtc(date, 6, 45)): unknown {
-  const day = days[name] ?? orange;
+export function buildSample(name: SampleName, date: string, now = houstonToUtc(date, 6, 45), changes: Partial<Day> = {}): unknown {
+  const day = { ...(days[name] ?? orange), ...changes };
   const before = (hours: number) => new Date(Date.parse(now) - hours * 3_600_000).toISOString();
   const allOld = name === "all-old";
   const noAirnow = name === "missing-airnow";

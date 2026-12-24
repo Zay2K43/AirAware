@@ -25,6 +25,7 @@ const screens: Screen[] = [
   { name: "page not found", path: "/en/not-a-page/" },
   { name: "/preview/", path: "/preview/" },
   { name: "/preview/review-es/", path: "/preview/review-es/" },
+  { name: "/preview/clinical-review/", path: "/preview/clinical-review/" },
 ];
 
 async function open(page: Page, screen: Screen) {
