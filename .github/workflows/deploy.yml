@@ -15,6 +15,8 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: write
+    outputs:
+      family: ${{ steps.live.outputs.family }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -28,7 +30,18 @@ jobs:
         env:
           NEXT_PUBLIC_BASE_PATH: /AirAware
       # Kept on a release, because workflow artifacts expire. Saved before joining the publishing queue.
+      # Once the family version is live, a test build must never replace it.
+      - name: See which version is live
+        id: live
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view app-live --json name --jq .name 2>/dev/null | grep -q '(family)'; then
+            echo "family=true" >> "$GITHUB_OUTPUT"
+            echo "The family version is live. This test build is checked but not published."
+          fi
       - name: Save the tested build
+        if: steps.live.outputs.family != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -37,6 +50,7 @@ jobs:
           gh release upload app-live app.tgz --clobber
   publish:
     needs: build
+    if: needs.build.outputs.family != 'true'
     permissions:
       contents: read
       actions: read

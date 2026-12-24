@@ -21,6 +21,8 @@
     "check:messages": "tsx scripts/check-messages.ts",
     "check:size": "tsx scripts/check-size.ts",
     "check:speed": "tsx scripts/check-speed.ts",
+    "build:family": "tsx scripts/build-family.ts",
+    "approvals:status": "tsx scripts/approvals-status.ts",
     "check:wording": "tsx scripts/check-wording.ts",
     "spanish:apply": "tsx scripts/spanish-apply.ts",
     "sample": "tsx scripts/sample.ts",

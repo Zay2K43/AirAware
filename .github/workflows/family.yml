@@ -1,0 +1,50 @@
+# Publishes the version for families. It only ever starts by hand, and only with the confirmation typed.
+name: publish for families
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type PUBLISH FOR FAMILIES to confirm
+        required: true
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && inputs.confirm == 'PUBLISH FOR FAMILIES'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: app-build
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run check
+      - run: npm run build:family
+        env:
+          NEXT_PUBLIC_BASE_PATH: /AirAware
+      - name: Check that nothing from the test version is left
+        run: |
+          test ! -e out/preview
+          ! grep -rl "noindex" out/en out/es
+      - name: Save the family build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tar -czf app.tgz -C out .
+          gh release upload app-live app.tgz --clobber
+          gh release edit app-live --title "Live app build (family)"
+  publish:
+    needs: build
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publish.yml
