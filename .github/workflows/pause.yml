@@ -1,0 +1,38 @@
+name: Pause or resume advice
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Pause or resume
+        type: choice
+        options: [pause, resume]
+        required: true
+      reason:
+        description: Short reason (this is public; no names)
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  switch:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Write the switch
+        env:
+          ACTION: ${{ inputs.action }}
+          REASON: ${{ inputs.reason }}
+        run: |
+          node -e 'const on = process.env.ACTION === "pause"; require("fs").writeFileSync("pause.json", JSON.stringify({ active: on, reason: on ? process.env.REASON.slice(0, 200) : null, since: on ? new Date().toISOString() : null }))'
+          sh scripts/records.sh pause.json pause.json "$ACTION advice"
+  publish:
+    needs: switch
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publish.yml
