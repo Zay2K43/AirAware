@@ -22,3 +22,15 @@ describe("workflow files", () => {
     expect(broken).toEqual([]);
   });
 });
+
+// A workflow that runs the checks without a browser the tests need stops publishing.
+it("installs both test browsers wherever the checks run", async () => {
+  const running = [];
+  for (const file of await readdir(folder)) {
+    const text = await readFile(`${folder}/${file}`, "utf8");
+    if (!text.includes("npm run check\n")) continue;
+    running.push(file);
+    expect(text, file).toContain("playwright install --with-deps chromium webkit\n");
+  }
+  expect(running.sort()).toEqual(["check.yml", "deploy.yml"]);
+});
