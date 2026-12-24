@@ -42,3 +42,5 @@
 | 7.5 | 2026-12-23 | A pause switch you can use from your phone (docs/PAUSE.md). A fault can never lift a pause. | You: try it once from your phone. |
 | 7.6 | 2026-12-23 | Every hour the live site is checked from outside; rows go to monthly files on the records branch, with a Monday summary. | You: after a day, look at the live folder on the records branch. |
 | 7.5 fix | 2026-12-23 | A YAML slip in publish.yml stopped all publishing for a short time. Fixed, with a test that reads the workflow files. | None |
+| 7.5 test | 2026-12-23 | Tried the pause switch on the live test site: paused in 74 s, stayed paused through a collector run, resumed in 54 s. | You: try it once from your phone. |
+| 8.1 | 2026-12-23 | Collector for 2026 ozone readings at six monitors, one near each area. The download is running; its report follows. | You: check the monitor list in research/forecast-test/monitors.json. |

@@ -1,0 +1,8 @@
+[
+  { "id": "840482010417", "name": "Houston Harvard Street", "area": "central" },
+  { "id": "482010024", "name": "Houston Aldine", "area": "north" },
+  { "id": "482011034", "name": "Houston East", "area": "east" },
+  { "id": "482011050", "name": "Seabrook Friendship Park", "area": "southeast" },
+  { "id": "482010055", "name": "Houston Bayland Park", "area": "southwest" },
+  { "id": "482010066", "name": "Houston Westhollow", "area": "west" }
+]
