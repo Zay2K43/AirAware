@@ -1,0 +1,33 @@
+# Research only (step 8.2): collects NOAA's archived 2026 ozone forecasts. Starts by hand.
+name: research noaa archive
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r research/forecast-test/requirements.txt
+      - run: python -m unittest discover -s research/forecast-test
+      - name: Compare with the newest values our recorder saved
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh run list --workflow=recorder --status=success --limit 1 --json databaseId --jq '.[0].databaseId')
+          gh run download "$id" -D recorded
+          python research/forecast-test/noaa_archive.py compare recorded
+      - run: python research/forecast-test/noaa_archive.py collect
+      - uses: actions/upload-artifact@v5
+        with:
+          name: noaa-2026
+          path: |
+            research/forecast-test/noaa-2026.csv
+            research/forecast-test/NOAA-MISSING.md
+            research/forecast-test/NOAA-COMPARE.md
+          retention-days: 90
