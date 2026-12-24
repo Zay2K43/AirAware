@@ -35,7 +35,8 @@ jobs:
           if [ "$name" != "null null" ]; then gh run download "${name%% *}" --name "${name#* }" --dir candidates/collected; fi
           curl --fail --silent --max-time 20 "https://zay2k43.github.io/AirAware/data/airaware.json?t=$(date +%s)" -o candidates/live.json || echo "the live data file could not be read"
       # The pause switch, written by the "Pause or resume advice" workflow.
-      - run: git fetch --depth 1 origin records && git show FETCH_HEAD:pause.json > candidates/pause.json || echo "no pause file: keeping what is live"
+      - run: |
+          git fetch --depth 1 origin records && git show FETCH_HEAD:pause.json > candidates/pause.json || echo "no pause file: keeping what is live"
       - run: npm run join -- out candidates/collected/airaware.json candidates/live.json
         env:
           PAUSE_FILE: candidates/pause.json

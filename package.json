@@ -12,6 +12,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:browser": "playwright test",
+    "live-check": "tsx scripts/live-check.ts",
     "join": "tsx scripts/join.ts",
     "signal": "tsx collector/signal.ts",
     "collect": "tsx --env-file-if-exists=.env collector/collect.ts",
