@@ -13,6 +13,7 @@
     "test": "vitest run",
     "test:browser": "playwright test",
     "join": "tsx scripts/join.ts",
+    "signal": "tsx collector/signal.ts",
     "collect": "tsx --env-file-if-exists=.env collector/collect.ts",
     "record": "tsx research/recorder/record.ts",
     "recorder:report": "tsx research/recorder/report.ts",

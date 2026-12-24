@@ -45,3 +45,27 @@ jobs:
       pages: write
       id-token: write
     uses: ./.github/workflows/publish.yml
+  # Only after a successful publish.
+  signal:
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: airaware-*
+          merge-multiple: true
+          path: collected
+      - run: npm run signal -- collected/airaware.json
+        env:
+          HC_RUN: ${{ secrets.HC_RUN }}
+          HC_AIRNOW_FORECAST: ${{ secrets.HC_AIRNOW_FORECAST }}
+          HC_AIRNOW_READING: ${{ secrets.HC_AIRNOW_READING }}
+          HC_HEAT: ${{ secrets.HC_HEAT }}
+          HC_OZONE: ${{ secrets.HC_OZONE }}
+          HC_PARTICLES: ${{ secrets.HC_PARTICLES }}
