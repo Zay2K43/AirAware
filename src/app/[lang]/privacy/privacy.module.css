@@ -1,0 +1,9 @@
+.draft {
+  font-weight: var(--weight-semibold);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-height);
+}

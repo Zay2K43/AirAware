@@ -21,6 +21,8 @@ const timing = z.object({
 });
 
 const shape = z.object({
+  // Draft until a lawyer or privacy reviewer has read the privacy page.
+  privacy: z.object({ status: z.enum(["draft", "approved"]) }),
   // Which heat number the collector reads. The two are never mixed.
   heat: z.object({ measure: z.enum(["wbgtF", "heatIndexF"]) }),
   timing,

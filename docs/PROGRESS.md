@@ -46,3 +46,4 @@
 | 8.1 | 2026-12-23 | Collector for 2026 ozone readings at six monitors, one near each area. The download is running; its report follows. | You: check the monitor list in research/forecast-test/monitors.json. |
 | 9.1 | 2026-12-23 | "Why this answer?" shows the rules, their source and the data times. | Spanish reviewer: the new why.* messages are drafts. |
 | 9.2 | 2026-12-23 | The Rules and sources page is generated from the rule files, with every rule marked Draft and test values marked. | You: send it to one clinician and ask if anything is unclear. |
+| 9.3 | 2026-12-23 | Privacy page in both languages, marked as a draft, and a test that fails if anything contacts another site, sets a cookie or stores something else. | You: send the text to the lawyer or privacy reviewer now. |
