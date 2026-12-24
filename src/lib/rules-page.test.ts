@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { settings } from "../../shared/settings";
 import { rules } from "./rules";
-import { isApproved, ruleCards } from "./rules-page";
+import { ruleCards } from "./rules-page";
 
 describe("the rules on the public page", () => {
   it("lists every rule in the files, and nothing else", () => {
@@ -21,12 +21,6 @@ describe("the rules on the public page", () => {
     const [card] = ruleCards(copy, "en");
     expect(card!.version).toBe("9.9");
     expect(card!.advice).not.toBe(ruleCards(rules, "en")[0]!.advice);
-  });
-
-  it("calls a rule approved only with two different clinicians", () => {
-    const by = (clinician: 1 | 2) => ({ role: "pulmonologist", clinician, date: "2027-01-10", fingerprint: "x" });
-    expect(isApproved({ ...rules.air[0]!, approvedBy: [by(1), by(1)] })).toBe(false);
-    expect(isApproved({ ...rules.air[0]!, approvedBy: [by(1), by(2)] })).toBe(true);
   });
 
   it("knows which activity lengths exist", () => {

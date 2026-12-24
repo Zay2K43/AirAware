@@ -32,5 +32,5 @@ it("installs both test browsers wherever the checks run", async () => {
     running.push(file);
     expect(text, file).toContain("playwright install --with-deps chromium webkit\n");
   }
-  expect(running.sort()).toEqual(["check.yml", "deploy.yml"]);
+  expect(running.sort()).toEqual(["check.yml", "deploy.yml", "family.yml"]);
 });
