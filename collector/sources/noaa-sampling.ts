@@ -5,6 +5,9 @@ import type { Context, Info } from "../types";
 
 const base = "https://mapservices.weather.noaa.gov/raster/rest/services/air_quality";
 const hourMs = 3_600_000;
+// The service labels each hourly average with the END of its hour (checked against NOAA's GRIB files).
+// The app names an hour by its start.
+const startOf = (labelled: number) => labelled - hourMs;
 
 const answer = z.object({
   samples: z.array(
@@ -30,8 +33,8 @@ export async function sampleService(service: string, { now, download }: Context)
   const extent = (await ask(download, `${url}?f=json`))?.timeInfo?.timeExtent;
   if (!Array.isArray(extent) || extent.length !== 2) throw new Error("the service gave no time range");
   const first = Math.floor(Date.parse(now) / hourMs) * hourMs;
-  const from = Math.max(first, extent[0] as number);
-  const to = Math.min(first + 48 * hourMs, extent[1] as number);
+  const from = Math.max(first + hourMs, extent[0] as number);
+  const to = Math.min(first + 49 * hourMs, extent[1] as number);
 
   const geometry = JSON.stringify({ points: areas.map((a) => [a.longitude, a.latitude]), spatialReference: { wkid: 4326 } });
   const newest = new Map<string, z.infer<typeof answer>["samples"][number]>();
@@ -47,7 +50,7 @@ export async function sampleService(service: string, { now, download }: Context)
     });
     for (const sample of answer.parse(await ask(download, `${url}/getSamples?${query}`)).samples) {
       const { idp_validtime: at, idp_issueddate: issued } = sample.attributes;
-      if (at < first || at >= first + 48 * hourMs) continue;
+      if (startOf(at) < first || startOf(at) >= first + 48 * hourMs) continue;
       const key = `${sample.locationId}@${at}`;
       if ((newest.get(key)?.attributes.idp_issueddate ?? -Infinity) < issued) newest.set(key, sample);
     }
@@ -60,7 +63,7 @@ export async function sampleService(service: string, { now, download }: Context)
     // "No data" is left out, never stored as zero.
     const value = sample.value?.trim() ? Number(sample.value) : Number.NaN;
     if (!area || Number.isNaN(value) || value === -9999) continue;
-    (values[area.id] ??= []).push({ at: new Date(sample.attributes.idp_validtime).toISOString(), value: Math.round(value * 10) / 10 });
+    (values[area.id] ??= []).push({ at: new Date(startOf(sample.attributes.idp_validtime)).toISOString(), value: Math.round(value * 10) / 10 });
     used.push(sample);
   }
   if (!used.length) throw new Error("no values");
@@ -73,8 +76,8 @@ export async function sampleService(service: string, { now, download }: Context)
       // The oldest run among the values used, so nothing looks newer than it is.
       issuedAt: iso(Math.min(...used.map((s) => s.attributes.idp_issueddate))),
       issuedDate: null,
-      validFrom: iso(Math.min(...used.map((s) => s.attributes.idp_validtime))),
-      validTo: iso(Math.max(...used.map((s) => s.attributes.idp_validendtime))),
+      validFrom: iso(startOf(Math.min(...used.map((s) => s.attributes.idp_validtime)))),
+      validTo: iso(Math.max(...used.map((s) => s.attributes.idp_validtime))),
       note: null,
     },
   };
