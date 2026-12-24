@@ -40,3 +40,5 @@
 | 7.3 | 2026-12-23 | When a source fails, its last good values are kept with their original times; past hours and past forecasts are dropped. | None |
 | 7.4 | 2026-12-23 | Each successful publish sends signals to Healthchecks.io, once you add the addresses. Timing test for 7.2 finished (docs/PUBLISHING.md). | You: make the account and add the six secrets (docs/ALERTS.md), then we do the two email tests. |
 | 7.5 | 2026-12-23 | A pause switch you can use from your phone (docs/PAUSE.md). A fault can never lift a pause. | You: try it once from your phone. |
+| 7.6 | 2026-12-23 | Every hour the live site is checked from outside; rows go to monthly files on the records branch, with a Monday summary. | You: after a day, look at the live folder on the records branch. |
+| 7.5 fix | 2026-12-23 | A YAML slip in publish.yml stopped all publishing for a short time. Fixed, with a test that reads the workflow files. | None |
