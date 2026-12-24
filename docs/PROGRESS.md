@@ -38,3 +38,4 @@
 | 7.1 | 2026-12-23 | GitHub runs the collector twice an hour, keeps each file for 90 days and shows a table of sources on the run page. | Check tomorrow that close to 48 runs happened. |
 | 7.2 | 2026-12-23 | New data is published with the last tested app build, without rebuilding. The live site now shows real data, not the made-up sample. | Timing measurements in docs/PUBLISHING.md. |
 | 7.3 | 2026-12-23 | When a source fails, its last good values are kept with their original times; past hours and past forecasts are dropped. | None |
+| 7.4 | 2026-12-23 | Each successful publish sends signals to Healthchecks.io, once you add the addresses. Timing test for 7.2 finished (docs/PUBLISHING.md). | You: make the account and add the six secrets (docs/ALERTS.md), then we do the two email tests. |
