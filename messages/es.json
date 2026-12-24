@@ -402,5 +402,189 @@
   "why.source": {
     "text": "Fuente",
     "status": "draft"
+  },
+  "rules.whatHeading": {
+    "text": "Qué hace AirAware",
+    "status": "draft"
+  },
+  "rules.what": {
+    "text": "AirAware muestra la categoría oficial de calidad del aire de Houston para hoy. Agrega el pronóstico de calor de su zona. Sugiere una mejor hora o una forma de ajustar la actividad de su hijo.",
+    "status": "draft"
+  },
+  "rules.howHeading": {
+    "text": "Cómo se forma una respuesta",
+    "status": "draft"
+  },
+  "rules.how": {
+    "text": "AirNow fija el nivel del aire. El calor se consulta por separado. Decide el más estricto, y nunca se suman.",
+    "status": "draft"
+  },
+  "rules.airHeading": {
+    "text": "Reglas de calidad del aire",
+    "status": "draft"
+  },
+  "rules.heatHeading": {
+    "text": "Reglas de calor",
+    "status": "draft"
+  },
+  "rules.level": {
+    "text": "Nivel",
+    "status": "draft"
+  },
+  "rules.activity": {
+    "text": "Actividad",
+    "status": "draft"
+  },
+  "rules.short": {
+    "text": "Actividad corta",
+    "status": "draft"
+  },
+  "rules.long": {
+    "text": "Actividad larga",
+    "status": "draft"
+  },
+  "rules.effort": {
+    "text": "Esfuerzo",
+    "status": "draft"
+  },
+  "rules.effort.light": {
+    "text": "Ligero",
+    "status": "draft"
+  },
+  "rules.effort.mixed": {
+    "text": "Variado",
+    "status": "draft"
+  },
+  "rules.effort.hard": {
+    "text": "Intenso",
+    "status": "draft"
+  },
+  "rules.action": {
+    "text": "Acción",
+    "status": "draft"
+  },
+  "rules.action.asPlanned": {
+    "text": "Seguir según lo planeado",
+    "status": "draft"
+  },
+  "rules.action.watch": {
+    "text": "Estar atento a síntomas",
+    "status": "draft"
+  },
+  "rules.action.heatBreaks": {
+    "text": "Pausas por calor",
+    "status": "draft"
+  },
+  "rules.action.ease": {
+    "text": "Reducir el esfuerzo",
+    "status": "draft"
+  },
+  "rules.action.indoors": {
+    "text": "Ir adentro",
+    "status": "draft"
+  },
+  "rules.sourceDate": {
+    "text": "Fecha de la fuente",
+    "status": "draft"
+  },
+  "rules.sourceWaiting": {
+    "text": "En espera de los médicos",
+    "status": "draft"
+  },
+  "rules.draft": {
+    "text": "Borrador",
+    "status": "draft"
+  },
+  "rules.approved": {
+    "text": "Aprobada",
+    "status": "draft"
+  },
+  "rules.testValue": {
+    "text": "Valor de prueba",
+    "status": "draft"
+  },
+  "rules.cutoffsHeading": {
+    "text": "Niveles de calor",
+    "status": "draft"
+  },
+  "rules.wbgtF": {
+    "text": "Temperatura de globo y bulbo húmedo, °F",
+    "status": "draft"
+  },
+  "rules.heatIndexF": {
+    "text": "Índice de calor, °F",
+    "status": "draft"
+  },
+  "rules.from": {
+    "text": "Desde {value} °F",
+    "status": "draft"
+  },
+  "rules.ageHeading": {
+    "text": "Qué tan antiguos pueden ser los datos",
+    "status": "draft"
+  },
+  "rules.ageForecast": {
+    "text": "Pronóstico de AirNow, días desde que se emitió",
+    "status": "draft"
+  },
+  "rules.ageReading": {
+    "text": "Última lectura del aire, horas",
+    "status": "draft"
+  },
+  "rules.ageModel": {
+    "text": "Pronóstico por hora de ozono y partículas, horas",
+    "status": "draft"
+  },
+  "rules.ageHeat": {
+    "text": "Pronóstico de calor, horas",
+    "status": "draft"
+  },
+  "rules.limitsHeading": {
+    "text": "Límites conocidos",
+    "status": "draft"
+  },
+  "rules.limits": {
+    "text": "Una sola categoría del aire cubre toda la región de Houston. Los valores por hora vienen de un modelo de computadora. Las condiciones pueden ser distintas de un lugar a otro.",
+    "status": "draft"
+  },
+  "rules.notHeading": {
+    "text": "Qué no hace AirAware",
+    "status": "draft"
+  },
+  "rules.not": {
+    "text": "No predice ataques de asma. No reemplaza a un médico ni el plan de acción contra el asma de su hijo.",
+    "status": "draft"
+  },
+  "rules.creditsHeading": {
+    "text": "Créditos",
+    "status": "draft"
+  },
+  "rules.nws": {
+    "text": "Servicio Meteorológico Nacional",
+    "status": "draft"
+  },
+  "rules.heatLevel.low": {
+    "text": "Bajo",
+    "status": "draft"
+  },
+  "rules.heatLevel.moderate": {
+    "text": "Moderado",
+    "status": "draft"
+  },
+  "rules.heatLevel.high": {
+    "text": "Alto",
+    "status": "draft"
+  },
+  "rules.heatLevel.extreme": {
+    "text": "Extremo",
+    "status": "draft"
+  },
+  "rules.airnow": {
+    "text": "AirNow",
+    "status": "draft"
+  },
+  "rules.noaa": {
+    "text": "NOAA",
+    "status": "draft"
   }
 }
