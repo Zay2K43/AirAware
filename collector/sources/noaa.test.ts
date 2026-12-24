@@ -43,16 +43,18 @@ describe("NOAA hourly ozone", () => {
     expect(first).not.toHaveProperty("modelPm25Ugm3");
   });
 
-  it("uses the start of each value's hour, which converts to the right Houston hour", async () => {
-    const part = await read(service([sample(0, "30"), sample(47, "40")]));
+  // Checked on 24 December 2026 against NOAA's own GRIB files: the value the service labels 13:00
+  // is exactly the file's average for 12:00 to 13:00, for ozone and for fine particles.
+  it("treats the service's time as the end of the averaged hour, and stores its start", async () => {
+    const part = await read(service([sample(1, "30"), sample(48, "40")]));
     const [first, last] = part.hours!.central!;
-    // the saved run starts at 13:00 UTC on 23 December: 7 am in Houston
+    // labelled 14:00 UTC on 23 December, so it covers 13:00 to 14:00: the 7 am hour in Houston
     expect([houstonDate(first!.at), houstonHour(first!.at)]).toEqual(["2026-12-23", 7]);
     expect([houstonDate(last!.at), houstonHour(last!.at)]).toEqual(["2026-12-25", 6]);
   });
 
   it("saves the model run time and the hours really covered", async () => {
-    const part = await read(service([sample(0, "30"), sample(5, "40")]));
+    const part = await read(service([sample(1, "30"), sample(6, "40")]));
     expect(part.info.noaaOzone).toMatchObject({
       issuedAt: new Date(from - 3_600_000).toISOString(),
       validFrom: now,
@@ -60,8 +62,13 @@ describe("NOAA hourly ozone", () => {
     });
   });
 
+  it("leaves out an hour that is already over", async () => {
+    const part = await read(service([sample(0, "30"), sample(1, "31")]));
+    expect(part.hours!.central).toEqual([{ at: now, modelOzonePpb: 31 }]);
+  });
+
   it("leaves out 'no data' and never stores it as zero", async () => {
-    const part = await read(service([sample(0, "NoData"), sample(1, "-9999"), sample(2, ""), sample(3, "41.26")]));
+    const part = await read(service([sample(1, "NoData"), sample(2, "-9999"), sample(3, ""), sample(4, "41.26")]));
     expect(part.hours!.central).toEqual([{ at: new Date(from + 3 * 3_600_000).toISOString(), modelOzonePpb: 41.3 }]);
   });
 

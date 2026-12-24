@@ -52,3 +52,4 @@
 | 10.2 | 2026-12-24 | Test and family versions are separate. `npm run build:family` refuses with a list until every approval is in; publishing for families is a manual, typed confirmation. | You: run `npm run approvals:status` for your to-do list. |
 | 10.3 | 2026-12-24 | Clinical review pack: 40 pictures, 9 questions, a PDF, and `npm run review:apply`. It is rebuilt every time the site is published. | You: send /preview/clinical-review/ to two clinicians; tell them who is 1 and who is 2; save what each pastes back to a file. |
 | 10.4 | 2026-12-24 | Hand-testing checklist written (docs/ACCESSIBILITY-PASS.md). The tests themselves are not done. | You: run them on an iPhone and an Android phone, fill in the table, send me the results. |
+| 8.2 fix | 2026-12-24 | NOAA hourly values were stored one hour late. Fixed: the live service labels an hour by its end. | Nothing. |
