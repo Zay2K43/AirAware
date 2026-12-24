@@ -1,4 +1,5 @@
 {
+  "liveData": "https://zay2k43.github.io/AirAware/data/airaware.json",
   "settings": {
     "aqi": [0, 500],
     "ozonePpb": [0, 500],
