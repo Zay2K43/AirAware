@@ -1,8 +1,8 @@
 [
-  { "id": "840482010417", "name": "Houston Harvard Street", "area": "central" },
-  { "id": "482010024", "name": "Houston Aldine", "area": "north" },
-  { "id": "482011034", "name": "Houston East", "area": "east" },
-  { "id": "482011050", "name": "Seabrook Friendship Park", "area": "southeast" },
-  { "id": "482010055", "name": "Houston Bayland Park", "area": "southwest" },
-  { "id": "482010066", "name": "Houston Westhollow", "area": "west" }
+  {"id": "840482010417", "name": "Houston Harvard Street", "area": "central", "latitude": 29.772915, "longitude": -95.395785},
+  {"id": "482010024", "name": "Houston Aldine", "area": "north", "latitude": 29.9011, "longitude": -95.3261},
+  {"id": "482011034", "name": "Houston East", "area": "east", "latitude": 29.7681, "longitude": -95.2206},
+  {"id": "482011050", "name": "Seabrook Friendship Park", "area": "southeast", "latitude": 29.5831, "longitude": -95.0156},
+  {"id": "482010055", "name": "Houston Bayland Park", "area": "southwest", "latitude": 29.6958, "longitude": -95.4992},
+  {"id": "482010066", "name": "Houston Westhollow", "area": "west", "latitude": 29.7233, "longitude": -95.6358}
 ]
