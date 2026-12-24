@@ -36,6 +36,21 @@ export function getAnswer(data: AirData, choices: Choices, now: string, rules: R
   if (heatMissing) notes.push(hours.some((hour) => heat?.has(hour)) ? "note.someHeatMissing" : "note.noHeatData");
   if (timing.betterTime.type === "none" && timing.betterTime.reason === "noTimingData") notes.push("note.noTimingData");
 
+  // The data times the answer rests on, for "Why this answer?".
+  const age = (time: string) => (Date.parse(now) - Date.parse(time)) / 3_600_000;
+  const forecastIssued = data.region.forecasts
+    .filter((f) => f.validDate === day)
+    .map((f) => f.issuedDate)
+    .sort()
+    .at(-1)!;
+  const readingAt = data.region.readings
+    .map((r) => r.observedAt)
+    .filter((time) => age(time) <= settings.ageLimits.airnowReadingMaxHours)
+    .sort()
+    .at(-1);
+  const modelRun = data.sources[air.pollutant === "pm25" ? "noaaPm25" : "noaaOzone"].issuedAt;
+  const modelUsed = modelRun && age(modelRun) <= settings.ageLimits.noaaRunMaxHours;
+
   return {
     kind: "answer",
     day,
@@ -45,5 +60,11 @@ export function getAnswer(data: AirData, choices: Choices, now: string, rules: R
     advice,
     betterTime: timing.betterTime,
     notes,
+    why: {
+      forecastIssued,
+      readingAt: readingAt ?? null,
+      modelFrom: modelUsed ? modelRun : null,
+      heatAt: heat ? data.sources.nwsHeat.issuedAt : null,
+    },
   };
 }

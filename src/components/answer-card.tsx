@@ -8,6 +8,7 @@ import { BetterTimePanel } from "./better-time-panel";
 import { Card } from "./card";
 import { CategoryBadge } from "./category-badge";
 import { InfoIcon } from "./icons";
+import { WhyAnswer } from "./why-answer";
 import styles from "./answer-card.module.css";
 
 type Props = {
@@ -55,6 +56,8 @@ export function AnswerCard({ lang, answer, startHour, now }: Props) {
             <p key={item.ruleId}>{t(lang, item.messageKey as "air.usg.long")}</p>
           ))}
         </div>
+
+        <WhyAnswer lang={lang} answer={answer} />
       </div>
     </Card>
   );

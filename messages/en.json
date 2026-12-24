@@ -88,5 +88,16 @@
   "heat.high.short": "Make it shorter or easier, or pick a cooler time.",
   "heat.high.long": "Make it shorter or easier, or pick a cooler time.",
   "heat.extreme.short": "It is too hot for this outside. Move it indoors or pick another day.",
-  "heat.extreme.long": "It is too hot for this outside. Move it indoors or pick another day."
+  "heat.extreme.long": "It is too hot for this outside. Move it indoors or pick another day.",
+  "why.summary": "Why this answer?",
+  "why.forecast": "AirNow forecast issued {date}.",
+  "why.reading": "Latest air reading {time}.",
+  "why.model": "Hourly ozone and particle forecast from {time}.",
+  "why.heat": "Heat forecast updated {time}.",
+  "why.area": "The area you choose changes heat and timing. It does not change the air quality category.",
+  "why.computer": "Hourly values are forecasts from a computer model. They can be wrong.",
+  "why.credits": "Data: AirNow and its reporting agencies, NOAA, and the National Weather Service. These agencies do not endorse AirAware.",
+  "why.ruleId": "Rule",
+  "why.version": "Version",
+  "why.source": "Source"
 }
