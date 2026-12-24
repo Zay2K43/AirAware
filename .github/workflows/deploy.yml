@@ -26,6 +26,8 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run check
+      # The pictures and PDF for the clinicians, made from the code being published.
+      - run: npm run review:pack
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /AirAware

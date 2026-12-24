@@ -15,3 +15,6 @@ public/data/
 collector/state/
 live-records/
 research/forecast-test/data/
+
+# Made by npm run review:pack
+public/preview/

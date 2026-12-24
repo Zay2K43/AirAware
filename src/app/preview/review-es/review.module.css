@@ -67,3 +67,26 @@
   opacity: 0.5;
   cursor: default;
 }
+
+.picture {
+  max-inline-size: min(100%, 390px);
+  block-size: auto;
+  border: var(--border-thin) solid var(--color-line);
+}
+
+@media print {
+  .message {
+    break-inside: avoid;
+  }
+
+  .picture {
+    max-block-size: 190mm;
+    inline-size: auto;
+  }
+}
+
+.download {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-height);
+}

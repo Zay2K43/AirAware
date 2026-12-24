@@ -23,6 +23,8 @@
     "check:speed": "tsx scripts/check-speed.ts",
     "build:family": "tsx scripts/build-family.ts",
     "approvals:status": "tsx scripts/approvals-status.ts",
+    "review:pack": "tsx scripts/review-pack.ts",
+    "review:apply": "tsx scripts/review-apply.ts",
     "check:wording": "tsx scripts/check-wording.ts",
     "spanish:apply": "tsx scripts/spanish-apply.ts",
     "sample": "tsx scripts/sample.ts",
