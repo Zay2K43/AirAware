@@ -43,7 +43,7 @@
 | 7.6 | 2026-12-23 | Every hour the live site is checked from outside; rows go to monthly files on the records branch, with a Monday summary. | You: after a day, look at the live folder on the records branch. |
 | 7.5 fix | 2026-12-23 | A YAML slip in publish.yml stopped all publishing for a short time. Fixed, with a test that reads the workflow files. | None |
 | 7.5 test | 2026-12-23 | Tried the pause switch on the live test site: paused in 74 s, stayed paused through a collector run, resumed in 54 s. | You: try it once from your phone. |
-| 8.1 | 2026-12-23 | Collector for 2026 ozone readings at six monitors, one near each area. The download is running; its report follows. | You: check the monitor list in research/forecast-test/monitors.json. |
+| 8.1 | 2026-12-24 | 2026 ozone readings for six monitors (2 to 7% of hours missing) and a report: 64 days were Moderate or worse somewhere. | You: check the monitor list in research/forecast-test/monitors.json. |
 | 9.1 | 2026-12-23 | "Why this answer?" shows the rules, their source and the data times. | Spanish reviewer: the new why.* messages are drafts. |
 | 9.2 | 2026-12-23 | The Rules and sources page is generated from the rule files, with every rule marked Draft and test values marked. | You: send it to one clinician and ask if anything is unclear. |
 | 9.3 | 2026-12-23 | Privacy page in both languages, marked as a draft, and a test that fails if anything contacts another site, sets a cookie or stores something else. | You: send the text to the lawyer or privacy reviewer now. |
