@@ -4,6 +4,7 @@ import en from "../messages/en.json";
 import es from "../messages/es.json";
 import { blanks } from "../src/lib/blanks";
 import { checkCatalogs, findHardcodedText } from "./messages-lib";
+import { drafts, type Spanish } from "./spanish-lib";
 
 const errors = checkCatalogs(en, es, blanks);
 for (const file of await readdir("src", { recursive: true })) {
@@ -16,3 +17,5 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(`Messages OK: ${Object.keys(en).length} in two languages.`);
+const waiting = drafts(en, es as Spanish);
+console.log(`Spanish drafts waiting for review: ${waiting.length}${waiting.length ? ` (${waiting.join(", ")})` : ""}`);

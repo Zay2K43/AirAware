@@ -20,6 +20,7 @@
     "recorder:report": "tsx research/recorder/report.ts",
     "check:messages": "tsx scripts/check-messages.ts",
     "check:wording": "tsx scripts/check-wording.ts",
+    "spanish:apply": "tsx scripts/spanish-apply.ts",
     "sample": "tsx scripts/sample.ts",
     "check:rules": "tsx scripts/check-rules.ts",
     "check": "npm run typecheck && npm run lint && npm run check:messages && npm run check:rules && npm test && npm run build && npm run check:wording && npm run test:browser"
