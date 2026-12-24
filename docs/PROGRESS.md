@@ -37,3 +37,4 @@
 | 6.5 | 2026-12-23 | The collector reads NOAA hourly fine particles. Ozone and particles fail separately. | The values do change hour to hour (checked in the saved response), so the plan’s stop condition did not apply. |
 | 7.1 | 2026-12-23 | GitHub runs the collector twice an hour, keeps each file for 90 days and shows a table of sources on the run page. | Check tomorrow that close to 48 runs happened. |
 | 7.2 | 2026-12-23 | New data is published with the last tested app build, without rebuilding. The live site now shows real data, not the made-up sample. | Timing measurements in docs/PUBLISHING.md. |
+| 7.3 | 2026-12-23 | When a source fails, its last good values are kept with their original times; past hours and past forecasts are dropped. | None |
