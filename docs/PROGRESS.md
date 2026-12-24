@@ -45,3 +45,4 @@
 | 7.5 test | 2026-12-23 | Tried the pause switch on the live test site: paused in 74 s, stayed paused through a collector run, resumed in 54 s. | You: try it once from your phone. |
 | 8.1 | 2026-12-23 | Collector for 2026 ozone readings at six monitors, one near each area. The download is running; its report follows. | You: check the monitor list in research/forecast-test/monitors.json. |
 | 9.1 | 2026-12-23 | "Why this answer?" shows the rules, their source and the data times. | Spanish reviewer: the new why.* messages are drafts. |
+| 9.2 | 2026-12-23 | The Rules and sources page is generated from the rule files, with every rule marked Draft and test values marked. | You: send it to one clinician and ask if anything is unclear. |

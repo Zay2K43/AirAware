@@ -5,6 +5,7 @@ export const blanks = {
   "why.model": ["time"],
   "why.heat": ["time"],
   "data.airFrom": ["time"],
+  "rules.from": ["value"],
   "air.aqi": ["value"],
   "panel.before": ["end"],
   "panel.beforeOne": ["end"],
