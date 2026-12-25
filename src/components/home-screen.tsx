@@ -45,6 +45,8 @@ export function HomeScreen({ lang }: { lang: Language }) {
     setPlanned(null);
     setGone(true);
   }
+  // It can be planned again, so stop saying it can't.
+  if (gone && offered) setGone(false);
   const day = tomorrow ? planned! : today;
   function plan(next: boolean) {
     setPlanned(next ? addDays(today, 1) : null);
@@ -79,7 +81,7 @@ export function HomeScreen({ lang }: { lang: Language }) {
             : t(lang, result.kind === "dayOver" ? "state.dayOver" : "data.notEnough");
   const age = air.status === "ready" && now ? dataAge(air.data, now, lang) : null;
   return (
-    <PageFrame lang={lang} dataAge={age && t(lang, "data.airFrom", { time: age })} footer={<ShareButton lang={lang} />}>
+    <PageFrame lang={lang} dataAge={age && t(lang, "data.airFrom", { time: age })} footer={<ShareButton lang={lang} />} tomorrow={Boolean(tomorrow)}>
       <p role="status" className="visually-hidden">
         {announcement}
       </p>

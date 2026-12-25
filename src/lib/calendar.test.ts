@@ -25,6 +25,13 @@ describe("the reminder file", () => {
     expect(text).toContain("RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU");
   });
 
+  it("starts at the same wall time before the change, with both offsets the right way round", () => {
+    const text = reminderFile({ days: ["MO"], time: "06:45", link, now: "2027-03-01T12:00:00.000Z" });
+    expect(line(text, "DTSTART;")).toBe("DTSTART;TZID=America/Chicago:20270301T064500");
+    expect(text).toContain("BEGIN:DAYLIGHT\r\nDTSTART:20070311T020000\r\nRRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU\r\nTZOFFSETFROM:-0600\r\nTZOFFSETTO:-0500");
+    expect(text).toContain("BEGIN:STANDARD\r\nDTSTART:20071104T020000\r\nRRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU\r\nTZOFFSETFROM:-0500\r\nTZOFFSETTO:-0600");
+  });
+
   it("holds only the title and the app's address: nothing about health or the plan", () => {
     const text = file(["TU"]);
     expect(line(text, "SUMMARY")).toBe("SUMMARY:Check AirAware");

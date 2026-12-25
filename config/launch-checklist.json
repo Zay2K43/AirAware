@@ -1,0 +1,47 @@
+[
+  {
+    "id": "dry-run",
+    "label": "Four weeks of dry run with zero answers more lenient than AirNow guidance.",
+    "done": false
+  },
+  {
+    "id": "clinicians",
+    "label": "Both clinicians approved the air table, the heat cutoffs and all wording.",
+    "done": false
+  },
+  {
+    "id": "spanish",
+    "label": "A fluent reviewer approved every Spanish message.",
+    "done": false
+  },
+  {
+    "id": "accessibility",
+    "label": "The accessibility pass has no blocking problem.",
+    "done": false
+  },
+  {
+    "id": "lawyer",
+    "label": "A lawyer reviewed the disclaimer, the privacy text and the FDA position.",
+    "done": false
+  },
+  {
+    "id": "airnow-reply",
+    "label": "AirNow replied in writing about using its live readings.",
+    "done": false
+  },
+  {
+    "id": "name",
+    "label": "The name AirAware is cleared before any QR code is printed.",
+    "done": false
+  },
+  {
+    "id": "ethics",
+    "label": "Ethics board advice is in place before recruiting, if the results may be published.",
+    "done": false
+  },
+  {
+    "id": "live-checks",
+    "label": "Live-site checks are at 99% or better.",
+    "done": false
+  }
+]

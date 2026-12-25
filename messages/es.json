@@ -240,7 +240,7 @@
     "status": "draft"
   },
   "panel.morningPart": {
-    "text": "Mañana, de 6 a 11 a. m.",
+    "text": "Por la mañana, de 6 a 11 a. m.",
     "status": "draft"
   },
   "panel.middayPart": {
@@ -709,6 +709,10 @@
   },
   "question.time.tomorrow": {
     "text": "¿A qué hora mañana?",
+    "status": "draft"
+  },
+  "app.tagline.tomorrow": {
+    "text": "Encuentre el mejor momento para estar activo al aire libre mañana.",
     "status": "draft"
   }
 }

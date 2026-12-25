@@ -39,6 +39,10 @@ If the family version is live, also run **Actions → publish for families** aft
 
 ## Keep the schedule running
 
+To stop it happening at all: GitHub counts changes to the repository. If nothing has changed for
+about six weeks, merge any small change (for example, the date of your last review in
+docs/PROGRESS.md) through a pull request.
+
 GitHub switches timed jobs off in a public repository after about 60 days without activity. It emails you first.
 
 1. If that email arrives, open **Actions**, pick each job it names and press **Enable workflow**.
@@ -46,7 +50,7 @@ GitHub switches timed jobs off in a public repository after about 60 days withou
 
 ## Yearly review (before March, and when agency guidance changes)
 
-1. Run `npm run approvals:status` (or ask your developer to).
+1. Ask your developer to run `npm run approvals:status`. It lists the approvals still missing.
 2. Have both clinicians review again at `/preview/clinical-review/`, checking the current EPA and National Weather Service guidance.
 3. Check every source still works: run **collect** and read its run page.
 4. Have the privacy page and disclaimer reviewed if anything changed.
@@ -57,4 +61,6 @@ GitHub switches timed jobs off in a public repository after about 60 days withou
 - **Repository:** the folder of the project on GitHub.
 - **Pull request:** a proposed change, checked before it is added.
 - **Merge:** add the change.
+- **Branch:** a separate copy of the files. **records** is the branch that holds the logs.
+- **Deploy:** put the newest tested app online.
 - **Revert:** undo a change by adding its opposite.

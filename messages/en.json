@@ -176,5 +176,6 @@
   "day.planTomorrow": "Plan for tomorrow",
   "day.answerIsFor": "This answer is for tomorrow, {date}.",
   "day.gone": "Tomorrow can't be planned right now. This is today.",
-  "question.time.tomorrow": "When tomorrow?"
+  "question.time.tomorrow": "When tomorrow?",
+  "app.tagline.tomorrow": "Find the better time to be active outside tomorrow."
 }

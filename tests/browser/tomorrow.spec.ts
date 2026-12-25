@@ -36,6 +36,7 @@ test("when today's hours are over, offers tomorrow and says which day the answer
   await page.getByRole("button", { name: en["day.planTomorrow"] }).click();
   await page.locator('input[value="16"]').click();
   await expect(answer(page)).toContainText("This answer is for tomorrow, April 13.");
+  await expect(page.getByRole("banner")).not.toContainText(/today/i);
   await expect(answer(page)).not.toContainText(/today/i);
   await answer(page).locator("summary").click();
   await expect(answer(page).locator("[data-why]")).toContainText("This answer is for tomorrow");
@@ -67,6 +68,20 @@ test("goes back to today and says so when tomorrow's data gets too old", async (
   await expect(page.getByText(en["day.gone"]).first()).toBeVisible();
   await expect(day(page, "tomorrow")).toHaveCount(0);
   await expect(answer(page)).not.toContainText("This answer is for tomorrow");
+});
+
+test("stops saying tomorrow can't be planned once it can again", async ({ page }) => {
+  const server = await open(page, houstonToUtc(today, 9));
+  await choose(page);
+  await page.locator('input[value="16"]').click();
+  await openTimes(page);
+  await day(page, "tomorrow").check();
+  server.old = true;
+  await comeBack(page);
+  await expect(page.getByText(en["day.gone"]).first()).toBeVisible();
+  server.old = false;
+  await comeBack(page);
+  await expect(page.getByText(en["day.gone"])).toHaveCount(0);
 });
 
 test("after midnight the chosen day is simply today", async ({ page }) => {

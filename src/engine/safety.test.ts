@@ -339,3 +339,38 @@ describe("just below, at and just above every cutoff and age limit", () => {
     expect([at(-1), at(0), at(1)]).toEqual([true, true, false]);
   });
 });
+
+describe("age limits, planning tomorrow", () => {
+  const { ageLimits } = realSettings;
+  const now = houstonToUtc(day, 9);
+  const next = addDays(day, 1);
+  const ago = (hours: number, extraMinutes = 0) => new Date(Date.parse(now) - (hours * 60 + extraMinutes) * 60_000).toISOString();
+
+  it("AirNow forecast issue date", () => {
+    const at = (daysAgo: number) => {
+      const forecasts = base.region.forecasts.map((f) => ({ ...f, issuedDate: addDays(day, -daysAgo) }));
+      return getAirLevel({ ...base, region: { ...base.region, forecasts } }, now, realSettings, next).kind;
+    };
+    const limit = ageLimits.airnowForecastMaxIssueDaysAgo;
+    expect([at(limit), at(limit + 1)]).toEqual(["level", "notEnoughData"]);
+  });
+
+  it("Weather Service age", () => {
+    const at = (minutes: number) => {
+      const nwsHeat = { ...base.sources.nwsHeat, issuedAt: ago(ageLimits.weatherServiceMaxHours, minutes) };
+      return heatByHour({ ...base, sources: { ...base.sources, nwsHeat } }, "central", next, now, realSettings, rules) !== null;
+    };
+    expect([at(0), at(1)]).toEqual([true, false]);
+  });
+
+  it("NOAA run age", () => {
+    const at = (minutes: number) => {
+      const noaaOzone = { ...base.sources.noaaOzone, issuedAt: ago(ageLimits.noaaRunMaxHours, minutes) };
+      const forecasts = base.region.forecasts.map((f) => ({ ...f, category: "moderate" as const }));
+      const data = { ...base, sources: { ...base.sources, noaaOzone }, region: { ...base.region, forecasts } };
+      const result = getAnswer(data, { areaId: "central", activityId: "sports", startHour: 16 }, now, rules, realSettings, next);
+      return answered(result) && result.day === next && !result.notes.includes("note.noTimingData");
+    };
+    expect([at(0), at(1)]).toEqual([true, false]);
+  });
+});

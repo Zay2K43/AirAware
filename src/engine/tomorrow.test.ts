@@ -54,7 +54,7 @@ describe("tomorrow's answer", () => {
 });
 
 describe("words for tomorrow", () => {
-  const keys = Object.keys(en).filter((key) => /^(headline|reason|air|heat|note|better|adjust|question)\./.test(key) && !key.endsWith(".tomorrow"));
+  const keys = Object.keys(en).filter((key) => /^(app|headline|reason|air|heat|note|better|adjust|question|panel)\./.test(key) && !key.endsWith(".tomorrow"));
   const todays = keys.filter((key) => /\btoday\b/i.test(en[key as keyof typeof en]));
 
   it("has a full sentence for tomorrow wherever the sentence says today", () => {

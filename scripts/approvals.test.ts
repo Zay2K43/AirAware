@@ -37,6 +37,8 @@ function ready(): Release {
     en: english,
     es: spanish,
     rejected: [],
+    launch: [{ id: "dry-run", label: "Four weeks of dry run", done: true }],
+    pollen: { words: "approved", holidays: "approved" },
   };
 }
 
@@ -47,6 +49,22 @@ const blocked = (change: (release: Release) => void) => {
 };
 
 describe("the family build lock", () => {
+  it("stays shut while a launch checklist box is unticked", () => {
+    expect(blocked((r) => (r.launch[0]!.done = false)).join()).toContain("Four weeks of dry run");
+    expect(blocked((r) => (r.launch = [])).join()).toContain("launch checklist is empty");
+  });
+
+  it("stays shut if pollen is switched on with draft words or a test holiday list", () => {
+    const off = blocked((r) => (r.pollen = { words: "draft", holidays: "test" }));
+    expect(off).toEqual([]);
+    const on = blocked((r) => {
+      r.settings.features.pollen = true;
+      r.pollen = { words: "draft", holidays: "test" };
+    }).join();
+    expect(on).toContain("pollen words");
+    expect(on).toContain("holiday list");
+  });
+
   it("opens when every approval is in place", () => {
     expect(familyBlockers(ready())).toEqual([]);
   });
