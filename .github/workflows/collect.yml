@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:
+    inputs:
+      practice:
+        description: "Rehearsal only. Break one thing: airnow, heat, ozone, particles or invalid-file. Leave empty normally."
+        required: false
 permissions:
   contents: read
 # Two runs never overlap.
@@ -29,6 +33,7 @@ jobs:
       - run: npm run collect
         env:
           AIRNOW_API_KEY: ${{ secrets.AIRNOW_API_KEY }}
+          PRACTICE_BREAK: ${{ inputs.practice }}
       - id: stamp
         run: echo "now=$(date -u +%Y-%m-%dT%H%MZ)" >> "$GITHUB_OUTPUT"
       # The history that steps 11.1 and 11.3 look back through.
