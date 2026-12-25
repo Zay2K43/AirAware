@@ -1,0 +1,37 @@
+{
+  "status": "draft",
+  "en": {
+    "heading": "Pollen and mold in Houston",
+    "tree": "Tree pollen",
+    "grass": "Grass pollen",
+    "weed": "Weed pollen",
+    "mold": "Mold spores",
+    "low": "Low",
+    "medium": "Medium",
+    "heavy": "Heavy",
+    "extremelyHeavy": "Extremely heavy",
+    "count": "{count} per cubic meter",
+    "today": "Today's count, {date}",
+    "earlier": "{weekday}'s count, {date}",
+    "unavailable": "Pollen count unavailable.",
+    "note": "This is one sample for the whole city. It does not change the advice above.",
+    "credit": "Source: {credit}"
+  },
+  "es": {
+    "heading": "Polen y moho en Houston",
+    "tree": "Polen de árboles",
+    "grass": "Polen de pasto",
+    "weed": "Polen de maleza",
+    "mold": "Esporas de moho",
+    "low": "Bajo",
+    "medium": "Medio",
+    "heavy": "Alto",
+    "extremelyHeavy": "Extremadamente alto",
+    "count": "{count} por metro cúbico",
+    "today": "Conteo de hoy, {date}",
+    "earlier": "Conteo del {weekday}, {date}",
+    "unavailable": "El conteo de polen no está disponible.",
+    "note": "Es una sola muestra para toda la ciudad. No cambia los consejos de arriba.",
+    "credit": "Fuente: {credit}"
+  }
+}

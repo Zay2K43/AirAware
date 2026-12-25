@@ -9,3 +9,4 @@ Places where the draft Spanish is not consistent, or where a choice is worth che
 5. **"Su hijo"** is used for every child.
 6. The Air Quality Index is shortened to **"ICA"**.
 7. The words for the heat levels (Bajo, Moderado, Alto, Extremo) share "Moderado" with the air category.
+8. **"Mañana"** means both "morning" and "tomorrow". While planning tomorrow, the better-time box can read "Mañana, de 6 a 11 a. m.", meaning the morning. Please check this is clear.

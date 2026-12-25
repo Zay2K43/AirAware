@@ -52,3 +52,8 @@
   opacity: 0.6;
   cursor: default;
 }
+
+/* In a card of its own there is nothing above to divide it from. */
+.alone details {
+  border-top: 0;
+}

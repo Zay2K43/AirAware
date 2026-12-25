@@ -7,6 +7,7 @@ Values marked "test" are placeholders. A person has to replace each one before f
 | Setting | What it does | Who may change it | Replaced by |
 | --- | --- | --- | --- |
 | allowedHours | The app only talks about activity between 6 am and 8 pm Houston time. | Product owner | Not a test value |
+| features.pollen | Off. Switching it on is step 13.3, only with the City's written permission. | The user, with that permission | Step 13.3 |
 | privacy.status | The privacy page shows "Draft" until it is "approved". A draft blocks the family version. | Lawyer or privacy reviewer | Step 10.2 |
 | ageLimits.airnowForecastMaxIssueDaysAgo | An AirNow forecast issued before yesterday is not used. | Clinicians | Step 10.2 |
 | ageLimits.airnowReadingMaxHours | An air reading older than this many hours is not used. | Clinicians | Step 10.2 |
