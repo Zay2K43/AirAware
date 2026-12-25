@@ -10,11 +10,11 @@ import { getAirLevel } from "./air-level";
 import { hoursLeft, pickBetterTime } from "./better-time";
 import { heatByHour } from "./heat";
 
-export function getAnswer(data: AirData, choices: Choices, now: string, rules: RuleTables, settings: Settings): Result {
-  const air = getAirLevel(data, now, settings);
+/** `day` is the Houston date being planned: today, unless the parent chose tomorrow. */
+export function getAnswer(data: AirData, choices: Choices, now: string, rules: RuleTables, settings: Settings, day = houstonDate(now)): Result {
+  const air = getAirLevel(data, now, settings, day);
   if (air.kind === "notEnoughData") return { kind: "notEnoughData" };
 
-  const day = houstonDate(now);
   const { areaId, startHour } = choices;
   const activity = settings.activities.find((a) => a.id === choices.activityId)!;
   const flexible = startHour === "flexible";
@@ -43,7 +43,7 @@ export function getAnswer(data: AirData, choices: Choices, now: string, rules: R
     .map((f) => f.issuedDate)
     .sort()
     .at(-1)!;
-  const readingAt = data.region.readings
+  const readingAt = (day === houstonDate(now) ? data.region.readings : [])
     .map((r) => r.observedAt)
     .filter((time) => age(time) <= settings.ageLimits.airnowReadingMaxHours)
     .sort()

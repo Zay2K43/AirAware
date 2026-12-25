@@ -3,7 +3,8 @@ import { parseAirData, type AirData } from "../../shared/data-format";
 import type { RuleTables } from "../../shared/rules";
 import { settings } from "../../shared/settings";
 import { getAnswer } from "../../src/engine/answer";
-import { houstonDate, houstonToUtc } from "../../src/lib/time";
+import { tomorrowAvailable } from "../../src/engine/tomorrow";
+import { addDays, houstonDate, houstonToUtc } from "../../src/lib/time";
 import { readAirNow, type Level, type Line } from "./airnow-reader";
 import minimum from "./minimum-advice.json" with { type: "json" };
 
@@ -41,9 +42,9 @@ function compare(name: string, data: AirData, lines: Line[]): string[] {
   return problems;
 }
 
-/** The worst level AirNow itself shows for the day: today's forecasts and recent readings. */
+/** The worst level AirNow itself shows for the day: that day's forecasts and, for today, recent readings. */
 function worstLevel(data: AirData, lines: Line[] | null, day: string, now: number): Level | null {
-  const recent = (at: number) => now - at <= settings.ageLimits.airnowReadingMaxHours * 3_600_000;
+  const recent = (at: number) => day === houstonDate(new Date(now).toISOString()) && now - at <= settings.ageLimits.airnowReadingMaxHours * 3_600_000;
   const found = lines
     ? lines.filter((l) => (l.kind === "F" ? l.date === day : recent(l.at!))).map((l) => l.category)
     : [...data.region.forecasts.filter((f) => f.validDate === day), ...data.region.readings.filter((r) => recent(Date.parse(r.observedAt)))].map((x) => x.category);
@@ -69,18 +70,22 @@ export function auditDay(day: string, files: Stored[], rules: RuleTables): DayRe
 
     const now = data.generatedAt;
     if (houstonDate(now) !== day) continue;
-    const level = worstLevel(data, lines, day, Date.parse(now));
     const { first, last } = settings.allowedHours;
-    const starts = [...Array.from({ length: last - first }, (_, i) => first + i).filter((h) => houstonToUtc(day, h) >= now), "flexible" as const];
-    for (const areaId of Object.keys(data.areas)) {
-      for (const activity of settings.activities) {
-        for (const startHour of starts) {
-          const result = getAnswer(data, { areaId, activityId: activity.id, startHour }, now, rules, settings);
-          if (result.kind !== "answer") continue;
-          answers++;
-          if (!level || strictness[result.action] >= strictness[minimum[activity.duration][level] as keyof typeof strictness]) continue;
-          // One line per file, area, activity and rule, not one per hour.
-          tooLenient.add(`${file.name}: ${areaId}, ${activity.id}, rule ${result.advice.map((a) => a.ruleId).join(" + ")}: said ${result.action} on a ${level} day`);
+    // Today's answers, and tomorrow's wherever the app would offer them.
+    for (const [target, label] of [[day, ""], [addDays(day, 1), "tomorrow, "]] as const) {
+      const level = worstLevel(data, lines, target, Date.parse(now));
+      const starts = [...Array.from({ length: last - first }, (_, i) => first + i).filter((h) => houstonToUtc(target, h) >= now), "flexible" as const];
+      for (const areaId of Object.keys(data.areas)) {
+        if (target !== day && !tomorrowAvailable(data, areaId, now, rules, settings)) continue;
+        for (const activity of settings.activities) {
+          for (const startHour of starts) {
+            const result = getAnswer(data, { areaId, activityId: activity.id, startHour }, now, rules, settings, target);
+            if (result.kind !== "answer") continue;
+            answers++;
+            if (!level || strictness[result.action] >= strictness[minimum[activity.duration][level] as keyof typeof strictness]) continue;
+            // One line per file, day, area, activity and rule, not one per hour.
+            tooLenient.add(`${file.name}: ${label}${areaId}, ${activity.id}, rule ${result.advice.map((a) => a.ruleId).join(" + ")}: said ${result.action} on a ${level} day`);
+          }
         }
       }
     }

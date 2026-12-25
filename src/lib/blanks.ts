@@ -13,4 +13,5 @@ export const blanks = {
   "panel.afterOne": ["start"],
   "panel.range": ["start", "end"],
   "adjust.atTime": ["time"],
+  "day.answerIsFor": ["date"],
 } as const;

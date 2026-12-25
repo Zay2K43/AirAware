@@ -45,6 +45,13 @@ describe("the daily audit", () => {
     expect(result.differences.length).toBeGreaterThan(0);
   });
 
+  it("checks tomorrow's answers too, against AirNow's forecast for tomorrow", () => {
+    const worse = raw.replace("04/13/27||CDT|0|F|Y|Houston-Galveston-Brazoria|TX|29.7|-95.3|OZONE|112|Unhealthy for Sensitive Groups", "04/13/27||CDT|0|F|Y|Houston-Galveston-Brazoria|TX|29.7|-95.3|OZONE|215|Very Unhealthy");
+    const found = auditDay(day, [file({ raw: worse })], rules).tooLenient;
+    expect(found.length).toBeGreaterThan(0);
+    expect(found.every((line) => line.includes("tomorrow"))).toBe(true);
+  });
+
   it("reports a day with no files as missing, not as passed", () => {
     expect(auditDay(day, [], rules).status).toBe("missing");
   });

@@ -60,3 +60,4 @@
 | 12.1 | 2026-12-24 | Calendar reminder on chosen days, made on the phone. | You: open the downloaded file on an iPhone and an Android phone. |
 | 12.2 | 2026-12-24 | Share button on the home page: app name and address only. | You: share from the Spanish page to yourself. |
 | 12.3 | 2026-12-24 | Home-screen icon and a description per language. No offline copy. | You: add it to an iPhone and an Android home screen; then try it in airplane mode. |
+| 12.4 | 2026-12-24 | "Tomorrow" choice above the start times, only when all three sources cover tomorrow. Safety rules run for both days. | You: check in the evening that the answer says it is for tomorrow. The daily audit checks tomorrow's answers too. |

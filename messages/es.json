@@ -638,5 +638,77 @@
   "share.copied": {
     "text": "Enlace copiado.",
     "status": "draft"
+  },
+  "headline.earlier.tomorrow": {
+    "text": "Mañana es mejor más temprano.",
+    "status": "draft"
+  },
+  "headline.later.tomorrow": {
+    "text": "Mañana es mejor más tarde.",
+    "status": "draft"
+  },
+  "headline.matches.tomorrow": {
+    "text": "Su hora es una de las mejores de mañana.",
+    "status": "draft"
+  },
+  "headline.flexible.tomorrow": {
+    "text": "Mañana hay una mejor hora.",
+    "status": "draft"
+  },
+  "headline.noTimingData.tomorrow": {
+    "text": "Estos son los consejos para mañana.",
+    "status": "draft"
+  },
+  "headline.noHeatData.tomorrow": {
+    "text": "Estos son los consejos para mañana sobre la calidad del aire.",
+    "status": "draft"
+  },
+  "reason.ozone.tomorrow": {
+    "text": "Se espera que mañana el problema principal sea el ozono.",
+    "status": "draft"
+  },
+  "reason.pm25.tomorrow": {
+    "text": "Se espera que mañana el problema principal sean las partículas finas.",
+    "status": "draft"
+  },
+  "reason.heat.tomorrow": {
+    "text": "Se espera que mañana el problema principal sea el calor.",
+    "status": "draft"
+  },
+  "reason.other.tomorrow": {
+    "text": "Se espera que mañana el problema principal sea la contaminación del aire.",
+    "status": "draft"
+  },
+  "reason.none.tomorrow": {
+    "text": "No se espera un problema principal mañana.",
+    "status": "draft"
+  },
+  "day.legend": {
+    "text": "¿Qué día?",
+    "status": "draft"
+  },
+  "day.today": {
+    "text": "Hoy",
+    "status": "draft"
+  },
+  "day.tomorrow": {
+    "text": "Mañana",
+    "status": "draft"
+  },
+  "day.planTomorrow": {
+    "text": "Planear para mañana",
+    "status": "draft"
+  },
+  "day.answerIsFor": {
+    "text": "Esta respuesta es para mañana, {date}.",
+    "status": "draft"
+  },
+  "day.gone": {
+    "text": "Ahora no se puede planear para mañana. Esto es para hoy.",
+    "status": "draft"
+  },
+  "question.time.tomorrow": {
+    "text": "¿A qué hora mañana?",
+    "status": "draft"
   }
 }
