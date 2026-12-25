@@ -35,8 +35,12 @@ export function HomeScreen({ lang }: { lang: Language }) {
     save(next);
   }
   const chosen = choices.areaId && choices.activityId && choices.startHour !== undefined;
+  // Once every start time has passed there is nothing left to ask.
+  const over = now && picked.areaId && picked.activityId && houstonToUtc(houstonDate(now), settings.allowedHours.last - 1) < now;
   const result =
-    air.status === "ready" && now && chosen ? getAnswer(air.data, choices as Choices, now, rules, settings) : null;
+    air.status === "ready" && now && (chosen || over)
+      ? getAnswer(air.data, { ...(choices as Choices), ...(over && { startHour: "flexible" }) }, now, rules, settings)
+      : null;
   // What a screen reader is told. It is read out only when the words change.
   const announcement =
     air.status === "loading"
@@ -61,7 +65,7 @@ export function HomeScreen({ lang }: { lang: Language }) {
       {air.status === "ready" && now && (
         <>
           <Questions lang={lang} now={now} choices={choices} onChange={choose} />
-          {result && <ResultView lang={lang} result={result} startHour={choices.startHour!} now={now} />}
+          {result && <ResultView lang={lang} result={result} startHour={choices.startHour ?? "flexible"} now={now} />}
         </>
       )}
     </PageFrame>

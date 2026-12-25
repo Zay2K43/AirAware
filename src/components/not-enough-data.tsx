@@ -4,7 +4,7 @@ import { Notice } from "./notice";
 import styles from "./not-enough-data.module.css";
 
 export const airNowLinks: Record<Language, string> = {
-  en: "https://www.airnow.gov/?reportingArea=Houston-GalvestonBrazoria&stateCode=TX",
+  en: "https://www.airnow.gov/?reportingArea=Houston-Galveston-Brazoria&stateCode=TX",
   es: "https://espanol.airnow.gov/",
 };
 

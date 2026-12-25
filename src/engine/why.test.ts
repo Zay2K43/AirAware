@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import type { SampleName } from "../../shared/samples";
+import en from "../../messages/en.json";
+import { parseAirData } from "../../shared/data-format";
+import { buildSample, type SampleName } from "../../shared/samples";
+import { reviewDay, reviewItems } from "../../scripts/review-lib";
 import { settings } from "../../shared/settings";
 import { rules } from "../lib/rules";
 import { houstonToUtc } from "../lib/time";
@@ -41,5 +44,26 @@ describe("what an answer says about itself", () => {
     expect(answer("missing-heat").result.why.heatAt).toBeNull();
     expect(answer("missing-noaa").result.why.modelFrom).toBeNull();
     expect(answer("old-reading").result.why.readingAt).toBeNull();
+  });
+});
+
+describe("every rule an answer can name", () => {
+  it("carries the version and source from the rule files", () => {
+    const seen = new Set<string>();
+    for (const item of reviewItems(rules, en)) {
+      if (!item.case) continue;
+      const { sample, changes, now: at, choices } = item.case;
+      const parsed = parseAirData(buildSample(sample, reviewDay, at, changes));
+      if (!parsed.ok) continue;
+      const result = getAnswer(parsed.data, choices, at, rules, settings);
+      if (result.kind !== "answer") continue;
+      for (const advice of result.advice) {
+        const rule = all.find((r) => r.id === advice.ruleId)!;
+        expect([advice.ruleVersion, advice.source]).toEqual([rule.version, rule.source]);
+        seen.add(rule.id);
+      }
+    }
+    // Every rule except the two low-heat ones, which never decide an answer.
+    expect(seen.size).toBe(all.length - 2);
   });
 });

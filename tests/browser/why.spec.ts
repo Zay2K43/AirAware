@@ -38,6 +38,14 @@ test("is in Spanish on the Spanish page", async ({ page }) => {
   await expect(why.locator("dd").first()).toHaveText("air-usg-long");
 });
 
+test("translates a source that is still waiting, on the Spanish page", async ({ page }) => {
+  const why = await open(page, "es", "hot-day");
+  await why.locator("summary").click();
+  await expect(why.locator("dd").first()).toHaveText(/^heat-/);
+  await expect(why).toContainText(es["rules.sourceWaiting"].text);
+  await expect(why).not.toContainText("awaiting clinicians");
+});
+
 test("leaves out the heat line when heat is missing", async ({ page }) => {
   const why = await open(page, "en", "missing-heat");
   await why.locator("summary").click();

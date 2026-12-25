@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findBlocked, gradeLevel, pageText, validateExceptions } from "./wording-lib";
+import { findBlocked, gradeLevel, pageText, validateExceptions, pageProblems } from "./wording-lib";
 
 const words = ["safe", "seguro", "sin riesgo"];
 
@@ -30,5 +30,15 @@ describe("pageText and gradeLevel", () => {
   it("rates long words and sentences as harder", () => {
     expect(gradeLevel("The cat sat.")).toBeLessThan(3);
     expect(gradeLevel("Meteorological considerations necessitate comprehensive organizational deliberation.")).toBeGreaterThan(12);
+  });
+});
+
+describe("an exception on a built page", () => {
+  const exceptions = [{ key: "a.one", word: "safe", reason: "agreed" }];
+  const texts = { "a.one": "Keep it safe." };
+
+  it("covers only its own message", () => {
+    expect(pageProblems("Keep it safe.", ["safe"], exceptions, texts)).toEqual([]);
+    expect(pageProblems("Keep it safe. It is safe outside.", ["safe"], exceptions, texts)).toEqual(["safe"]);
   });
 });

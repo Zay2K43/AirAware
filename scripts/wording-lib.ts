@@ -11,6 +11,12 @@ export function validateExceptions(exceptions: Partial<Exception>[]): string[] {
     .map((e) => `Exception for "${e.key}" / "${e.word}" needs a key, a word and a written reason`);
 }
 
+/** Words on a built page that are not allowed there. An exception covers only its own message's text. */
+export function pageProblems(text: string, words: string[], exceptions: Exception[], messages: Record<string, string>): string[] {
+  const rest = exceptions.reduce((left, e) => (messages[e.key] ? left.replaceAll(messages[e.key]!, " ") : left), text);
+  return findBlocked(rest, words);
+}
+
 export function pageText(html: string): string {
   return html
     .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")

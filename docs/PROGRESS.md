@@ -55,3 +55,4 @@
 | 8.2 fix | 2026-12-24 | NOAA hourly values were stored one hour late. Fixed: the live service labels an hour by its end. | Nothing. |
 | 8.3 part 1 | 2026-12-24 | Pass marks written down before any scoring. **Scoring has not started.** | You: agree the three marks in research/forecast-test/pass-marks.json with the clinicians, then tell me. |
 | 11.1 | 2026-12-24 | Daily audit of everything published, against a hand-written minimum and a second AirNow reader. The four-week dry run starts when the first scheduled audit passes. | You: add the `audit` check at healthchecks.io and the HC_AUDIT secret. |
+| audit 0-10 | 2026-12-24 | A second review of stages 0 to 10 against the plan found gaps, now fixed: AirNow link, evening "hours are over" message, error screen, untranslated source, one missing clinician screen, and smaller items. | You: give docs/SPANISH-NOTES.md to the Spanish reviewer. |

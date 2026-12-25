@@ -36,6 +36,15 @@ test("switching on another page stays on that page", async ({ page }) => {
   await expect(page).toHaveURL(/\/es\/privacy\/$/);
 });
 
+test("switching works from the rules page and from 'page not found'", async ({ page }) => {
+  await page.goto("/en/rules/");
+  await header(page).click();
+  await expect(page).toHaveURL(/\/es\/rules\/$/);
+  await page.goto("/fr/");
+  await page.getByRole("banner").getByRole("link", { name: "Español" }).click();
+  await expect(page).toHaveURL(/\/es\/$/);
+});
+
 test.describe("the saved language", () => {
   test.use({ locale: "es-MX" });
   test.beforeEach(async ({ page }) => {
