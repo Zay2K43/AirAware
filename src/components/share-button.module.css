@@ -1,0 +1,19 @@
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block-start: var(--space-3);
+}
+
+.button {
+  min-height: var(--tap-height);
+  padding-inline: var(--space-4);
+  font: inherit;
+  color: var(--color-accent);
+  background: var(--color-card);
+  border: var(--border-thin) solid var(--color-control-border);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  touch-action: manipulation;
+}

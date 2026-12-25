@@ -156,5 +156,7 @@
   "reminder.time": "Time",
   "reminder.download": "Download reminder",
   "reminder.chooseDay": "Choose at least one day first.",
-  "reminder.note": "The reminder is made on your phone. Nothing is sent."
+  "reminder.note": "The reminder is made on your phone. Nothing is sent.",
+  "share.button": "Share AirAware",
+  "share.copied": "Link copied."
 }

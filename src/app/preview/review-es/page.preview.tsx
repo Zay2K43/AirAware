@@ -29,6 +29,7 @@ const places: [string, string][] = [
   ["data.", "Loading, data age and missing data"],
   ["state.", "When there are no hours left today"],
   ["reminder.", "The calendar reminder under the answer"],
+  ["share.", "The share button at the bottom of the home page"],
   ["why.", "“Why this answer?” under the advice"],
   ["rules.", "The Rules and sources page"],
   ["privacy.", "The Privacy page"],

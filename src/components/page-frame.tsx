@@ -15,10 +15,12 @@ type Props = {
   /** How old the data is. Filled in from step 3.2. */
   dataAge?: React.ReactNode;
   children: React.ReactNode;
+  /** Extra controls at the bottom. Only the home page has one. */
+  footer?: React.ReactNode;
 };
 
 /** The same top, middle and bottom on every screen, always with the safety sentence. */
-export function PageFrame({ lang, path = "", heading, dataAge, children }: Props) {
+export function PageFrame({ lang, path = "", heading, dataAge, children, footer }: Props) {
   const main = lang ?? "en";
   const shown = lang ? [lang] : languages;
   const AppName = heading ? "p" : "h1";
@@ -59,6 +61,7 @@ export function PageFrame({ lang, path = "", heading, dataAge, children }: Props
           <Link href={`/${main}/rules/`}>{t(main, "page.rules")}</Link>
           <Link href={`/${main}/privacy/`}>{t(main, "page.privacy")}</Link>
         </nav>
+        {footer}
       </footer>
     </>
   );
