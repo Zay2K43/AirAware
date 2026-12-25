@@ -47,7 +47,7 @@ Do the full flow in English, then in Spanish. Try it with your eyes closed, or w
 
 **You should hear:**
 - "AirAware", the banner, then "Where?" and each choice with whether it is selected.
-- A time that has passed is announced as dimmed or unavailable, with "This time has passed today."
+- A time that has passed is announced as dimmed or unavailable, with "This time has already passed today."
 - After the third choice, the answer's headline, read by itself.
 - The air category in words (for example "Moderate"). Never only a color.
 - "Why this answer?" as collapsed, then expanded after you select it.

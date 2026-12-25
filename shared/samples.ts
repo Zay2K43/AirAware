@@ -63,7 +63,8 @@ export function buildSample(name: SampleName, date: string, now = houstonToUtc(d
     return {
       at,
       ...(noNoaa ? {} : { modelOzonePpb: day.ozone(h), modelPm25Ugm3: day.pm25(h) }),
-      ...(noHeat ? {} : { heat: { measure: "wbgtF", value: day.heat(h) } }),
+      // An hour with no heat number is left out, as the real service sometimes does.
+      ...(noHeat || Number.isNaN(day.heat(h)) ? {} : { heat: { measure: "wbgtF", value: day.heat(h) } }),
     };
   });
 

@@ -1,6 +1,7 @@
 // The page stays open for hours: it has to keep up with the clock and the data.
 import { expect, test, type Page } from "@playwright/test";
 import en from "../../messages/en.json" with { type: "json" };
+import es from "../../messages/es.json" with { type: "json" };
 import { buildSample, type SampleName } from "../../shared/samples";
 import { houstonToUtc } from "../../src/lib/time";
 import { today } from "./data";
@@ -88,4 +89,32 @@ test("moves on when data grows too old while the page is open", async ({ page })
 test("installs no service worker", async ({ page }) => {
   await open(page);
   expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0);
+});
+
+test("links to AirNow's page for the Houston reporting area", async ({ page }) => {
+  await page.route("**/data/airaware.json", (route) => route.abort());
+  await page.goto("/en/");
+  await expect(page.getByRole("link", { name: en["link.airnow"] })).toHaveAttribute(
+    "href",
+    "https://www.airnow.gov/?reportingArea=Houston-Galveston-Brazoria&stateCode=TX",
+  );
+});
+
+test("says today's hours are over when the chosen time has passed and none is left", async ({ page }) => {
+  await open(page, houstonToUtc(today, 15, 58));
+  await page.clock.fastForward("04:00:00");
+  await expect(page.getByText(en["state.dayOver"]).first()).toBeVisible();
+  await expect(announced(page)).toHaveText(en["state.dayOver"]);
+});
+
+test("shows the safety sentence even when the screen itself breaks", async ({ page }) => {
+  await page.addInitScript(() => {
+    Intl.DateTimeFormat.prototype.formatToParts = () => {
+      throw new Error("made-up crash");
+    };
+  });
+  await page.route("**/data/airaware.json", (route) => route.fulfill({ json: buildSample("good-day", today) }));
+  await page.goto("/es/");
+  await expect(page.getByText(es["safety.sentence"].text)).toBeVisible();
+  await expect(page.getByRole("link", { name: es["link.airnow"].text })).toBeVisible();
 });

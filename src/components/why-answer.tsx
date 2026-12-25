@@ -23,7 +23,7 @@ export function WhyAnswer({ lang, answer }: { lang: Language; answer: Answer }) 
               <dt>{t(lang, "why.version")}</dt>
               <dd>{item.ruleVersion}</dd>
               <dt>{t(lang, "why.source")}</dt>
-              <dd>{item.source}</dd>
+              <dd>{item.source === "awaiting clinicians" ? t(lang, "rules.sourceWaiting") : item.source}</dd>
             </dl>
           ))}
           <p>{t(lang, "why.forecast", { date: dayName(why.forecastIssued, lang) })}</p>

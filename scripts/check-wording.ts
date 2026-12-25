@@ -4,7 +4,9 @@ import en from "../messages/en.json";
 import es from "../messages/es.json";
 import blocked from "./wording/blocked-words.json";
 import exceptions from "./wording/exceptions.json";
-import { findBlocked, gradeLevel, pageText, validateExceptions, type Exception } from "./wording-lib";
+import { findBlocked, gradeLevel, pageProblems, pageText, validateExceptions, type Exception } from "./wording-lib";
+
+const spanish = Object.fromEntries(Object.entries(es).map(([key, message]) => [key, message.text]));
 
 const allowed = exceptions as Exception[];
 const errors = validateExceptions(allowed);
@@ -20,12 +22,10 @@ for (const language of ["en", "es"] as const) {
 
 // Pages hold both languages in places, so every list applies to every page.
 const everyWord = [...blocked.en, ...blocked.es];
-const excepted = new Set(allowed.map((e) => e.word));
 for (const file of await readdir("out", { recursive: true })) {
   if (!file.endsWith(".html")) continue;
-  for (const word of findBlocked(pageText(await readFile(`out/${file}`, "utf8")), everyWord)) {
-    if (!excepted.has(word)) errors.push(`"${word}" on page ${file}`);
-  }
+  const text = pageText(await readFile(`out/${file}`, "utf8"));
+  for (const word of pageProblems(text, everyWord, allowed, file.startsWith("es") ? spanish : en)) errors.push(`"${word}" on page ${file}`);
 }
 
 for (const [key, text] of catalogs.en) {

@@ -7,6 +7,7 @@ Values marked "test" are placeholders. A person has to replace each one before f
 | Setting | What it does | Who may change it | Replaced by |
 | --- | --- | --- | --- |
 | allowedHours | The app only talks about activity between 6 am and 8 pm Houston time. | Product owner | Not a test value |
+| privacy.status | The privacy page shows "Draft" until it is "approved". A draft blocks the family version. | Lawyer or privacy reviewer | Step 10.2 |
 | ageLimits.airnowForecastMaxIssueDaysAgo | An AirNow forecast issued before yesterday is not used. | Clinicians | Step 10.2 |
 | ageLimits.airnowReadingMaxHours | An air reading older than this many hours is not used. | Clinicians | Step 10.2 |
 | ageLimits.noaaRunMaxHours | An hourly forecast run older than this is not used to suggest a time. | Product owner and clinicians | Step 10.2 |

@@ -39,6 +39,10 @@ describe("the clinical review pack", () => {
     }
   });
 
+  it("shows the screen where only some heat hours are missing", () => {
+    expect(answers.some((i) => i.words.includes(english["note.someHeatMissing"]!))).toBe(true);
+  });
+
   it("puts every rule in front of the clinician", () => {
     const shown = new Set(items.flatMap((i) => i.rules.map((r) => r.id)));
     expect([...shown].sort()).toEqual([...rules.air, ...rules.heat.rules].map((r) => r.id).sort());

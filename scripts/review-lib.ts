@@ -44,7 +44,7 @@ function heatFor(level: HeatLevel, rules: RuleTables) {
   return () => value;
 }
 
-type Spec = { id: string; title: string; sample?: SampleName; category?: Category; heat?: HeatLevel; activity: ActivityId; hour?: number; at?: number };
+type Spec = { id: string; title: string; sample?: SampleName; category?: Category; heat?: HeatLevel; activity: ActivityId; hour?: number; at?: number; gapAt?: number };
 
 const specs: Spec[] = [
   ...categories.flatMap((category) =>
@@ -64,8 +64,11 @@ const specs: Spec[] = [
   ...(["missing-airnow", "old-airnow", "old-reading", "missing-noaa", "missing-heat", "all-old", "paused"] as const).map(
     (sample): Spec => ({ id: sample, title: `Data problem: ${sample}`, sample, activity: "sports" }),
   ),
+  { id: "heat-gap", title: "Some heat hours are missing", category: "usg", heat: "high", activity: "sports", gapAt: 17 },
   { id: "day-over", title: "Evening, after today's hours", category: "usg", heat: "low", activity: "sports", hour: -1, at: 21 },
 ];
+
+const withGap = (heat: () => number, gapAt?: number) => (hour: number) => (hour === gapAt ? Number.NaN : heat());
 
 export function reviewItems(rules: RuleTables, en: Record<string, string>): Item[] {
   const byId = new Map<string, Rule>([...rules.air, ...rules.heat.rules].map((r) => [r.id, r]));
@@ -73,7 +76,7 @@ export function reviewItems(rules: RuleTables, en: Record<string, string>): Item
     const now = houstonToUtc(reviewDay, spec.at ?? 6, spec.at ? 0 : 45);
     const changes: Partial<Day> = {
       ...(spec.category && { category: spec.category, aqi: aqi[spec.category], ozone: ozoneFor(spec.category) }),
-      ...(spec.heat && { heat: heatFor(spec.heat, rules) }),
+      ...(spec.heat && { heat: withGap(heatFor(spec.heat, rules), spec.gapAt) }),
     };
     const choices: Choices = { areaId: "central", activityId: spec.activity, startHour: spec.hour === -1 ? "flexible" : (spec.hour ?? 16) };
     const sample = spec.sample ?? "good-day";
