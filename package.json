@@ -13,6 +13,8 @@
     "test": "vitest run",
     "test:browser": "playwright test",
     "audit": "tsx scripts/audit/audit.ts",
+    "score": "tsx research/forecast-test/score-run.ts",
+    "score:live": "tsx research/forecast-test/live.ts",
     "live-check": "tsx scripts/live-check.ts",
     "join": "tsx scripts/join.ts",
     "signal": "tsx collector/signal.ts",
