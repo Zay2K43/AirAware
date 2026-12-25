@@ -1,0 +1,15 @@
+{
+  "day": "2026-12-24",
+  "status": "ok",
+  "files": 6,
+  "answers": 2232,
+  "tooLenient": [],
+  "differences": [],
+  "notCompared": [
+    "airaware-2026-12-24T1053Z",
+    "airaware-2026-12-24T1740Z",
+    "airaware-2026-12-24T2015Z",
+    "airaware-2026-12-24T2246Z",
+    "airaware-2026-12-25T0300Z"
+  ]
+}
