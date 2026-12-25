@@ -19,6 +19,7 @@ import { Loading } from "./loading";
 import { PageFrame } from "./page-frame";
 import { Questions } from "./questions";
 import { Reminder } from "./reminder";
+import { ShareButton } from "./share-button";
 
 export function HomeScreen({ lang }: { lang: Language }) {
   const air = useAirData();
@@ -57,7 +58,7 @@ export function HomeScreen({ lang }: { lang: Language }) {
             : t(lang, result.kind === "dayOver" ? "state.dayOver" : "data.notEnough");
   const age = air.status === "ready" && now ? dataAge(air.data, now, lang) : null;
   return (
-    <PageFrame lang={lang} dataAge={age && t(lang, "data.airFrom", { time: age })}>
+    <PageFrame lang={lang} dataAge={age && t(lang, "data.airFrom", { time: age })} footer={<ShareButton lang={lang} />}>
       <p role="status" className="visually-hidden">
         {announcement}
       </p>

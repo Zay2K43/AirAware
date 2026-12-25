@@ -12,6 +12,9 @@ const types: Record<string, string> = {
   ".txt": "text/plain; charset=utf-8",
   ".ico": "image/x-icon",
   ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".webmanifest": "application/manifest+json",
+  ".ics": "text/calendar",
 };
 
 export function serveSite(folder: string, port: number, headers: Record<string, string> = {}) {

@@ -58,3 +58,5 @@
 | audit 0-10 | 2026-12-24 | A second review of stages 0 to 10 against the plan found gaps, now fixed: AirNow link, evening "hours are over" message, error screen, untranslated source, one missing clinician screen, and smaller items. | You: give docs/SPANISH-NOTES.md to the Spanish reviewer. |
 | 11.2 | 2026-12-24 | Rehearsal sheet and maintainer guide written; a practice box on the collect job can break one source safely. Only pause and resume have been rehearsed. | You: do the rows in docs/REHEARSAL.md with me, one at a time, and have someone else follow the guide to pause and resume. |
 | 12.1 | 2026-12-24 | Calendar reminder on chosen days, made on the phone. | You: open the downloaded file on an iPhone and an Android phone. |
+| 12.2 | 2026-12-24 | Share button on the home page: app name and address only. | You: share from the Spanish page to yourself. |
+| 12.3 | 2026-12-24 | Home-screen icon and a description per language. No offline copy. | You: add it to an iPhone and an Android home screen; then try it in airplane mode. |

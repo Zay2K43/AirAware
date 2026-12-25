@@ -630,5 +630,13 @@
   "reminder.note": {
     "text": "El recordatorio se crea en su teléfono. No se envía nada.",
     "status": "draft"
+  },
+  "share.button": {
+    "text": "Compartir AirAware",
+    "status": "draft"
+  },
+  "share.copied": {
+    "text": "Enlace copiado.",
+    "status": "draft"
   }
 }
