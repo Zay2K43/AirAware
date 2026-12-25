@@ -1,0 +1,36 @@
+# The daily check that no published answer was more lenient than AirNow (step 11.1).
+name: audit
+on:
+  schedule:
+    # 5:20 am Houston time in winter, 6:20 am in summer.
+    - cron: "20 11 * * *"
+  workflow_dispatch:
+    inputs:
+      practice:
+        description: Type yes to prove the alarm with a made-up lenient rule
+        required: false
+permissions:
+  contents: write
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HC_AUDIT: ${{ secrets.HC_AUDIT }}
+          PRACTICE: ${{ inputs.practice }}
+      - name: Save the result on the records branch
+        if: always()
+        run: |
+          for file in audit-result/*; do
+            if [ -e "$file" ]; then sh scripts/records.sh "$file" "audit/$(basename "$file")" "Audit $(basename "$file")"; fi
+          done

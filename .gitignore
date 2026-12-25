@@ -19,3 +19,4 @@ research/forecast-test/data/
 # Made by npm run review:pack
 public/preview/
 __pycache__/
+audit-result/

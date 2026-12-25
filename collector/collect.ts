@@ -1,15 +1,23 @@
 // npm run collect: read every source and write public/data/airaware.json.
-import { appendFile } from "node:fs/promises";
+import { appendFile, mkdir, writeFile } from "node:fs/promises";
 import config from "../config/collector.json" with { type: "json" };
 import { buildData } from "./build";
 import { carryOver, previousFrom } from "./carry";
 import { createDownload } from "./download";
 import { sources } from "./sources";
+import { airNowFile } from "./sources/airnow";
 import { summarize } from "./summary";
 import { writeDataFile } from "./write";
 
 const log = (line: string) => console.log(line);
-const download = createDownload();
+const fetchText = createDownload();
+// AirNow's own file is kept as it was read, so the daily audit can compare what was published with it.
+let airNowText: string | undefined;
+const download = async (url: string) => {
+  const text = await fetchText(url);
+  if (url === airNowFile) airNowText = text;
+  return text;
+};
 const previous = await previousFrom(download, config.liveData);
 if (!previous) log("The live data file could not be used: nothing to fall back on.");
 const now = new Date().toISOString();
@@ -24,4 +32,8 @@ if (!built.anyRead && !previous) {
   process.exit(1);
 }
 await writeDataFile("public/data/airaware.json", data);
+if (airNowText !== undefined) {
+  await mkdir("collector/state", { recursive: true });
+  await writeFile("collector/state/reportingarea.dat", airNowText);
+}
 log(`wrote public/data/airaware.json: ${Object.entries(data.sources).map(([id, s]) => `${id} ${s.status}`).join(", ")}`);
