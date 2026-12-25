@@ -6,6 +6,8 @@ import { drafts, type Spanish } from "./spanish-lib";
 
 export const rejectedSchema = z.array(z.object({ answer: z.string(), comment: z.string() }));
 
+export const launchSchema = z.array(z.object({ id: z.string(), label: z.string(), done: z.boolean() }));
+
 export type Release = {
   rules: RuleTables;
   settings: Settings;
@@ -13,6 +15,10 @@ export type Release = {
   en: Record<string, string>;
   es: Spanish;
   rejected: z.infer<typeof rejectedSchema>;
+  /** Step 11.4: the boxes only people can tick. */
+  launch: z.infer<typeof launchSchema>;
+  /** Only looked at while pollen is switched on. */
+  pollen: { words: string; holidays: string };
 };
 
 /** Every "status": "test" anywhere inside a value, named by where it is. */
@@ -38,6 +44,12 @@ export function familyBlockers(release: Release): string[] {
   const spanish = drafts(release.en, release.es);
   if (spanish.length) reasons.push(`${spanish.length} Spanish messages are not approved.`);
   for (const { answer, comment } of release.rejected) reasons.push(`A clinician rejected the answer ${answer}: ${comment}`);
+  if (!release.launch.length) reasons.push("The launch checklist is empty.");
+  for (const box of release.launch) if (!box.done) reasons.push(`Launch checklist: ${box.label}`);
+  if (release.settings.features.pollen) {
+    if (release.pollen.words !== "approved") reasons.push("Pollen is on, but the pollen words are not approved.");
+    if (release.pollen.holidays !== "approved") reasons.push("Pollen is on, but the holiday list is only a test list.");
+  }
   return reasons;
 }
 

@@ -5,6 +5,10 @@ Every early morning GitHub checks everything published the day before:
 - No answer for any area, activity or time was more lenient than the minimum in `scripts/audit/minimum-advice.json`. That table is written by hand, not copied from the app's rules.
 - The published category and AQI match AirNow's own file, read by a second, separate reader.
 
+- Every file was actually checked. A file that can't be read, or that has no copy of AirNow's file to compare with, makes the audit fail.
+
+The weekly summary also shows the longest time with no file. A long gap means the collector ran late.
+
 Results are on the `records` branch in `audit/`, with a summary every Monday.
 
 ## If it fails

@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { buildSample } from "../../shared/samples";
 import { rules } from "../../src/lib/rules";
 import { addDays, houstonDate } from "../../src/lib/time";
-import { auditDay, weekSummary, type DayResult, type Stored } from "./audit-lib";
+import { auditDay, readStored, weekSummary, type DayResult, type Stored } from "./audit-lib";
 
 const practice = process.env.PRACTICE === "yes";
 const today = houstonDate(new Date());
@@ -33,8 +33,8 @@ async function stored(): Promise<Stored[]> {
     const stamp = /^airaware-(\d{4}-\d{2}-\d{2})T(\d{2})(\d{2})Z$/.exec(name);
     if (!stamp || houstonDate(`${stamp[1]}T${stamp[2]}:${stamp[3]}:00Z`) !== day) continue;
     const text = await fetch(name, "airaware.json");
-    if (text === null) continue;
-    files.push({ name, data: JSON.parse(text), raw: await fetch(name.replace("airaware-", "airnow-"), "reportingarea.dat") });
+    // A run that stored no readable data file is reported by name, not left out.
+    files.push(readStored(name, text ?? "", await fetch(name.replace("airaware-", "airnow-"), "reportingarea.dat")));
   }
   return files;
 }
@@ -58,7 +58,8 @@ const message = [
 ].join("\n");
 console.log(message);
 
-const bad = result.status === "failed" || result.status === "missing";
+// Anything short of a full check is not a pass.
+const bad = result.status !== "ok";
 if (process.env.HC_AUDIT) {
   await fetch(`${process.env.HC_AUDIT}${bad ? "/fail" : ""}`, { method: "POST", body: message.slice(0, 9000) }).catch(() => console.log("The signal could not be sent."));
 }
@@ -76,7 +77,7 @@ if (!practice) {
       try {
         return [JSON.parse(run("git", ["show", `FETCH_HEAD:audit/${date}.json`]))];
       } catch {
-        return [{ day: date, status: "missing", files: 0, answers: 0, tooLenient: [], differences: [], notCompared: [] }];
+        return [{ day: date, status: "missing", files: 0, answers: 0, tooLenient: [], differences: [], notCompared: [], longestGapHours: 24 }];
       }
     });
     await writeFile(`audit-result/summary-${today}.md`, weekSummary([result, ...earlier]));
