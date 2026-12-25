@@ -53,6 +53,8 @@ const message = [
   `${practice ? "PRACTICE, not a real problem. " : ""}Audit of ${day}: ${result.status}. ${result.files} files, ${result.answers} answers.`,
   ...problems.slice(0, 20),
   ...(result.status === "failed" ? ["How to pause advice: https://github.com/Zay2K43/AirAware/blob/main/docs/PAUSE.md"] : []),
+  // Nothing to be too lenient about, but whoever reads this should know no advice was on offer.
+  ...(result.files && !result.answers ? ["No advice was offered by any file that day: the app said it did not have enough current data, or advice was paused."] : []),
   ...(result.status === "missing" ? ["No data files were stored that day."] : []),
   ...(result.notCompared.length ? [`${result.notCompared.length} files had no copy of AirNow's file to compare with.`] : []),
 ].join("\n");
