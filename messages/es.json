@@ -606,5 +606,29 @@
   "privacy.draft": {
     "text": "Borrador, en espera de revisión legal",
     "status": "draft"
+  },
+  "reminder.summary": {
+    "text": "Recordarme los días de práctica",
+    "status": "draft"
+  },
+  "reminder.days": {
+    "text": "Días",
+    "status": "draft"
+  },
+  "reminder.time": {
+    "text": "Hora",
+    "status": "draft"
+  },
+  "reminder.download": {
+    "text": "Descargar recordatorio",
+    "status": "draft"
+  },
+  "reminder.chooseDay": {
+    "text": "Primero elija al menos un día.",
+    "status": "draft"
+  },
+  "reminder.note": {
+    "text": "El recordatorio se crea en su teléfono. No se envía nada.",
+    "status": "draft"
   }
 }
