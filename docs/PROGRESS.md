@@ -62,3 +62,5 @@
 | 12.3 | 2026-12-24 | Home-screen icon and a description per language. No offline copy. | You: add it to an iPhone and an Android home screen; then try it in airplane mode. |
 | 12.4 | 2026-12-24 | "Tomorrow" choice above the start times, only when all three sources cover tomorrow. Safety rules run for both days. | You: check in the evening that the answer says it is for tomorrow. The daily audit checks tomorrow's answers too. |
 | 13.1, 13.2 | 2026-12-24 | Pollen room in the data, an off switch, and a display seen only at /preview/pollen/. Made-up numbers; the holiday list is a test list; Spanish is draft. 13.3 stays locked. | You: ask the City of Houston for written permission if you want real counts. |
+| 8.2 data | 2026-12-25 | NOAA forecasts for March to November 2026 collected for six areas and six monitors: 0 of 275 days missing; within 1 ppb of the live service. | Recheck the 6:45 am run choice when the recorder report exists (after 2027-01-06). |
+| 11.1 dry run | 2026-12-25 | First automatic audit passed (2026-12-24, 2,232 answers). The four-week dry run counts from here. | Read the audit summaries each Monday. |
