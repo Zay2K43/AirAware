@@ -51,6 +51,9 @@ test("the whole flow works with only the keyboard", async ({ page, browserName }
   await page.keyboard.press("Space");
   await page.keyboard.press(tab);
   await page.keyboard.press("Space");
+  // Then today or tomorrow, which sits above the start times.
+  await page.keyboard.press(tab);
+  await expect(radio(page, "Today")).toBeFocused();
   await page.keyboard.press(tab);
   await expect(radio(page, "I'm flexible")).toBeFocused();
   // Arrow keys browse the times without closing the list. 6 am has passed, so it is skipped.

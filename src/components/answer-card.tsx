@@ -1,9 +1,9 @@
 import type { Answer } from "../../shared/answer";
 import type { Choices } from "../../shared/choices";
-import { headlineKey, reasonKey } from "@/lib/headline";
+import { forDay, headlineKey, reasonKey } from "@/lib/headline";
 import type { Language } from "@/lib/language";
 import { t } from "@/lib/messages";
-import { clockTime, houstonToUtc } from "@/lib/time";
+import { clockTime, dayName, houstonDate, houstonToUtc } from "@/lib/time";
 import { BetterTimePanel } from "./better-time-panel";
 import { Card } from "./card";
 import { CategoryBadge } from "./category-badge";
@@ -25,10 +25,12 @@ const heatNote = (note: string) => note === "note.noHeatData" || note === "note.
 /** Displays an answer in its fixed order. It decides nothing. */
 export function AnswerCard({ lang, answer, startHour, now }: Props) {
   const { air } = answer;
+  const tomorrow = answer.day > houstonDate(now);
   return (
     <Card>
       <div className={styles.answer} data-answer>
-        <h2 className={styles.headline}>{t(lang, headlineKey(answer))}</h2>
+        {tomorrow && <p className={styles.important}>{t(lang, "day.answerIsFor", { date: dayName(answer.day, lang) })}</p>}
+        <h2 className={styles.headline}>{t(lang, forDay(headlineKey(answer), tomorrow))}</h2>
 
         <BetterTimePanel lang={lang} answer={answer} now={now} />
 
@@ -41,7 +43,7 @@ export function AnswerCard({ lang, answer, startHour, now }: Props) {
         ))}
 
         <div className={styles.reason}>
-          <p>{t(lang, reasonKey(answer))}</p>
+          <p>{t(lang, forDay(reasonKey(answer), tomorrow))}</p>
           <CategoryBadge category={air.category} label={t(lang, `category.${air.category}`)} />
           {air.aqi !== null && <p>{t(lang, "air.aqi", { value: String(air.aqi) })}</p>}
           <p className={styles.quiet}>{t(lang, "air.regionNote")}</p>
@@ -57,7 +59,7 @@ export function AnswerCard({ lang, answer, startHour, now }: Props) {
           ))}
         </div>
 
-        <WhyAnswer lang={lang} answer={answer} />
+        <WhyAnswer lang={lang} answer={answer} tomorrow={tomorrow} />
       </div>
     </Card>
   );

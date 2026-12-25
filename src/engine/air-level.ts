@@ -12,14 +12,15 @@ export type AirLevel = {
   notes: "note.noReading"[];
 };
 
-export function getAirLevel(data: AirData, now: string, settings: Settings): AirLevel | { kind: "notEnoughData" } {
+export function getAirLevel(data: AirData, now: string, settings: Settings, day = houstonDate(now)): AirLevel | { kind: "notEnoughData" } {
   const today = houstonDate(now);
   const oldestIssue = addDays(today, -settings.ageLimits.airnowForecastMaxIssueDaysAgo);
-  const forecasts = data.region.forecasts.filter((f) => f.validDate === today && f.issuedDate >= oldestIssue && f.issuedDate <= today);
+  const forecasts = data.region.forecasts.filter((f) => f.validDate === day && f.issuedDate >= oldestIssue && f.issuedDate <= today);
   if (!forecasts.length) return { kind: "notEnoughData" };
 
   const maxAge = settings.ageLimits.airnowReadingMaxHours * 3_600_000;
-  const readings = data.region.readings.filter((r) => Date.parse(now) - Date.parse(r.observedAt) <= maxAge);
+  // A reading describes the air today. It says nothing about another day.
+  const readings = day === today ? data.region.readings.filter((r) => Date.parse(now) - Date.parse(r.observedAt) <= maxAge) : [];
 
   const primary = new Set(forecasts.filter((f) => f.isPrimary).map((f) => f.pollutant));
   const candidates = [
@@ -47,6 +48,6 @@ export function getAirLevel(data: AirData, now: string, settings: Settings): Air
     aqi: worst.aqi,
     pollutant: worst.pollutant,
     from: worst.from,
-    notes: readings.length ? [] : ["note.noReading"],
+    notes: readings.length || day !== today ? [] : ["note.noReading"],
   };
 }

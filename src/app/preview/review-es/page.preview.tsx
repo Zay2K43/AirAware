@@ -30,6 +30,7 @@ const places: [string, string][] = [
   ["state.", "When there are no hours left today"],
   ["reminder.", "The calendar reminder under the answer"],
   ["share.", "The share button at the bottom of the home page"],
+  ["day.", "Choosing today or tomorrow"],
   ["why.", "“Why this answer?” under the advice"],
   ["rules.", "The Rules and sources page"],
   ["privacy.", "The Privacy page"],

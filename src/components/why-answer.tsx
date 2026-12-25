@@ -7,7 +7,7 @@ import { Expandable } from "./expandable";
 import styles from "./answer-card.module.css";
 
 /** The rules and data behind an answer. It shows what the engine reports and works nothing out. */
-export function WhyAnswer({ lang, answer }: { lang: Language; answer: Answer }) {
+export function WhyAnswer({ lang, answer, tomorrow }: { lang: Language; answer: Answer; tomorrow: boolean }) {
   const { why, day } = answer;
   // A time from another day says which day.
   const when = (time: string) =>
@@ -16,6 +16,7 @@ export function WhyAnswer({ lang, answer }: { lang: Language; answer: Answer }) 
     <div data-why>
       <Expandable summary={t(lang, "why.summary")}>
         <div className={styles.why}>
+          {tomorrow && <p>{t(lang, "day.answerIsFor", { date: dayName(day, lang) })}</p>}
           {answer.advice.map((item) => (
             <dl key={item.ruleId} className={styles.rule}>
               <dt>{t(lang, "why.ruleId")}</dt>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { areas } from "../../shared/areas";
 import type { Choices } from "../../shared/choices";
 import { settings } from "../../shared/settings";
@@ -19,14 +19,18 @@ type Props = {
   lang: Language;
   /** The current time, so hours that have passed can't be chosen. */
   now: string;
+  /** The day being planned. */
+  day: string;
   choices: Partial<Choices>;
   onChange: (choices: Partial<Choices>) => void;
+  /** Shown above the start times. */
+  dayChoice?: React.ReactNode;
 };
 
 const isComplete = (choices: Partial<Choices>) => keys.every((key) => choices[key] !== undefined);
 
 /** Three questions, one below the other. Once answered, they shrink into one row of buttons. */
-export function Questions({ lang, now, choices, onChange }: Props) {
+export function Questions({ lang, now, day, choices, onChange, dayChoice }: Props) {
   // "all" while first answering; a question's key while changing it; null when shrunk.
   // A returning parent who only needs a new time starts shrunk, with that question open below.
   const [editing, setEditing] = useState<Key | "all" | null>(() => (choices.areaId && choices.activityId ? null : "all"));
@@ -45,7 +49,7 @@ export function Questions({ lang, now, choices, onChange }: Props) {
     if (editing === null && root.current!.getBoundingClientRect().top < 0) root.current!.scrollIntoView();
   }, [editing]);
 
-  const date = houstonDate(now);
+  const date = day;
   const { first, last } = settings.allowedHours;
   const times: Option[] = [{ value: "flexible", label: t(lang, "time.flexible") }];
   for (let hour = first; hour < last; hour++) {
@@ -56,7 +60,7 @@ export function Questions({ lang, now, choices, onChange }: Props) {
   const questions: { key: Key; title: string; options: Option[] }[] = [
     { key: "areaId", title: t(lang, "question.area"), options: areas.map((a) => ({ value: a.id, label: a.name[lang] })) },
     { key: "activityId", title: t(lang, "question.activity"), options: settings.activities.map((a) => ({ value: a.id, label: t(lang, a.labelKey) })) },
-    { key: "startHour", title: t(lang, "question.time"), options: times },
+    { key: "startHour", title: t(lang, date > houstonDate(now) ? "question.time.tomorrow" : "question.time"), options: times },
   ];
 
   const withValue = (key: Key, value: string): Partial<Choices> => ({
@@ -96,7 +100,9 @@ export function Questions({ lang, now, choices, onChange }: Props) {
       {questions
         .filter(({ key }) => !shrunk || editing === key || choices[key] === undefined)
         .map(({ key, title, options }) => (
-          <Card key={key}>
+          <Fragment key={key}>
+          {key === "startHour" && dayChoice}
+          <Card>
             <Question
               name={key}
               title={title}
@@ -107,6 +113,7 @@ export function Questions({ lang, now, choices, onChange }: Props) {
               onDone={(value) => done(key, value)}
             />
           </Card>
+          </Fragment>
         ))}
     </div>
   );

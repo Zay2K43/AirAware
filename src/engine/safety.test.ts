@@ -1,7 +1,7 @@
 // The rules that can never break, tried on thousands of random days.
 // The minimum advice table below is written by hand on purpose: it must not come from rules/.
 import * as fc from "fast-check";
-import { describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { Answer, Result } from "../../shared/answer";
 import type { Choices } from "../../shared/choices";
 import { categories, parseAirData, pollutants, type AirData, type Category } from "../../shared/data-format";
@@ -61,6 +61,9 @@ const entry = fc.record({
   isPrimary: fc.boolean(),
 });
 
+/** 0 to plan today, 1 to plan tomorrow. */
+let ahead = 0;
+
 const world: fc.Arbitrary<World> = fc.record({
   forecasts: fc.array(entry, { minLength: 1, maxLength: 3 }),
   readings: fc.array(fc.tuple(entry, fc.nat(300)).map(([e, ageMinutes]) => ({ ...e, ageMinutes })), { maxLength: 2 }),
@@ -82,12 +85,13 @@ const playable = world.map((w) => (w.startHour === "flexible" ? w : { ...w, nowM
 
 function build(w: World) {
   const now = houstonToUtc(day, 0, w.nowMinutes);
+  const target = addDays(day, ahead);
   const ago = (minutes: number) => new Date(Date.parse(now) - minutes * 60_000).toISOString();
   const issuedDate = addDays(day, -w.issueDaysAgo);
   const hours = (base.areas.central ?? []).map((hour) => {
     const h = houstonHour(hour.at);
-    const today = houstonDate(hour.at) === day;
-    const heat = today ? w.heat[h] : 70;
+    const planned = houstonDate(hour.at) === target;
+    const heat = planned ? w.heat[h] : 70;
     const ozone = w.ozone[h];
     const pm25 = w.pm25[h];
     return {
@@ -107,7 +111,7 @@ function build(w: World) {
     },
     region: {
       name: base.region.name,
-      forecasts: w.forecasts.map((f) => ({ ...f, category: categories[f.category], validDate: day, issuedDate })),
+      forecasts: w.forecasts.map((f) => ({ ...f, category: categories[f.category], validDate: target, issuedDate })),
       readings: w.readings.map(({ ageMinutes, ...r }) => ({ ...r, category: categories[r.category], observedAt: ago(ageMinutes) })),
     },
     areas: { central: hours },
@@ -120,7 +124,7 @@ function build(w: World) {
 
 function solve(w: World): Result {
   const { data, choices, now, settings } = build(w);
-  return getAnswer(data, choices, now, rules, settings);
+  return getAnswer(data, choices, now, rules, settings, addDays(day, ahead));
 }
 const answered = (result: Result): result is Answer => result.kind === "answer";
 const action = (result: Answer) => strict[result.action];
@@ -134,7 +138,20 @@ const holds = (arbitrary: fc.Arbitrary<World>, test: (w: World) => void) =>
     runs,
   );
 
-describe("rules that can never break", () => {
+describe.each([
+  ["today", 0],
+  ["tomorrow", 1],
+] as const)("rules that can never break, planning %s", (_, offset) => {
+  beforeAll(() => void (ahead = offset));
+  afterAll(() => void (ahead = 0));
+
+  // Without this, every rule below could pass by never giving an answer at all.
+  it("0. the random days really are answered, for the planned day", async () => {
+    const results = (await fc.sample(playable, { numRuns: 500, seed: 1 })).map(solve).filter(answered);
+    expect(results.length).toBeGreaterThan(100);
+    expect(new Set(results.map((r) => r.day))).toEqual(new Set([addDays(day, ahead)]));
+  });
+
   it("1. a worse hazard never makes a fixed time less strict", async () => {
     const fixed = playable.filter((w) => w.startHour !== "flexible");
     const worse = fc.record({ kind: fc.constantFrom("forecast", "reading", "heat"), index: fc.nat(23), by: fc.integer({ min: 1, max: 40 }) });
@@ -176,7 +193,9 @@ describe("rules that can never break", () => {
       const { activity } = build(w);
       // The category is worked out here from the input, not taken from the answer.
       const usable = w.issueDaysAgo <= 1 ? w.forecasts : [];
-      const worst = Math.max(...usable.map((f) => f.category), ...w.readings.filter((r) => r.ageMinutes <= 180).map((r) => r.category));
+      // A reading describes today only.
+      const readings = ahead ? [] : w.readings.filter((r) => r.ageMinutes <= 180);
+      const worst = Math.max(...usable.map((f) => f.category), ...readings.map((r) => r.category));
       expect(result.air.category).toBe(categories[worst]);
       expect(action(result)).toBeGreaterThanOrEqual(strict[minimum[activity.duration][categories[worst]!]]);
     });
@@ -261,7 +280,7 @@ describe("rules that can never break", () => {
       const time = result.betterTime;
       const [first, last] = [settings.allowedHours.first, settings.allowedHours.last];
       const span = time.type === "hours" ? [houstonHour(time.startsAt), houstonHour(time.endsAt)] : Object.values(settings.timing.parts[time.type === "part" ? time.part : "morning"]);
-      const startable = span[0]! >= first ? Array.from({ length: span[1]! - span[0]! }, (_, i) => span[0]! + i).filter((h) => houstonToUtc(day, h) >= now) : [];
+      const startable = span[0]! >= first ? Array.from({ length: span[1]! - span[0]! }, (_, i) => span[0]! + i).filter((h) => houstonToUtc(addDays(day, ahead), h) >= now) : [];
       expect(span[1]).toBeLessThanOrEqual(last);
       expect(startable.length).toBeGreaterThanOrEqual(Math.ceil(activity.minutes / 60));
       if (time.type === "hours") expect(time.startsAt >= now).toBe(true);
