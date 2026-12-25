@@ -37,6 +37,12 @@ jobs:
           name: airaware-${{ steps.stamp.outputs.now }}
           path: public/data/airaware.json
           retention-days: 90
+      - uses: actions/upload-artifact@v7
+        with:
+          name: airnow-${{ steps.stamp.outputs.now }}
+          path: collector/state/reportingarea.dat
+          if-no-files-found: ignore
+          retention-days: 90
   publish:
     needs: collect
     permissions:

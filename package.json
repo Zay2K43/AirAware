@@ -12,6 +12,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:browser": "playwright test",
+    "audit": "tsx scripts/audit/audit.ts",
     "live-check": "tsx scripts/live-check.ts",
     "join": "tsx scripts/join.ts",
     "signal": "tsx collector/signal.ts",

@@ -1,0 +1,64 @@
+import { describe, expect, it } from "vitest";
+import { buildSample } from "../../shared/samples";
+import { rules } from "../../src/lib/rules";
+import { auditDay, weekSummary } from "./audit-lib";
+
+const day = "2027-04-12";
+const data = () => buildSample("orange-ozone-day", day) as { region: { forecasts: { aqi: number }[] } };
+// AirNow's own lines for the same made-up day: issued, valid, time, zone, offset, F/O, primary, area, state, lat, lon, pollutant, AQI, category, action day, discussion, agency.
+const line = (type: "F" | "O", valid: string, time: string, category: string, aqi: number) =>
+  `04/12/27|${valid}|${time}|CDT|0|${type}|Y|Houston-Galveston-Brazoria|TX|29.7|-95.3|OZONE|${aqi}|${category}|No||Agency`;
+const raw = [
+  line("F", "04/12/27", "", "Unhealthy for Sensitive Groups", 112),
+  line("F", "04/13/27", "", "Unhealthy for Sensitive Groups", 112),
+  line("O", "04/12/27", "06:00", "Good", 30),
+].join("\r\n");
+const file = (changes: Partial<{ data: unknown; raw: string | null }> = {}) => ({ name: "airaware-2027-04-12T1145Z", data: data(), raw, ...changes });
+
+describe("the daily audit", () => {
+  it("passes a day with nothing wrong, and counts what it checked", () => {
+    const result = auditDay(day, [file()], rules);
+    expect(result).toMatchObject({ status: "ok", files: 1, tooLenient: [], differences: [], notCompared: [] });
+    expect(result.answers).toBeGreaterThan(100);
+  });
+
+  it("catches a rule that is deliberately too lenient, naming file, area, activity and rule", () => {
+    const lenient = structuredClone(rules);
+    lenient.air.find((r) => r.id === "air-usg-long")!.action = "asPlanned";
+    const result = auditDay(day, [file()], lenient);
+    expect(result.status).toBe("failed");
+    expect(result.tooLenient.join("\n")).toMatch(/airaware-2027-04-12T1145Z.*central.*sports.*air-usg-long/);
+  });
+
+  it("catches a published number that differs from AirNow's", () => {
+    const changed = data();
+    changed.region.forecasts[0]!.aqi = 92;
+    const result = auditDay(day, [file({ data: changed })], rules);
+    expect(result.status).toBe("failed");
+    expect(result.differences.join("\n")).toContain("AQI 92");
+  });
+
+  it("judges the advice by AirNow's own file, not by what was published", () => {
+    const worse = raw.replaceAll("Unhealthy for Sensitive Groups|No", "Very Unhealthy|No");
+    const result = auditDay(day, [file({ raw: worse })], rules);
+    expect(result.tooLenient.length).toBeGreaterThan(0);
+    expect(result.differences.length).toBeGreaterThan(0);
+  });
+
+  it("reports a day with no files as missing, not as passed", () => {
+    expect(auditDay(day, [], rules).status).toBe("missing");
+  });
+
+  it("says when a file could not be compared, and does not call that a pass", () => {
+    const result = auditDay(day, [file({ raw: null })], rules);
+    expect(result.status).toBe("notCompared");
+    expect(result.notCompared).toEqual(["airaware-2027-04-12T1145Z"]);
+  });
+
+  it("adds up a week", () => {
+    const ok = auditDay(day, [file()], rules);
+    const missing = auditDay("2027-04-11", [], rules);
+    expect(weekSummary([ok, missing])).toContain(`| Files checked | 1 |`);
+    expect(weekSummary([ok, missing])).toContain("2027-04-11");
+  });
+});
