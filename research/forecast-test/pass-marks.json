@@ -1,0 +1,11 @@
+{
+  "status": "proposed",
+  "note": "Proposed by the requirements document. Clinicians agree these BEFORE anyone sees a score. Do not change them afterwards.",
+  "marks": [
+    { "id": "peak-timing", "measure": "share of scored days with the forecast peak within 2 hours of the measured peak", "atLeast": 0.7 },
+    { "id": "better-than-peak", "measure": "share of scored days with measured ozone at the suggested time lower than at the day's peak hours", "atLeast": 0.9 },
+    { "id": "beats-morning-rule", "measure": "average measured ozone at the fixed morning rule minus at the suggested time, ppb", "moreThan": 0 }
+  ],
+  "parts": { "morning": [6, 11], "midday": [11, 15], "afternoon": [15, 20] },
+  "fixedRule": "the first allowed start in the morning part"
+}
