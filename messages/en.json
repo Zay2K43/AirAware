@@ -150,5 +150,11 @@
   "privacy.none": "There are no accounts, ads, cookies or usage tracking.",
   "privacy.host": "The hosting company is GitHub.",
   "privacy.hostLink": "GitHub's privacy statement",
-  "privacy.draft": "Draft, waiting for legal review"
+  "privacy.draft": "Draft, waiting for legal review",
+  "reminder.summary": "Remind me on practice days",
+  "reminder.days": "Days",
+  "reminder.time": "Time",
+  "reminder.download": "Download reminder",
+  "reminder.chooseDay": "Choose at least one day first.",
+  "reminder.note": "The reminder is made on your phone. Nothing is sent."
 }

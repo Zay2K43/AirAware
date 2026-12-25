@@ -18,6 +18,7 @@ import { NotEnoughData } from "./not-enough-data";
 import { Loading } from "./loading";
 import { PageFrame } from "./page-frame";
 import { Questions } from "./questions";
+import { Reminder } from "./reminder";
 
 export function HomeScreen({ lang }: { lang: Language }) {
   const air = useAirData();
@@ -66,6 +67,7 @@ export function HomeScreen({ lang }: { lang: Language }) {
         <>
           <Questions lang={lang} now={now} choices={choices} onChange={choose} />
           {result && <ResultView lang={lang} result={result} startHour={choices.startHour ?? "flexible"} now={now} />}
+          {result?.kind === "answer" && <Reminder lang={lang} />}
         </>
       )}
     </PageFrame>
