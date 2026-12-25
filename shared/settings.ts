@@ -21,6 +21,8 @@ const timing = z.object({
 });
 
 const shape = z.object({
+  // Parts of the app that are built but switched off.
+  features: z.object({ pollen: z.boolean() }),
   // Draft until a lawyer or privacy reviewer has read the privacy page.
   privacy: z.object({ status: z.enum(["draft", "approved"]) }),
   // Which heat number the collector reads. The two are never mixed.

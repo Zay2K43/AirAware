@@ -1,0 +1,18 @@
+.heading {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-body);
+}
+
+.counts {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.counts dd {
+  margin: 0;
+}
+
+.quiet {
+  color: var(--color-text-quiet);
+}

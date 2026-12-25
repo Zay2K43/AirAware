@@ -30,7 +30,7 @@ export function Reminder({ lang }: { lang: Language }) {
   }
 
   return (
-    <div data-reminder>
+    <div data-reminder className={styles.alone}>
       <Card>
         <Expandable summary={t(lang, "reminder.summary")}>
           <fieldset className={styles.days}>
